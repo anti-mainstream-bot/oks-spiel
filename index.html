@@ -141,7 +141,6 @@ input[type=text]{width:100%;background:var(--surface2);border:1px solid var(--li
 .flame{transform-origin:50% 90%;animation:flick 1.8s ease-in-out infinite}
 @keyframes flick{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.14,1.08) rotate(3deg)}}
 
-
 /* Erklärungen */
 .guide summary{font-weight:600;color:var(--primary);list-style:none;display:flex;align-items:center;gap:6px;min-height:36px}
 .guide summary::-webkit-details-marker{display:none}
@@ -178,7 +177,10 @@ input[type=text]{width:100%;background:var(--surface2);border:1px solid var(--li
 .tnum{font-size:56px}
 .tnum.hot{color:var(--bad)!important;animation:hot .5s ease-in-out infinite alternate}
 @keyframes hot{from{transform:scale(1)}to{transform:scale(1.12)}}
-.mirror{transform:rotate(180deg);pointer-events:none;opacity:.96}
+/* Auf den Kopf gedreht für die Person gegenüber. „rotate“ statt „transform“: Die Einblend-Animation (.enter>*) setzt transform und hob die Drehung sonst auf. */
+.mirror,.flip{rotate:180deg}
+@supports not (rotate:180deg){.mirror,.flip{transform:rotate(180deg)!important}}
+.mirror{pointer-events:none;opacity:.96}
 /* Pakete und Quiz-Duell */
 .newtag{font-size:10px;font-weight:800;letter-spacing:.02em;background:var(--gold);color:#3a2a00;border-radius:999px;padding:1px 6px}
 .qzwrap{display:flex;flex-direction:column;gap:10px;min-height:calc(100vh - 48px);min-height:calc(100dvh - 48px)}
@@ -189,7 +191,7 @@ input[type=text]{width:100%;background:var(--surface2);border:1px solid var(--li
 .qzb small{font-family:var(--font);font-size:13px;font-weight:600;opacity:.92;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qzrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qcard.qzq{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;min-height:0;padding:16px 14px}.qzwrap .qcard.qzq{flex:1;min-height:96px}.qzq2{display:flex;flex-direction:column;flex:1}.qzt{font-size:19px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
-.flip{transform:rotate(180deg)}
+
 .qzopt{white-space:normal;text-align:center;min-height:54px;height:auto;padding:10px 12px;line-height:1.25;overflow-wrap:anywhere}
 .qzopt.right{background:var(--good-bg);border:2px solid var(--good);color:var(--ink);opacity:1}
 .qzopt.cut{text-decoration:line-through;opacity:.45}
@@ -275,26 +277,31 @@ body.flash-ok .stirn .mid{animation:fok .5s ease-out}body.flash-skip .stirn .mid
 :root[data-theme="dark"] .flash{background:#4a4a4a}
 :root[data-theme="dark"] .quest:hover,:root[data-theme="dark"] .profile:hover{box-shadow:none}
 :root[data-theme="dark"] .btn.good,:root[data-theme="dark"] .btn.c{color:#04140A}
+/* Tischmodus */
+.twyr{min-height:0;gap:8px;font-family:var(--font-display);font-size:19px;font-weight:600;line-height:1.25}.twyr>div>b{color:var(--c);margin-right:4px}.tstimmen{font-size:13px;color:var(--muted);white-space:nowrap}
+.cdover:has(.mirror){grid-template-rows:1fr 1fr}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <noscript>OKS braucht JavaScript.</noscript>
-<script>window.OKS_VERSION="1.0";</script>
+<script>window.OKS_VERSION="1.1";</script>
 <script>
 /* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
 /* Zurück-Geste am Handy: führt einen Schritt zurück statt aus OKS heraus. Kopie aus der Lern-App (web/zurueck.js), ohne Foto-Ansicht.
    ZURUECK.wache(tief, schritt): tief() = ist etwas offen, schritt() = ein Schritt zurück; sync() nach jeder Änderung. ZURUECK.frage({…}): Rückfrage. */
 (function(){
 'use strict';
-var S=[],skip=0,frei=0,tm=null;
+var S=[],skip=0,frei=0,warten=0,tm=null;   // skip: eigener Schritt zurück ist unterwegs, warten: Einträge, die erst danach angelegt werden
+function neu(){try{history.pushState({zr:1},'');}catch(e){}}
 function plan(){if(tm)return;tm=setTimeout(function(){tm=null;var n=frei;frei=0;if(n>0){skip++;try{history.go(-n);}catch(e){skip--;}}},0);}
 function auf(fn){var h={fn:fn};S.push(h);
   // Gerade per Knopf geschlossen und sofort Neues geöffnet: den alten Verlaufseintrag weiterverwenden
-  if(frei>0)frei--;else{try{history.pushState({zr:1},'');}catch(e){}}
-  h.weg=function(){var i=S.indexOf(h);if(i<0)return;S.splice(i,1);frei++;plan();};
+  // Läuft gerade ein eigener Schritt zurück: erst danach anlegen, sonst fehlt der Eintrag und der nächste Schritt verlässt die Seite
+  if(frei>0)frei--;else if(skip)warten++;else neu();
+  h.weg=function(){var i=S.indexOf(h);if(i<0)return;S.splice(i,1);if(warten)warten--;else{frei++;plan();}};
   return h;}
-window.addEventListener('popstate',function(){if(skip){skip--;return;}var h=S.pop();if(h&&h.fn)try{h.fn();}catch(e){}});
+window.addEventListener('popstate',function(){if(skip){skip--;if(!skip)while(warten){warten--;neu();}return;}var h=S.pop();if(h&&h.fn)try{h.fn();}catch(e){}});
 var AUF=auf;
 var fr=null;
 function frageZu(){if(!fr)return false;var f=fr;fr=null;try{f.el.remove();}catch(e){}if(f.o.nein)try{f.o.nein();}catch(e){}return true;}
@@ -928,7 +935,7 @@ function countdown(c,seq,done){
   var o=document.createElement('div');o.className='cdover';o.style.setProperty('--c',c);document.body.appendChild(o);
   seq=seq||['3','2','1','Zeigt!'];var i=0;
   function step(){if(i>=seq.length){if(o.parentNode)o.parentNode.removeChild(o);if(done)done();return;}
-    var last=i===seq.length-1;o.innerHTML='<b class="'+(seq[i].length>2?'w':'')+'">'+esc(seq[i])+'</b>';beep(last?1320:660,last?.35:.12,'sine',.25);if(last)vib(200);i++;T.cd=setTimeout(step,last?800:700);}
+    var last=i===seq.length-1;var b='<b class="'+(seq[i].length>2?'w':'')+'">'+esc(seq[i])+'</b>';o.innerHTML=(amTisch()?'<div class="mirror" aria-hidden="true">'+b+'</div>':'')+b;beep(last?1320:660,last?.35:.12,'sine',.25);if(last)vib(200);i++;T.cd=setTimeout(step,last?800:700);}
   ac();step();
 }
 
@@ -1489,6 +1496,7 @@ function vWweSetup(){
   var c=G.wwe.c,W=S.wwe,cnt=0;W.packs.forEach(function(p){cnt+=WWE[p].q.length;});
   var h=gHead('wwe','Zeigen, lachen, rechtfertigen','Lest die Frage vor. Auf „3, 2, 1“ zeigen alle gleichzeitig auf die Person, die am besten passt. Wer die meisten Finger abbekommt, darf sich erklären. Tippt die Person an, dann zählt die App mit, wer am Ende welchen Ruf hat.');
   h+='<div class="card stack" style="--c:'+c+'"><h3>Fragen</h3><div class="rrow">'+Object.keys(WWE).map(function(k){var on=W.packs.indexOf(k)>=0;return '<button class="rchip'+(on?' on':'')+'" data-a="wwepack" data-v="'+k+'" aria-pressed="'+on+'">'+esc(WWE[k].name)+' <span class="muted small">'+WWE[k].q.length+'</span></button>';}).join('')+'</div>'+optRow('Anzahl Fragen',cnt+' im Stapel',seg('wwelen','len',W.len,[[10,'10'],[20,'20'],[30,'30'],[0,'Alle']],c))+'</div>';
+  h+='<div class="card stack" style="--c:'+c+'">'+tableRow()+'</div>';
   if(S.players.length<3)h+='<div class="note">Ohne Spielerliste geht es auch, dann zählt die App nur nicht mit. <button class="btn ghost small" data-a="nav" data-v="players">Spieler eintragen</button></div>';
   return h+'<button class="btn big c" style="--c:'+c+'" data-a="wwestart"'+(cnt?'':' disabled')+'>Los geht’s</button>';
 }
@@ -1892,7 +1900,9 @@ function vQuiz(){
     if(face)return '<div class="qzwrap">'+qzBuzzer(1,true)+'<div class="qzq2 mirror" aria-hidden="true">'+qc+'</div>'+mid+qzBuzzer(0)+'</div>';
     return '<div class="qzwrap">'+mid+'<div class="qzrow">'+qzBuzzer(0)+qzBuzzer(1)+'</div></div>';}
   var res=z.ph==='res',who=z.who,fl=face&&who===1&&!res;
-  h+=topbar(G.quiz.name,c,'quit','quiz-setup')+qzScore()+'<div class="stack'+(fl?' flip':'')+'" style="gap:10px">';
+  h+=topbar(G.quiz.name,c,'quit','quiz-setup')+qzScore();
+  if(res&&face)h+='<div class="card stack center mirror" aria-hidden="true" style="text-align:center;gap:4px"><h3>'+(z.ok!=null?'✅ Punkt für '+esc(z.names[z.ok]):'Kein Punkt')+'</h3><p class="small">Richtig ist: <b>'+esc(x.o[x.a])+'</b></p></div>';
+  h+='<div class="stack'+(fl?' flip':'')+'" style="gap:10px">';
   if(!res)h+='<div class="row between" style="flex-wrap:nowrap"><span class="chip" style="font-size:16px;border-color:'+QZ_C[who]+'">'+(z.ph==='steal'?'Jetzt darf ':'')+'<b>'+esc(z.names[who])+'</b>'+(z.ph==='steal'?' ran':' antwortet')+'</span><span class="tnum" id="qzt" style="font-size:36px;color:'+QZ_C[who]+'">'+Math.ceil(z.left||0)+'</span></div><div class="bar"><i id="qzbar" style="width:100%;background:'+QZ_C[who]+'"></i></div>';
   h+=qc+'<div class="stack qzo" style="gap:8px">'+z.ord.map(function(i){
     var cut=z.cut.indexOf(i)>=0,cls='btn big soft qzopt'+(res&&i===x.a?' right':'')+(cut?' cut':'');
@@ -1925,6 +1935,21 @@ function xAct(a,d){
     case 'qznext':if(ui.qz&&ui.qz.ph==='res'){qzNext();window.scrollTo(0,0);}return true;
   }
   return false;}
+
+/* ================= Tischmodus ================= */
+/* Das Handy liegt in der Mitte: Was alle lesen sollen, steht oben noch einmal auf dem Kopf für die Personen gegenüber.
+   Nur öffentliche Karten. Nach dem Auflösen nur noch die Lösung, die Frage kennen dann alle. Ein neues Kartenspiel: hier und im Test eintragen. */
+function amTisch(){var v=ui.view;return S.table&&(v==='dk'||v==='bomb-run'||v==='wwe-card');}
+function tischKarte(app){
+  if(!amTisch()||(ui.view==='dk'&&ui.dk.g==='score'&&ui.dk.st.phase===1))return;   /* score, Phase 1: eine Person bewertet geheim und hält das Handy */
+  var erste=app.querySelector('.qcard,.prompt,.wbcard'),q=app.querySelector('.verdict,.reveal')||erste,m;if(!q)return;
+  if(ui.view==='dk'&&ui.dk.g==='wyr'){   /* beide Möglichkeiten in einer Karte, abgestimmt wird unten */
+    var k=ui.dk.cards[ui.dk.i],st=ui.dk.st,n=function(x){return st.a+st.b?' <span class="tstimmen">'+x+(x===1?' Stimme':' Stimmen')+'</span>':'';};
+    m=document.createElement('div');m.className='qcard twyr';m.style.cssText=q.style.cssText;
+    m.innerHTML='<div class="pre">Würdest du eher …</div><div><b>A</b> '+esc(k.a)+n(st.a)+'</div><div><b>B</b> '+esc(k.b)+n(st.b)+'</div>';
+  }else{m=q.cloneNode(true);m.removeAttribute('id');}
+  m.classList.add('mirror');m.classList.remove('pop');m.setAttribute('aria-hidden','true');
+  var vor=erste||q;vor.parentNode.insertBefore(m,vor);}
 
 function setTheme(v){document.documentElement.setAttribute('data-theme',v==='dark'?'dark':'light');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=v==='dark'?'#000000':'#FFFFFF';}
 /* hell oder dunkel wie am Gerät eingestellt */
@@ -1982,7 +2007,7 @@ function render(){
   document.body.classList.toggle('stirnmode',v==='tg-run'&&ui.tg&&ui.tg.kind==='cha'&&S.cha.mode==='stirn');
   var app=document.getElementById('app');app.innerHTML=h;
   var key=v+'|'+(ui.ir?ui.ir.i+'|'+ui.ir.open:'')+'|'+(ui.wr?ui.wr.i:'')+'|'+(ui.dk?ui.dk.i:'')+'|'+(ui.w?ui.w.i+ui.w.step+ui.w.open:'')+'|'+(ui.chm||'');
-  if(S.table&&(v==='dk'||v==='bomb-run')){var tq=app.querySelector('.qcard,.prompt');if(tq){var tm=tq.cloneNode(true);tm.classList.add('mirror');tm.classList.remove('pop');tm.setAttribute('aria-hidden','true');tm.removeAttribute('id');tq.parentNode.insertBefore(tm,tq);}}
+  tischKarte(app);
   app.classList.remove('enter');if(key!==ui.lastKey&&v!=='tg-run'){ui.lastKey=key;void app.offsetWidth;app.classList.add('enter');celebrate(v);}
   if(v==='chooser-setup'&&(ui.chm||'finger')==='finger')fzInit();
   W.sync();
