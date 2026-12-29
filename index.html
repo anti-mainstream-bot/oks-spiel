@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- © 2026 Christian Prager (CP). Alle Rechte vorbehalten. Freier Baustein: Schrift Inter (SIL Open Font License 1.1, siehe lizenz-inter.txt). -->
+<!-- © 2026 Christian Prager (CP). Alle Rechte vorbehalten. Freie Bausteine: Schrift Inter (SIL Open Font License 1.1, siehe lizenz-inter.txt), QR Code Generator (c) 2009 Kazuhiko Arase (MIT-Lizenz). -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <title>OKS – Och, komm schon</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="OKS: 25 Partyspiele für ein Handy. Ohne Anmeldung, einfach herumreichen."><meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="OKS: 25 Partyspiele für ein Handy, Impostor auch mit mehreren Handys und Fernseher. Ohne Anmeldung."><meta name="theme-color" content="#FFFFFF">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OKS">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -280,12 +280,45 @@ body.flash-ok .stirn .mid{animation:fok .5s ease-out}body.flash-skip .stirn .mid
 /* Tischmodus */
 .twyr{min-height:0;gap:8px;font-family:var(--font-display);font-size:19px;font-weight:600;line-height:1.25}.twyr>div>b{color:var(--c);margin-right:4px}.tstimmen{font-size:13px;color:var(--muted);white-space:nowrap}
 .cdover:has(.mirror){grid-template-rows:1fr 1fr}
+/* ---------- Mehrere Handys ---------- */
+.mpan{overscroll-behavior-y:contain}   /* Herunterziehen soll mitten im Spiel nicht neu laden */
+.mpmitte{align-items:center;text-align:center}.mphin{text-align:center;color:var(--muted);font-size:14px;margin:0}
+.mpqr{width:100%;max-width:250px;height:auto;border-radius:12px;display:block}
+.mpgross{font-family:var(--font-display);font-size:44px;font-weight:800;letter-spacing:.14em;margin-right:-.14em;line-height:1.1}
+input.mpcode{text-align:center;text-transform:uppercase;font-family:var(--font-display);font-size:30px;font-weight:700;letter-spacing:.2em}
+.mptipps{margin:0;padding-left:20px;font-size:14px;color:var(--muted)}.mptipps li{margin:4px 0}
+.mpwarn{border-color:var(--miss);background:var(--miss-bg);color:var(--ink)}.mpgut{background:var(--good-bg)}
+.mpz{display:flex;align-items:center;gap:10px;min-height:44px}.mpz b{font-variant-numeric:tabular-nums}.mpz .grow{min-width:0;overflow-wrap:anywhere}.fort{opacity:.45}
+.mppl{min-width:2.2ch;color:var(--muted);font-weight:600}.mpplus{color:var(--good);font-weight:700}
+.mpx{width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:22px;border-radius:10px;flex:none}
+.mpklein .cover{min-height:120px;padding:14px;gap:8px}.mpklein .cover .tap{font-size:24px}.mpklein .cover .small{display:none}.mpklein .reveal{min-height:120px;padding:14px}
+.mpstimmen{display:flex;flex-direction:column;gap:8px;align-self:stretch}.mpst{display:flex;align-items:center;gap:10px;text-align:left}.mpst b{flex:1;min-width:0;overflow-wrap:anywhere}
+.mpimps{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center}.mpimps>span{display:inline-flex;align-items:center;gap:8px;font-size:20px}.mpimps .avatar{font-size:16px}
+/* Fernseher: nur CSS, das ein Browser von 2020 kennt (kein color-mix, kein aspect-ratio) */
+.tv{padding:0!important}.tv .wrap{max-width:none;min-height:100vh;padding:2.2vh 2.6vw;gap:2.2vh}
+.tvkopf{display:flex;align-items:center;gap:16px;font-size:clamp(14px,1.5vw,26px);color:var(--muted);flex-wrap:wrap}.tvkopf>b{color:var(--ink);font-weight:800}.tvkopf span b{color:var(--ink);letter-spacing:.08em}
+.tvwarn{background:var(--miss-bg);border-radius:14px;padding:12px 18px;font-size:clamp(15px,1.7vw,30px);font-weight:600}
+.tvg{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw;align-items:center;align-content:center}
+.tvg section{display:flex;flex-direction:column;gap:2.2vh;align-items:center;text-align:center;min-width:0}
+.tvg h1{font-size:clamp(28px,4.4vw,84px);line-height:1.1;margin:0;overflow-wrap:anywhere;max-width:100%}.tvg h2{font-size:clamp(20px,2.2vw,42px);margin:0}
+.tvtext{font-size:clamp(16px,1.9vw,36px);color:var(--muted);margin:0;line-height:1.35}.tvtext b{color:var(--ink)}.tvlbl{font-size:clamp(14px,1.5vw,28px);font-weight:600;color:var(--muted)}
+.tvzahl,.tvuhr{font-family:var(--font-display);font-size:clamp(40px,6.5vw,124px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.tvqr{display:flex;flex-direction:column;align-items:center;gap:1.4vh;font-size:clamp(15px,1.6vw,30px)}.tvqr p{margin:0;color:var(--muted)}.tvqr .mpqr{width:min(56vh,34vw);min-width:220px;max-width:none}.tvqr .mpgross{font-size:clamp(44px,6vw,116px)}
+.tvks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:100%}
+.tvk{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--surface);border:3px solid transparent;border-radius:18px;padding:1.4vh 8px;min-width:0}.tvk b{font-size:clamp(16px,1.6vw,32px);overflow-wrap:anywhere;line-height:1.15}
+.tvk.ok{border-color:var(--good)}.tvz{font-size:clamp(13px,1.1vw,22px);color:var(--muted);min-height:1.3em}.tvk.ok .tvz{color:var(--good);font-weight:600}
+.tv .tvk .avatar{width:clamp(44px,4vw,80px);height:clamp(44px,4vw,80px);font-size:clamp(20px,1.9vw,38px)}.tvg section>.avatar{width:clamp(72px,8vw,150px);height:clamp(72px,8vw,150px);font-size:clamp(34px,3.8vw,72px)}
+.tv .reveal{width:100%;min-height:0;background:var(--surface);border-color:var(--line)}.tv .reveal .word{font-size:clamp(34px,4.6vw,88px)}.tv .lbl{font-size:clamp(13px,1.2vw,24px)}.tv .mpimps>span{font-size:clamp(20px,2.2vw,42px)}
+.tv .mprang{width:100%;font-size:clamp(16px,1.6vw,32px);text-align:left;gap:.6vh}.tv .mprang h3{font-size:clamp(18px,1.9vw,38px)}.tv .mpz{min-height:0;gap:1vw}.tv .avatar.sm{width:clamp(34px,2.7vw,54px);height:clamp(34px,2.7vw,54px);font-size:clamp(16px,1.3vw,26px)}.tv .reveal .sub{font-size:clamp(14px,1.4vw,28px)}.tvkopf .btn{font-size:clamp(13px,1.1vw,22px);min-height:44px;padding:6px 16px}.tv .mpstimmen{font-size:clamp(18px,2vw,40px)}
+@media (max-width:760px){.tvg{grid-template-columns:minmax(0,1fr);align-content:start}.tvks{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}}
+@media (min-width:1200px){.tvks{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@supports not (color:color-mix(in srgb,red,blue)){button:focus-visible,input:focus-visible,.hold:focus-visible{outline:4px solid var(--primary)}.cover{box-shadow:none}.tag{background:var(--surface)}.rchip.on{background:var(--surface)}.pick.on{background:var(--surface)}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <noscript>OKS braucht JavaScript.</noscript>
-<script>window.OKS_VERSION="1.1";</script>
+<script>window.OKS_VERSION="2.0";</script>
 <script>
 /* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
 /* Zurück-Geste am Handy: führt einen Schritt zurück statt aus OKS heraus. Kopie aus der Lern-App (web/zurueck.js), ohne Foto-Ansicht.
@@ -839,6 +872,2041 @@ var NIGHT_GUIDE='<details class="guide"><summary>So funktioniert der Party-Abend
  '<div><b>Ende</b><p class="small">Mit „Abend beenden“ kommt die Siegerehrung mit Podest und Highlights. Bis dahin bleibt der Abend gespeichert, auch wenn das Handy ausgeht.</p></div>'+
  '<div><b>Tipp</b><p class="small">Emoji und Farbe jeder Person antippen, dann erkennt man sich auch beim Weitergeben sofort.</p></div></div></details>';
 
+/*! QR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase, MIT license, http://www.d-project.com/ */
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+// HRML (29.12.2026): auf das gekuerzt, was gebraucht wird (Byte-Modus, Kaestchen abfragen).
+// Entfernt: Zahlen-, Buchstaben- und Kanji-Modus, Ausgabe als Tabelle, SVG, GIF und Text.
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data) {
+      _dataList.push(qr8BitByte(data));
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+if (typeof module === 'object' && module.exports) module.exports = qrcode;
+
+/* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
+/* OKS – Verbindung. Kopie von src/netz.js aus HRML 2.7 mit eigenen Kennungen, ohne eigenen Vermittler und ohne Verbindungstest (HERKUNFT.md). Drei Schichten:
+   1. Vermittler: kurze Nachrichten über das Internet, damit sich die Geräte finden (mehrere Dienste gleichzeitig, einer reicht).
+      MQTT-Dienste tragen beliebige kleine Nachrichten (auch den Umweg). Der PeerJS-Dienst nimmt nur echte Verbindungsanfragen an
+      (Angebot, Antwort, Kandidaten) und trennt sonst; er wird genau so benutzt und ist wichtig, weil er auf dem normalen Web-Port liegt.
+   2. Leitung: direkte Verbindung zwischen Gastgeber und Mitspieler (WebRTC), im selben WLAN ohne Umweg.
+   3. Umweg: klappt die direkte Leitung nicht, laufen die Spieldaten verschlüsselt über den Vermittler.
+   Der Code der Lobby ist zugleich der Schlüssel für alles, was über Vermittler läuft.
+   Vor dem ersten „new Gastgeber/Mitspieler“ wird nirgends hin verbunden. */
+var ONetz = (function (W) {
+  'use strict';
+  const PROTO = 1;
+  const DIENSTE = [
+    { art: 'peer', url: 'wss://0.peerjs.com/peerjs', name: 'Vermittler A' },
+    { art: 'mqtt', url: 'wss://broker.emqx.io:8084/mqtt', name: 'Vermittler B' },
+    { art: 'mqtt', url: 'wss://broker.hivemq.com:8884/mqtt', name: 'Vermittler C' }
+  ];
+  const STUN = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
+  const lokal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const opt = { dienste: DIENSTE, stun: STUN, direktVerbieten: false };
+  if (lokal) {                                         // nur für die automatischen Tests auf dem eigenen Rechner
+    const q = new URLSearchParams(location.search);
+    if (q.get('dienste')) opt.dienste = JSON.parse(q.get('dienste'));
+    if (q.get('stun') === '0') opt.stun = [];
+    if (q.get('direkt') === '0') opt.direktVerbieten = true;
+  }
+  const ZEICHEN = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';     // ohne I, O, 0, 1 – die verwechselt man
+  const zufall = (n, z) => { const a = crypto.getRandomValues(new Uint8Array(n)); return Array.from(a, x => z[x % z.length]).join(''); };
+  const neuerCode = () => zufall(4, ZEICHEN);
+  const neueId = () => zufall(12, 'abcdefghijkmnpqrstuvwxyz23456789');
+  const te = new TextEncoder(), td = new TextDecoder();
+  const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('');
+  const sha = async t => crypto.subtle.digest('SHA-256', te.encode(t));
+  const warte = ms => new Promise(r => setTimeout(r, ms));
+  const protokoll = [];
+  function log(t) { protokoll.push(new Date().toTimeString().slice(0, 8) + ' ' + t); if (protokoll.length > 200) protokoll.shift(); }
+
+  class Sender { constructor() { this._h = {}; } on(n, f) { (this._h[n] = this._h[n] || []).push(f); return this; } melde(n, ...a) { for (const f of this._h[n] || []) try { f(...a); } catch (e) { console.error(e); log('Fehler ' + n + ': ' + e.message); } } }
+
+  /* ---------- Vermittler: Anschluss, Lebenszeichen und Neuverbinden sind bei beiden Arten gleich ---------- */
+  class Dienst extends Sender {
+    constructor(d, id, themen) { super(); this.d = d; this.id = id; this.themen = themen; this.offen = false; this.zu = false; this._start(); }
+    _anschluss(url, art) {
+      this.belegt = false; let w; try { w = this.ws = new WebSocket(url, art); } catch (e) { return this.melde('aus', e.message); }
+      w.onclose = () => { clearInterval(this._puls); const war = this.offen; this.offen = false; if (!this.zu) { this.melde('aus', war ? 'getrennt' : 'keine Antwort'); setTimeout(() => this.zu || this._start(), this.belegt ? 6000 : war ? 1200 : 5000); } };
+      return w;
+    }
+    _auf(zeichen, ms) { const w = this.ws; this.offen = true; this._puls = setInterval(() => { if (w.readyState === 1) w.send(zeichen); }, ms); this.melde('auf'); }
+    schluss() { this.zu = true; clearInterval(this._puls); try { this.ws.close(); } catch (e) { } }
+  }
+  /* ---------- PeerJS-Dienst ---------- */
+  class PeerDienst extends Dienst {
+    _start() {
+      const w = this._anschluss(this.d.url + '?key=peerjs&id=' + encodeURIComponent(this.id) + '&token=' + zufall(10, 'abcdefghijkmnpqrstuvwxyz') + '&version=1.5.5'); if (!w) return;
+      w.onmessage = m => {
+        let j; try { j = JSON.parse(m.data); } catch (e) { return; }
+        if (j.type === 'OPEN') this._auf('{"type":"HEARTBEAT"}', 5000);
+        else if (j.type === 'ID-TAKEN') { this.belegt = true; this.melde('belegt'); w.close(); }
+        else if ((j.type === 'OFFER' || j.type === 'ANSWER' || j.type === 'CANDIDATE') && j.payload) this.melde('peer', j.type, j.src, j.payload);
+      };
+    }
+    sende(type, dst, payload) { if (this.offen && this.ws.readyState === 1) this.ws.send(JSON.stringify({ type, payload, dst })); }
+  }
+
+  /* ---------- MQTT (nur das Nötigste von Version 3.1.1) ---------- */
+  const mstr = t => { const b = te.encode(t); return [b.length >> 8, b.length & 255, ...b]; };
+  const mpaket = (kopf, ...teile) => { const n = teile.reduce((a, t) => a + t.length, 0), l = []; let x = n; do { let b = x % 128; x = x >> 7; if (x) b |= 128; l.push(b); } while (x); const u = new Uint8Array(1 + l.length + n); u[0] = kopf; u.set(l, 1); let p = 1 + l.length; for (const t of teile) { u.set(t, p); p += t.length; } return u; };
+  class MqttDienst extends Dienst {
+    _start() {
+      const w = this._anschluss(this.d.url, 'mqtt'); if (!w) return;
+      w.binaryType = 'arraybuffer'; let puffer = new Uint8Array(0);
+      w.onopen = () => w.send(mpaket(0x10, mstr('MQTT'), [4, 2, 0, 40], mstr('oks' + zufall(14, 'abcdefghijkmnpqrstuvwxyz'))));
+      w.onmessage = m => {
+        const n = new Uint8Array(m.data), a = new Uint8Array(puffer.length + n.length); a.set(puffer); a.set(n, puffer.length); puffer = a;
+        for (;;) {
+          let l = 0, s = 0, i = 1; for (; ; i++) { if (i >= puffer.length) return; l |= (puffer[i] & 127) << s; s += 7; if (!(puffer[i] & 128)) break; }
+          if (puffer.length < i + 1 + l) return;
+          const typ = puffer[0] >> 4, qos = puffer[0] >> 1 & 3, p = puffer.subarray(i + 1, i + 1 + l); puffer = puffer.slice(i + 1 + l);
+          if (typ === 2) { if (p[1] !== 0) { w.close(); return; } w.send(mpaket(0x82, [0, 1], ...this.themen.map(t => [...mstr(t), 0]))); }
+          else if (typ === 9) this._auf(new Uint8Array([0xC0, 0]), 20000);
+          else if (typ === 3) { const tl = p[0] << 8 | p[1]; this.melde('daten', td.decode(p.subarray(2 + tl + (qos ? 2 : 0)))); }
+        }
+      };
+    }
+    schick(ziel, text) { if (this.offen && this.ws.readyState === 1) this.ws.send(mpaket(0x30, mstr(ziel), te.encode(text))); }
+  }
+
+  /* ---------- Raum: alle Vermittler zusammen, verschlüsselt, ohne Doppelte ---------- */
+  class Raum extends Sender {
+    constructor(code, id, gastgeber, gen) { super(); this.code = code; this.id = id; this.gastgeber = gastgeber; this.gen = gen || 1; this.dienste = []; this.gesehen = new Map(); this.partner = new Map(); this.zu = false; this.bereit = this._start(); }
+    async _start() {
+      const h = hex(await sha('oks-raum|' + this.code)); this.h = h.slice(0, 20);
+      this.key = await crypto.subtle.importKey('raw', await sha('oks-schluessel|' + this.code), 'AES-GCM', false, ['encrypt', 'decrypt']);
+      if (this.zu) return;
+      const themen = ['oks1/' + this.h + '/' + this.id]; if (this.gastgeber) themen.push('oks1/' + this.h + '/gast');
+      const pid = this.gastgeber ? this.gastPeer(this.gen) : 'oksc' + neueId();
+      for (const d of opt.dienste) {
+        const s = d.art === 'peer' ? new PeerDienst(d, pid) : new MqttDienst(d, this.id, themen);
+        s.on('auf', () => { log(d.name + ' verbunden'); this.melde('auf', d); }).on('aus', g => { log(d.name + ': ' + g); this.melde('aus', d, g); }).on('belegt', () => this.melde('belegt', d)).on('daten', t => this._rein(t)).on('peer', (typ, von, p) => { if (!this.zu) this.melde('peer', typ, von, p); });
+        if (s instanceof PeerDienst) this.peer = s;
+        this.dienste.push(s);
+      }
+    }
+    get offen() { return this.dienste.some(d => d.offen); }
+    get offenM() { return this.dienste.some(d => d.offen && d instanceof MqttDienst); }
+    gastPeer(gen) { return 'oks' + this.h + 'g' + gen; }
+    async schick(an, obj, sparsam) {
+      if (!this.key || this.zu) return;
+      const o = Object.assign({ von: this.id, an, n: zufall(8, 'abcdefghijkmnpqrstuvwxyz23456789'), dz: this.dienste.filter(d => d.offen && d instanceof MqttDienst).map(d => d.d.url) }, obj), iv = crypto.getRandomValues(new Uint8Array(12));
+      const c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, this.key, te.encode(JSON.stringify(o)))), a = new Uint8Array(12 + c.length); a.set(iv); a.set(c, 12);
+      let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode(...a.subarray(i, i + 8192));
+      const text = btoa(s), z = 'oks1/' + this.h + '/' + (an === '*' ? 'gast' : an);
+      /* Spieldaten auf dem Umweg nur über einen MQTT-Dienst, sonst käme alles mehrfach an */
+      const l = sparsam ? this._umwegDienst(an) : this.dienste.filter(d => d instanceof MqttDienst);
+      for (const d of l) d.schick(z, text);
+    }
+    /* den Dienst nehmen, den beide Seiten gerade offen haben */
+    _umwegDienst(an) {
+      const p = this.partner.get(an), m = d => d.offen && d instanceof MqttDienst; return [this.dienste.find(d => m(d) && (!p || p.includes(d.d.url))) || this.dienste.find(m)].filter(Boolean);
+    }
+    async _rein(text) {
+      let o; try { const b = atob(text), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); o = JSON.parse(td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: a.subarray(0, 12) }, this.key, a.subarray(12)))); } catch (e) { return; }
+      if (this.zu || !o || o.von === this.id || this.gesehen.has(o.n) || (o.an !== '*' && o.an !== this.id)) return;
+      if (o.an === '*' && !this.gastgeber) return;
+      if (Array.isArray(o.dz)) this.partner.set(o.von, o.dz);
+      this.gesehen.set(o.n, 1); if (this.gesehen.size > 600) { let k = 300; for (const x of this.gesehen.keys()) { if (!k--) break; this.gesehen.delete(x); } }
+      this.melde('nachricht', o);
+    }
+    schluss() { this.zu = true; for (const d of this.dienste) d.schluss(); }
+  }
+
+  /* ---------- Netz erkennen: gleiche öffentliche Adresse = gleicher Anschluss ---------- */
+  async function netzKennung(ms) {
+    if (!W.RTCPeerConnection) return { ok: false };
+    let pc; const r = { ok: false, v4: '', v6: '', udp: false };
+    try {
+      pc = new RTCPeerConnection({ iceServers: opt.stun }); pc.createDataChannel('x'); const roh = new Set();
+      await new Promise(async fertig => {
+        const t = setTimeout(fertig, ms || 4000);
+        pc.onicecandidate = e => { if (!e.candidate) { clearTimeout(t); return fertig(); } const c = e.candidate.candidate.split(' '); r.ok = true; if (c[7] === 'srflx') roh.add(c[4]); else if (c[7] === 'host' && c[4].includes(':') && !/^f[cde]/i.test(c[4])) roh.add(c[4]); };
+        await pc.setLocalDescription(await pc.createOffer());
+      });
+      for (const a of roh) if (a.includes(':')) r.v6 = hex(await sha('n|' + a.split(':').slice(0, 4).join(':'))).slice(0, 12); else { r.v4 = hex(await sha('n|' + a)).slice(0, 12); r.udp = true; }
+      if (r.v6) r.udp = true;
+    } catch (e) { r.fehler = e.message; }
+    try { pc && pc.close(); } catch (e) { }
+    const v = navigator.connection; r.mobil = !!(v && v.type === 'cellular');
+    return r;
+  }
+  function gleichesNetz(a, b) { if (!a || !b) return null; if (a.v4 && b.v4) return a.v4 === b.v4; if (a.v6 && b.v6) return a.v6 === b.v6; return null; }
+
+  /* ---------- Leitung zu einem Gerät ---------- */
+  const mitte = l => { const a = l.slice().sort((x, y) => x - y); return a[a.length >> 1]; };
+  class Leitung extends Sender {
+    constructor(raum, ziel, anrufer, sid, peer) {      // peer: { ziele: [Kennungen], meta } = Aufbau über den PeerJS-Dienst
+      super(); this.peer = peer || null; this.raum = raum; this.ziel = ziel; this.anrufer = anrufer; this.sid = sid; this.art = 'aus'; this.zuletzt = performance.now(); this.wartend = []; this.zu = false; this.folge = 0; this.antwort = []; this.messungNeu();
+      if (opt.direktVerbieten || !W.RTCPeerConnection) return;
+      const pc = this.pc = new RTCPeerConnection({ iceServers: opt.stun });
+      pc.onicecandidate = e => { if (e.candidate) this._post({ t: 'ice', c: e.candidate.toJSON() }); };
+      pc.onconnectionstatechange = () => { log('Leitung ' + pc.connectionState); if (pc.connectionState === 'failed') this.melde('gescheitert'); };
+      if (anrufer) { this._kanal(pc.createDataChannel('s', { ordered: true }), 's'); this._kanal(pc.createDataChannel('l', { ordered: false, maxRetransmits: 0 }), 'l'); this._ruf(); }
+      else pc.ondatachannel = e => this._kanal(e.channel, e.channel.label);
+    }
+    _kanal(k, n) {
+      this['k' + n] = k; k.binaryType = 'arraybuffer';
+      k.onopen = () => { if (this.ks && this.kl && this.ks.readyState === 'open' && this.kl.readyState === 'open' && this.art !== 'direkt') { this.art = 'direkt'; log('direkt verbunden'); this._artPruefen(); this.melde('auf', 'direkt'); } };
+      k.onmessage = e => this._rein(e.data);
+      k.onclose = () => { if (this.art === 'direkt' && !this.zu) { this.art = 'aus'; this.melde('weg'); } };
+    }
+    _post(o) {
+      if (!this.peer) return this.raum.schick(this.ziel, Object.assign({ sid: this.sid }, o));
+      const d = this.raum.peer, id = 'dc_' + this.sid; if (!d) return;
+      for (const z of this.peer.ziele) {
+        if (o.t === 'ruf') d.sende('OFFER', z, { sdp: { type: 'offer', sdp: o.d }, type: 'data', connectionId: id, metadata: this.peer.meta, label: 's', reliable: true, serialization: 'json' });
+        else if (o.t === 'antwort') d.sende('ANSWER', z, { sdp: { type: 'answer', sdp: o.d }, type: 'data', connectionId: id });
+        else d.sende('CANDIDATE', z, { candidate: o.c, type: 'data', connectionId: id });
+      }
+    }
+    async _ruf() { try { await this.pc.setLocalDescription(await this.pc.createOffer()); this._post({ t: 'ruf', d: this.pc.localDescription.sdp }); } catch (e) { log('Ruf: ' + e.message); this.melde('gescheitert'); } }
+    async signal(o) {
+      if (!this.pc || this.zu) return;
+      try {
+        if (o.t === 'ruf') { await this.pc.setRemoteDescription({ type: 'offer', sdp: o.d }); await this.pc.setLocalDescription(await this.pc.createAnswer()); this._post({ t: 'antwort', d: this.pc.localDescription.sdp }); }
+        else if (o.t === 'antwort') { if (this.pc.signalingState !== 'have-local-offer') return; await this.pc.setRemoteDescription({ type: 'answer', sdp: o.d }); }
+        else if (o.t === 'ice') { if (!this.pc.remoteDescription) { this.wartend.push(o); return; } await this.pc.addIceCandidate(o.c).catch(() => { }); return; }
+        const w = this.wartend; this.wartend = []; for (const x of w) await this.pc.addIceCandidate(x.c).catch(() => { });
+      } catch (e) { log('Signal ' + o.t + ': ' + e.message); }
+    }
+    umweg() { if (this.art === 'direkt') return; this.art = 'umweg'; log('Umweg über Vermittler'); this.melde('auf', 'umweg'); }
+    async _artPruefen() {
+      await warte(700); this.weg = 'direkt';
+      try { const st = await this.pc.getStats(), m = {}; st.forEach(r => { m[r.id] = r; }); let p = null; st.forEach(r => { if (r.type === 'transport' && r.selectedCandidatePairId) p = m[r.selectedCandidatePairId]; }); if (!p) st.forEach(r => { if (r.type === 'candidate-pair' && r.state === 'succeeded' && r.nominated) p = r; }); if (p) { const a = m[p.localCandidateId], b = m[p.remoteCandidateId]; this.weg = a && b && a.candidateType === 'host' && (b.candidateType === 'host' || b.candidateType === 'prflx') ? 'wlan' : 'netz'; } } catch (e) { }
+      this.melde('weg-bekannt', this.weg);
+    }
+    /* sicher = kommt garantiert und in Reihenfolge an; sonst darf ein Paket verloren gehen (Spielstand) */
+    schick(o, sicher, frei, text) {      /* frei: auf dem Umweg ohne Drosselung (nur kleine, seltene Pakete). text: o schon gepackt */
+      if (this.zu) return false;
+      if (this.art === 'direkt') { const k = sicher ? this.ks : this.kl; if (k.readyState !== 'open') return false; if (!sicher && k.bufferedAmount > 16000) return false; try { k.send(text || JSON.stringify(o)); return true; } catch (e) { return false; } }
+      if (this.art === 'umweg') { const j = performance.now(); if (!sicher && !frei) { if (j - (this._zl || 0) < 140) return false; this._zl = j; } this.raum.schick(this.ziel, { t: 'd', sid: this.sid, f: sicher ? ++this.folge : 0, d: o }, true); return true; }
+      return false;
+    }
+    /* Paket vom Umweg; sichere haben eine Nummer, doppelte und überholte fallen weg */
+    umwegRein(o) { if (o.f) { if (o.f <= (this.letzte || 0)) return; this.letzte = o.f; } this.verarbeite(o.d); }
+    _rein(text) { this.zuletzt = performance.now(); let o; try { o = JSON.parse(text); } catch (e) { return; } this.verarbeite(o); }
+    verarbeite(o) { this.zuletzt = performance.now(); if (o.t === 'ping') return this.schick({ t: 'pong', z: o.z }, false, true); if (o.t === 'pong') return this._pong(o.z); this.melde('daten', o); }
+    /* Antwortzeit und Verlust. Im direkten Betrieb kommen die Pings dicht hintereinander: So schläft auch das Funkmodul des Handys zwischen zwei Spielständen nicht ein. */
+    messungNeu() { this.runde = { ms: [], los: 0, ab: performance.now() }; }
+    pingen() { const j = performance.now(); if (this.schick({ t: 'ping', z: j }, false, true)) this.runde.los++; }
+    _pong(z) { const j = performance.now(), ms = j - z; if (!(ms >= 0 && ms < 60000)) return; this.antwort.push({ j, ms }); while (this.antwort.length > 60 || (this.antwort.length > 5 && j - this.antwort[0].j > 5000)) this.antwort.shift(); if (z >= this.runde.ab) this.runde.ms.push(ms); this.melde('ping', ms, j); }
+    /* mittlere Antwortzeit der letzten Sekunden, 0 = noch keine */
+    get ping() { return this.antwort.length ? Math.max(1, Math.round(mitte(this.antwort.map(a => a.ms)))) : 0; }
+    /* ganze Runde: Mittel, schlechtester Wert, verlorene Pakete in Prozent */
+    bilanz() { const { ms, los } = this.runde; if (ms.length < 3) return null; let s = 0; for (const x of ms) if (x > s) s = x; return { m: Math.max(1, Math.round(mitte(ms))), s: Math.round(s), v: Math.max(0, Math.round(100 - ms.length / Math.max(1, los - 1) * 100)) }; }
+    schluss() { this.zu = true; this.art = 'aus'; try { this.pc && this.pc.close(); } catch (e) { } }
+  }
+
+  /* ---------- Gastgeber ---------- */
+  class Gastgeber extends Sender {
+    constructor(code, id, gen) {
+      super(); this.code = code; this.id = id; this.gen = gen || 1; this.leitungen = new Map(); this.netz = null; this.zu = false;
+      this.raum = new Raum(code, id, true, this.gen).on('nachricht', o => this._post(o)).on('peer', (t, v, p) => this._peer(t, v, p)).on('auf', d => this.melde('vermittler', this.raum.offen, d)).on('aus', d => this.melde('vermittler', this.raum.offen, d)).on('belegt', () => this.melde('belegt'));
+      netzKennung().then(n => { this.netz = n; this.melde('netz', n); });
+      this._t = setInterval(() => this._puls(), 1000); this._t2 = setInterval(() => { for (const l of this.leitungen.values()) if (l.art === 'direkt') l.pingen(); }, 250);
+    }
+    /* Anfrage über den PeerJS-Dienst: Angaben stehen im Feld metadata, Absagen gehen durch die fertige Leitung */
+    _peer(typ, von, p) {
+      if (this.zu || !p) return; const sid = String(p.connectionId || '').slice(3);
+      if (typ === 'CANDIDATE') { const l = [...this.leitungen.values(), ...(this.absagen || [])].find(l => l.sid === sid); if (l && p.candidate) l.signal({ t: 'ice', c: p.candidate }); return; }
+      const m = p.metadata; if (typ !== 'OFFER' || !p.sdp || !m || m.app !== 'oks' || typeof m.von !== 'string' || !sid) return;
+      const a = this.annahme ? this.annahme(m) : { ok: true }, l = new Leitung(this.raum, m.von, false, sid, { ziele: [von] });
+      if (!a.ok) { (this.absagen = this.absagen || []).push(l); l.on('auf', () => { l.schick({ t: 'nein', g: a.grund }, true); setTimeout(() => { l.schluss(); this.absagen = this.absagen.filter(x => x !== l); }, 1500); }); }
+      else { const alt = this.leitungen.get(m.von); if (alt) alt.schluss(); l.netz = m.netz; l.info = m.info; l.gleich = gleichesNetz(this.netz, m.netz); l.on('auf', () => l.schick({ t: 'ja', id: this.id, gen: this.gen, netz: this.netz }, true)); this._anhaengen(l); this.leitungen.set(m.von, l); }
+      l.signal({ t: 'ruf', d: p.sdp.sdp });
+    }
+    _post(o) {
+      if (this.zu) return;
+      if (o.t === 'hallo') {
+        const a = this.annahme ? this.annahme(o) : { ok: true };
+        if (!a.ok) return this.raum.schick(o.von, { t: 'nein', g: a.grund, gen: this.gen });
+        let l = this.leitungen.get(o.von);
+        if (!l || l.sid !== o.sid) { if (l) l.schluss(); l = new Leitung(this.raum, o.von, false, o.sid); l.netz = o.netz; l.info = o.info; l.gleich = gleichesNetz(this.netz, o.netz); this._anhaengen(l); this.leitungen.set(o.von, l); }
+        if (l.art !== 'direkt') this.raum.schick(o.von, { t: 'ja', sid: o.sid, gen: this.gen, netz: this.netz });
+        return;
+      }
+      if (o.t === 'suche') return this.raum.schick(o.von, { t: 'hier', gen: this.gen });
+      const l = this.leitungen.get(o.von); if (!l || o.sid !== l.sid) return;
+      if (o.t === 'umweg') { if (!l.gemeldet || l.art === 'aus') l.umweg(); return; }
+      if (o.t === 'd') { if (l.art === 'aus') l.umweg(); return l.umwegRein(o); }
+      if (o.t === 'tschuess') { this._weg(l, true); return; }
+      l.signal(o);
+    }
+    _anhaengen(l) {
+      l.on('auf', art => { l.gemeldet = true; this.melde('verbunden', l.ziel, art, l); }).on('weg-bekannt', () => this.melde('art', l.ziel, l)).on('daten', o => { if (o.t === 'tschuess') return this._weg(l, true); this.melde('daten', l.ziel, o); }).on('weg', () => this._weg(l));
+    }
+    _weg(l, gewollt) { if (this.leitungen.get(l.ziel) !== l) return; this.leitungen.delete(l.ziel); l.schluss(); if (l.gemeldet) this.melde('getrennt', l.ziel, gewollt); }
+    _puls() { const j = performance.now(); if (this._pz && j - this._pz > 4000) for (const l of this.leitungen.values()) l.zuletzt = j; this._pz = j; for (const l of [...this.leitungen.values()]) { if (l.art === 'umweg') l.pingen(); if (j - l.zuletzt > (l.art === 'umweg' ? 12000 : l.art === 'aus' ? 25000 : 6000)) this._weg(l); } }
+    an(id, o, sicher) { const l = this.leitungen.get(id); return l ? l.schick(o, sicher) : false; }
+    /* Wer kommt über einen anderen Anschluss? ich = alle anderen teilen sich einen, nur der Gastgeber nicht (dann läuft das VPN wohl bei ihm) */
+    fremd() { const l = [...this.leitungen.values()].filter(l => l.gemeldet), f = l.filter(l => l.gleich === false); return { ids: f.map(l => l.ziel), ich: f.length > 1 && f.length === l.length && f.every(x => gleichesNetz(x.netz, f[0].netz)) }; }
+    alle(o, sicher) { if (!this.leitungen.size) return; const text = JSON.stringify(o); for (const l of this.leitungen.values()) l.schick(o, sicher, false, text); }
+    rauswurf(id) { const l = this.leitungen.get(id); if (l) { l.schick({ t: 'raus' }, true); setTimeout(() => this._weg(l, true), 300); } }
+    schluss() { this._halt(); setTimeout(() => this.sofortAus(), 250); }
+    sofortAus() { this._halt(); for (const l of this.leitungen.values()) l.schluss(); this.raum.schluss(); }
+    _halt() { this.zu = true; clearInterval(this._t); clearInterval(this._t2); }
+  }
+
+  /* ---------- Mitspieler ---------- */
+  class Mitspieler extends Sender {
+    constructor(code, id, info) {
+      super(); this.code = code; this.id = id; this.info = info || {}; this.zu = false; this.gen = 0; this.zustand = 'start'; this.leitung = null; this.netz = null; this.gastNetz = null;
+      this.raum = new Raum(code, id, false).on('nachricht', o => this._post(o)).on('peer', (t, v, p) => this._peer(t, v, p)).on('auf', () => { this.melde('vermittler', true); if (this.zustand === 'suche') this._hallo(); }).on('aus', () => this.melde('vermittler', this.raum.offen));
+      this.start = performance.now(); this._t = setInterval(() => this._puls(), 500); this._t2 = setInterval(() => { if (this.zustand === 'da' && this.leitung && this.leitung.art === 'direkt') this.leitung.pingen(); }, 100); this._verbinden();
+    }
+    async _verbinden() {
+      this.zustand = 'vermittler'; this.melde('schritt', 'vermittler');
+      const n = netzKennung(3000).then(x => { this.netz = x; });
+      const bis = performance.now() + 9000; await this.raum.bereit;
+      while (!this.zu && !this.raum.offen && performance.now() < bis) await warte(100);
+      if (this.zu) return;
+      if (!this.raum.offen) return this._fehler(navigator.onLine === false ? 'offline' : 'vermittler');
+      await Promise.race([n, warte(1800)]); if (this.zu) return;
+      this._neueSuche();
+    }
+    _neueSuche() { this._leitungenWeg(); this.sid = neueId(); this.zustand = 'suche'; this.sucheSeit = performance.now(); this.melde('schritt', 'suche'); this._hallo(); }
+    _hallo() { this._hz = performance.now(); this.raum.schick('*', { t: 'hallo', sid: this.sid, proto: PROTO, netz: this.netz, info: this.info }); }
+    _probeWeg() { if (this.probe) { this.probe.schluss(); this.probe = null; } }
+    _leitungenWeg() { this._probeWeg(); if (this.leitung) { this.leitung.schluss(); this.leitung = null; } }
+    /* Meldet sich über MQTT niemand (oder ist es gesperrt): beim Gastgeber über den PeerJS-Dienst anklopfen */
+    _anklopfen() {
+      const g = this.gen || 1, sid = neueId(), r = this.raum; this.klopfZeit = performance.now();
+      const l = this.probe = new Leitung(r, '', true, sid, { ziele: [g, g + 1, g + 2].map(x => r.gastPeer(x)), meta: { app: 'oks', von: this.id, sid, proto: PROTO, netz: this.netz, info: this.info } });
+      this._horche(l); l.on('auf', () => { if (this.probe !== l) return; this.probe = null; this.leitung = l; this.sid = sid; this._da('direkt', l); });
+    }
+    _peer(typ, von, p) {
+      const l = this.probe; if (this.zu || !l || !p || p.connectionId !== 'dc_' + l.sid) return;
+      if (typ === 'ANSWER' && p.sdp) { if (this.zustand === 'suche') { this.zustand = 'leitung'; this.leitungSeit = performance.now(); this.melde('schritt', 'leitung'); } l.signal({ t: 'antwort', d: p.sdp.sdp }); } else if (typ === 'CANDIDATE' && p.candidate) l.signal({ t: 'ice', c: p.candidate });
+    }
+    _da(art, l) { this.zustand = 'da'; l.zuletzt = performance.now(); this.melde('verbunden', art, l); }
+    _horche(l) {
+      l.on('weg-bekannt', () => this.melde('art', l)).on('ping', (ms, j) => this.melde('ping', ms, j)).on('weg', () => this._abriss()).on('gescheitert', () => { if (this.zustand === 'leitung') this.leitungSeit = -1e9; }).on('daten', d => {
+        if (d.t === 'ja') { this.host = d.id; this.gen = d.gen; this.gastNetz = d.netz; this.gleich = gleichesNetz(this.netz, d.netz); return this.melde('art', l); }
+        if (d.t === 'nein') { this.zustand = 'fehler'; return this._fehler(d.g); }
+        this.melde('daten', d);
+      });
+    }
+    _post(o) {
+      if (this.zu) return;
+      if (o.t === 'nein' && this.zustand === 'suche') return this._fehler(o.g);
+      if (o.t === 'ja' && o.sid === this.sid && (this.zustand === 'suche')) {
+        this.host = o.von; this.gen = o.gen; this.gastNetz = o.netz; this.gleich = gleichesNetz(this.netz, o.netz); this.zustand = 'leitung'; this.leitungSeit = performance.now(); this.melde('schritt', 'leitung');
+        const l = this.leitung = new Leitung(this.raum, o.von, true, this.sid);
+        this._probeWeg(); this._horche(l); l.on('auf', art => this._da(art, l));
+        return;
+      }
+      if (!this.leitung || o.von !== this.host || o.sid !== this.sid) return;
+      if (o.t === 'd') { if (this.leitung.art === 'umweg') this.leitung.umwegRein(o); return; }
+      this.leitung.signal(o);
+    }
+    _puls() {
+      const j = performance.now(); if (this.zu) return;
+      if (this._pz && j - this._pz > 4000 && this.leitung) this.leitung.zuletzt = j - 2000; this._pz = j;
+      if (this.zustand === 'suche') { if (j - this._hz > 1500) this._hallo(); if (this.raum.peer && this.raum.peer.offen && !opt.direktVerbieten && (!this.probe || j - this.klopfZeit > 6000) && (!this.raum.offenM || j - this.sucheSeit > 2200)) { this._probeWeg(); this._anklopfen(); } if (j - this.sucheSeit > (this.wieder ? this.geduld || 7000 : 12000)) return this._fehler(this.wieder ? 'gastgeberweg' : 'keinelobby'); }
+      if (this.zustand === 'leitung' && this.probe && j - this.leitungSeit > 10000) { this._probeWeg(); return this._fehler('keinweg'); }
+      if (this.zustand === 'leitung' && this.leitung && j - this.leitungSeit > (opt.direktVerbieten ? 300 : 9000)) {
+        this.direktGescheitert = true; this.leitung.umweg(); this.raum.schick(this.host, { t: 'umweg', sid: this.sid });
+      }
+      if (this.zustand === 'da' && this.leitung) { const l = this.leitung; if (l.art === 'umweg' && j - (this._pg || 0) > 900) { this._pg = j; l.pingen(); } if (j - l.zuletzt > (l.art === 'umweg' ? 9000 : 3500)) this._abriss(); }
+    }
+    _abriss() { if (this.zu || this.zustand !== 'da') return; log('Verbindung abgerissen'); this.loslassen(); this.melde('getrennt'); }
+    loslassen() { this.zustand = 'abriss'; this._leitungenWeg(); }
+    wiederverbinden(geduld) { this.wieder = true; this.geduld = geduld; if (this.raum.offen) this._neueSuche(); else this._verbinden(); }
+    schick(o, sicher) { return this.leitung ? this.leitung.schick(o, sicher !== false) : false; }
+    _fehler(g) { this.zustand = 'fehler'; log('Fehler: ' + g); this.melde('fehler', g); }
+    schluss() { if (this.leitung && !this.leitung.schick({ t: 'tschuess' }, true)) this.raum.schick(this.host, { t: 'tschuess', sid: this.sid }); this.zu = true; clearInterval(this._t); clearInterval(this._t2); setTimeout(() => { this._probeWeg(); if (this.leitung) this.leitung.schluss(); this.raum.schluss(); }, 250); }
+  }
+
+  /* Gibt es zu diesem Code schon einen Gastgeber? Antwort: Generation oder 0 */
+  async function sucheGastgeber(code, id, ms) {
+    const r = new Raum(code, id + 'x', false); await r.bereit; let gen = 0; r.on('nachricht', o => { if (o.t === 'hier') gen = Math.max(gen, o.gen); });
+    const bis = performance.now() + ms; let z = 0; while (performance.now() < bis && !gen) { if (r.offen && performance.now() - z > 700) { z = performance.now(); r.schick('*', { t: 'suche' }); } await warte(80); }
+    r.schluss(); return gen;
+  }
+
+  return { PROTO, Gastgeber, Mitspieler, Raum, neuerCode, neueId, netzKennung, gleichesNetz, sucheGastgeber, protokoll, log, opt, ZEICHEN };
+})(self);
+
+/* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
+/* OKS – Spielleitung für mehrere Handys. Läuft nur auf dem Gastgeber-Handy und kennt weder Anzeige noch Speicher.
+   Zwei Sorten Wissen, streng getrennt:
+   - oeffentlich(): das dürfen alle wissen, auch der Fernseher und der Nachfolger des Gastgebers.
+   - privat(id):    das bekommt nur dieses eine Handy (eigene Karte, eigene Stimme).
+   Alles Geheime steht in this.R und verlässt das Gastgeber-Handy nur über privat(id), bis zur Auflösung.
+   Neues Spiel: erst festlegen, was öffentlich ist und was privat, dann den Mithör-Test ergänzen (tests/leitung.test.mjs).
+   Ablauf Impostor: lobby → karten → reden → wahl → (wahl 2 = Stichwahl) → raten oder ende. */
+var OLeitung = (function () {
+  'use strict';
+  const MAX = 10, MAX_ZUSCHAUER = 4, MIN = 3, FARBEN = 10;
+  const mischen = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const name16 = t => String(t == null ? '' : t).replace(/\s+/g, ' ').trim().slice(0, 16);
+  const maxImpostoren = n => Math.max(1, Math.floor((n - 1) / 2));
+
+  class Spielleiter {
+    /* o: { id, netz, code, gen, name, version, einst, karte(einst) → {wort, hinweis, kat}, stand (öffentlicher Stand des ausgefallenen Gastgebers) } */
+    constructor(o) {
+      this.o = o; this.id = o.id; this.netz = o.netz; this.gen = o.gen || 1; this.code = o.code; this._h = {}; this.nr = 0; this.zu = false;
+      this.leute = new Map(); this.schau = new Set(); this.reserviert = new Map(); this.gesperrt = new Set(); this.phase = 'lobby'; this.runde = 0; this.R = null; this.meldung = '';
+      this.einst = Object.assign({ n: 1, hint: true, showCat: true, timer: 0, cats: [] }, o.einst);
+      if (o.stand) this._uebernehmen(o.stand); else this._neu(this.id, o.name).da = true;
+      const n = this.netz; n.annahme = x => this._annahme(x);
+      n.on('verbunden', id => this._verbunden(id)).on('getrennt', (id, gewollt) => this._getrennt(id, gewollt)).on('daten', (id, x) => this._daten(id, x));
+      this._t = setInterval(() => this.senden(), 4000);      // Sicherheitsnetz für den Umweg, dort kann eine Nachricht verloren gehen
+    }
+    on(n, f) { (this._h[n] = this._h[n] || []).push(f); return this; }
+    melde(n, ...a) { for (const f of this._h[n] || []) f(...a); }
+
+    /* ---------- Leute ---------- */
+    _neu(id, name) {
+      let n = name16(name) || 'Gast', k = 2; const roh = n, weg = x => [...this.leute.values()].some(p => p.name.toLowerCase() === x.toLowerCase());
+      while (weg(n)) n = roh.slice(0, 13) + ' ' + k++;
+      const belegt = new Set([...this.leute.values()].map(p => p.c)); let c = 0; while (belegt.has(c) && c < FARBEN - 1) c++;
+      const p = { id, name: n, c, punkte: 0, da: false }; this.leute.set(id, p); return p;
+    }
+    /* Der Gastgeber ist ausgefallen: Namen und Punkte bleiben, die Runde ist weg. Die Karten kennt der Nachfolger nicht. */
+    _uebernehmen(L) {
+      for (const p of L.spieler) this.leute.set(p.id, { id: p.id, name: p.name, c: p.c, punkte: p.punkte, da: p.id === this.id });
+      this.einst = Object.assign(this.einst, L.einst); this.runde = L.runde;
+      this.meldung = ['lobby', 'ende'].includes(L.phase) ? 'Der Gastgeber ist weg. Ein anderes Handy hat übernommen, Namen und Punkte bleiben.' : 'Der Gastgeber ist weg. Die Runde ist abgebrochen, Namen und Punkte bleiben.';
+    }
+    _inRunde(id) { return !!this.R && this.R.leute.includes(id); }
+    _belegt() { const s = new Set(this.reserviert.keys()); for (const p of this.leute.values()) if (p.da || this._inRunde(p.id)) s.add(p.id); return s; }
+    _annahme(x) {
+      const i = x && x.info || {}, id = x && x.von; if (typeof id !== 'string' || !id || id === this.id) return { ok: false, grund: 'version' };
+      if (i.version !== this.o.version) return { ok: false, grund: 'version' };
+      const jetzt = Date.now(); for (const [k, r] of this.reserviert) if (jetzt - r.z > 20000) this.reserviert.delete(k);
+      if (i.zuschauer) { const n = new Set([...this.schau, ...[...this.reserviert].filter(r => r[1].schau).map(r => r[0])]); if (!n.has(id) && n.size >= MAX_ZUSCHAUER) return { ok: false, grund: 'zuvoll' }; this.reserviert.set(id, { z: jetzt, schau: true }); return { ok: true }; }
+      if (this.gesperrt.has(id)) return { ok: false, grund: 'raus' };
+      const b = this._belegt(); for (const [k, r] of this.reserviert) if (r.schau) b.delete(k);
+      if (!b.has(id) && b.size >= MAX) return { ok: false, grund: 'voll' };
+      this.reserviert.set(id, { z: jetzt, schau: false, name: i.name }); return { ok: true };
+    }
+    _verbunden(id) {
+      const r = this.reserviert.get(id); this.reserviert.delete(id);
+      if (r ? r.schau : this.schau.has(id)) { this.schau.add(id); return this.senden(); }
+      const p = this.leute.get(id) || this._neu(id, r && r.name); const neu = !p.da; p.da = true; this.senden(); if (neu) this.melde('neu', p.name);
+    }
+    _getrennt(id, gewollt) {
+      this.reserviert.delete(id); if (this.schau.delete(id)) return this.senden();
+      const p = this.leute.get(id); if (!p) return; p.da = false; if (gewollt) this._raus(id, p.punkte > 0 ? 'bleibt' : 'weg'); this.senden();
+    }
+    rauswerfen(id) { if (id === this.id || !this.leute.has(id)) return; this.gesperrt.add(id); this.netz.rauswurf(id); this.leute.get(id).da = false; this._raus(id, 'weg'); this.senden(); }
+    /* Jemand geht mit Absicht. Mitten in der Runde: weiter ohne die Person, solange das Spiel noch Sinn ergibt. */
+    _raus(id, liste) {
+      const p = this.leute.get(id), R = this.R; if (liste === 'weg') this.leute.delete(id);
+      if (!this._inRunde(id) || this.phase === 'ende' || this.phase === 'raten') return;
+      R.leute = R.leute.filter(x => x !== id); R.gegangen.push({ id, name: p.name, c: p.c }); delete R.stimmen[id]; for (const k of Object.keys(R.stimmen)) if (R.stimmen[k] === id) delete R.stimmen[k];
+      if (R.stich) R.stich = R.stich.filter(x => x !== id);
+      if (R.leute.length < MIN || !R.imps.some(x => R.leute.includes(x)) || (R.stich && R.stich.length < 2)) return this.abbrechen(p.name + ' ist gegangen. Die Runde zählt nicht.');
+      this._weiter();
+    }
+
+    /* ---------- Runde ---------- */
+    anwesend() { return [...this.leute.values()].filter(p => p.da); }
+    setze(k, w) { if (this.phase !== 'lobby') return; this.einst[k] = w; this.senden(); }
+    starten() {
+      if (!['lobby', 'ende'].includes(this.phase)) return false; const l = this.anwesend().map(p => p.id); if (l.length < MIN) return false;
+      const n = Math.min(this.einst.n, maxImpostoren(l.length)), imps = mischen(l).slice(0, n), brav = l.filter(x => !imps.includes(x)), k = this.o.karte(this.einst); if (!k) return false;
+      this.R = { leute: l, imps, wort: k.wort, hinweis: k.hinweis, kat: k.kat, beginnt: mischen(brav)[0], gesehen: new Set(), stimmen: {}, wahlNr: 0, stich: null, erg: null, gegangen: [] };
+      this.runde++; this.meldung = ''; this._phase('karten'); return true;
+    }
+    _phase(p) { this.phase = p; this.bis = p === 'reden' && this.einst.timer ? Date.now() + this.einst.timer * 60000 : 0; this.senden(); }
+    /* Sind alle fertig, geht es von selbst weiter. Wer nur kurz weg ist, auf den wird gewartet. */
+    _weiter() { const R = this.R; if (this.phase === 'karten' && R.leute.every(x => R.gesehen.has(x))) this._phase('reden'); else if (this.phase === 'wahl' && R.leute.every(x => R.stimmen[x])) this._zaehlen(); else this.senden(); }
+    gesehen(id, runde) { if (this.phase !== 'karten' || runde !== this.runde || !this._inRunde(id) || this.R.gesehen.has(id)) return; this.R.gesehen.add(id); this._weiter(); }
+    zumReden() { if (this.phase === 'karten') this._phase('reden'); }
+    zurWahl() { if (this.phase !== 'reden') return; this.R.wahlNr = 1; this.R.stimmen = {}; this._phase('wahl'); }
+    waehlbar(id) { const R = this.R; return (R.stich || R.leute).filter(x => x !== id); }
+    waehle(id, ziel, runde, wahlNr) { if (this.phase !== 'wahl' || runde !== this.runde || wahlNr !== this.R.wahlNr || !this._inRunde(id) || !this.waehlbar(id).includes(ziel)) return; this.R.stimmen[id] = ziel; this._weiter(); }
+    aufloesen() { if (this.phase === 'wahl' && Object.keys(this.R.stimmen).length) this._zaehlen(); }
+    _zaehlen() {
+      const R = this.R, z = {}; for (const x of Object.values(R.stimmen)) z[x] = (z[x] || 0) + 1;
+      const m = Math.max(...Object.values(z)), vorn = Object.keys(z).filter(x => z[x] === m), stimmen = Object.keys(z).map(x => [x, z[x]]).sort((a, b) => b[1] - a[1]);
+      if (vorn.length > 1 && R.wahlNr === 1) { R.wahlNr = 2; R.stich = vorn; R.stimmen = {}; return this._phase('wahl'); }
+      const namen = {}; for (const p of [...R.leute.map(x => this.leute.get(x)), ...R.gegangen]) namen[p.id] = [p.name, p.c];   // auch wer inzwischen gegangen ist
+      R.erg = { gewaehlt: vorn.length > 1 ? '' : vorn[0], stimmen, imps: R.imps, namen };
+      if (vorn.length === 1 && R.imps.includes(vorn[0])) return this._phase('raten');
+      this._ende('impostor', null);
+    }
+    urteil(richtig) { if (this.phase === 'raten') this._ende(richtig ? 'impostor' : 'gruppe', !!richtig); }
+    _ende(sieger, geraten) {
+      const R = this.R, plus = {}; for (const id of R.leute) { const p = this.leute.get(id), imp = R.imps.includes(id), n = sieger === 'impostor' ? (imp ? 2 : 0) : imp ? 0 : 1; if (p && n) { p.punkte += n; plus[id] = n; } }
+      Object.assign(R.erg, { sieger, geraten, plus, wort: R.wort, kat: R.kat }); this._phase('ende');
+    }
+    abbrechen(text) { this.R = null; this.meldung = text || ''; this._phase('lobby'); }
+    zurLobby() { if (this.phase === 'ende') this.abbrechen(''); else if (this.phase !== 'lobby') this.abbrechen('Der Gastgeber hat die Runde abgebrochen.'); }
+
+    /* ---------- Was wer erfährt ---------- */
+    oeffentlich() {
+      const R = this.R, ph = this.phase, fertig = id => !!R && (ph === 'karten' ? R.gesehen.has(id) : ph === 'wahl' ? !!R.stimmen[id] : false);
+      const sp = [...this.leute.values()].map(p => ({ id: p.id, name: p.name, c: p.c, punkte: p.punkte, da: p.da, dabei: this._inRunde(p.id), fertig: fertig(p.id) }));
+      return { code: this.code, gen: this.gen, host: this.id, nr: this.nr, phase: ph, runde: this.runde, einst: this.einst, meldung: this.meldung, zuschauer: this.schau.size, spieler: sp,
+        kat: R && this.einst.showCat && ph !== 'karten' ? R.kat : '', beginnt: R && ph === 'reden' ? R.beginnt : '', wahlNr: R ? R.wahlNr : 0, stich: R && ph === 'wahl' ? R.stich : null, rest: this.bis ? Math.max(0, this.bis - Date.now()) : 0,
+        erg: R && (ph === 'raten' || ph === 'ende') ? R.erg : null };
+    }
+    privat(id) {
+      const R = this.R; if (!R || this.phase === 'ende' || !this._inRunde(id)) return null; const imp = R.imps.includes(id), o = { imp, zahl: R.imps.length, kat: this.einst.showCat ? R.kat : '' };
+      if (imp) o.hinweis = this.einst.hint ? R.hinweis || '' : ''; else o.wort = R.wort;
+      if (this.phase === 'wahl') o.wahl = R.stimmen[id] || ''; return o;
+    }
+    senden() {
+      if (this.zu) return; this.nr++; const L = this.oeffentlich();
+      for (const p of this.leute.values()) if (p.id !== this.id && p.da) this.netz.an(p.id, { t: 'L', L, ich: this.privat(p.id) }, true);
+      for (const id of this.schau) this.netz.an(id, { t: 'L', L, ich: null }, true);
+      this.melde('L', L, this.privat(this.id));
+    }
+    _daten(id, x) {
+      if (!x || this.schau.has(id)) return; if (x.t === 'gesehen') this.gesehen(id, x.r); else if (x.t === 'wahl') this.waehle(id, x.id, x.r, x.w);
+    }
+    /* weiter: ein anderes Handy soll übernehmen. Sonst ist für alle Schluss. */
+    schluss(weiter) { if (this.zu) return; this._aus(); this.netz.alle({ t: 'zu', weiter: !!weiter }, true); this.netz.schluss(); }
+    abgeben() { this._aus(); this.netz.sofortAus(); }
+    _aus() { this.zu = true; clearInterval(this._t); }
+  }
+  return { Spielleiter, MAX, MAX_ZUSCHAUER, MIN, maxImpostoren };
+})();
+
+/* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
+/* OKS – Mehrere Handys: eröffnen, beitreten, zuschauen (Fernseher). Ansichten und Tasten.
+   Regeln und Geheimnisse liegen in leitung.js (nur auf dem Gastgeber-Handy), die Verbindung in netz.js.
+   Dieses Gerät kennt nur M.L (öffentlich) und M.ich (eigene Karte). Tasten heißen „mp…“ und kommen über act() aus spiel.js.
+   Die Fernseher-Ansicht (tv…) nutzt bewusst nur altes CSS: Der LG OLED42C2 hat einen Browser von 2020. */
+var MP = (function () {
+  'use strict';
+  const N = ONetz, C = '#8E3DB8';
+  const leer = () => ({ seite: 'start', ziel: '', code: '', vorCode: '', rolle: '', SL: null, MS: null, L: null, ich: null, lost: '', schritt: '', hinweis: '', fehler: '', nochmal: null, uhrBis: 0, fest: false, kopiert: false, abgelaufen: 0, qr: false, feld: '' });
+  let M = leer(), html = '', spaeter = false, uhr = null, vermittler = true;
+
+  /* ---------- Merken ---------- */
+  const sitzung = (k, w) => { try { if (w === undefined) return sessionStorage.getItem('oks-' + k) || ''; if (w) sessionStorage.setItem('oks-' + k, w); else sessionStorage.removeItem('oks-' + k); } catch (e) { } return ''; };
+  /* Die Kennung bleibt auf dem Gerät: Wer den Tab schließt und den QR-Code neu scannt, bekommt seinen Platz zurück. */
+  const MEINID = (() => { let id = ''; try { id = localStorage.getItem('oks-geraet') || ''; if (!/^[a-z0-9]{12}$/.test(id)) { id = N.neueId(); localStorage.setItem('oks-geraet', id); } } catch (e) { id = id || N.neueId(); } return id; })();
+  /* Zwei Tabs mit derselben Kennung würden sich gegenseitig hinauswerfen: Der neuere gewinnt. */
+  const TAB = N.neueId(), tabMelden = () => { try { localStorage.setItem('oks-tab', TAB); } catch (e) { } };
+  addEventListener('storage', e => { if (e.key === 'oks-tab' && e.newValue && e.newValue !== TAB && (M.SL || M.MS) && M.rolle !== 'schau') { if (M.SL) M.SL.abgeben(); M.SL = null; beendet('tab'); } });
+
+  /* ---------- Fehler, mit Lösung ---------- */
+  const FRITZ = 'Fritzbox: WLAN → Gastzugang → Haken bei „WLAN-Geräte dürfen untereinander kommunizieren“.';
+  const FEHLER = {
+    offline: ['Kein Internet', 'Zum Verbinden braucht OKS kurz Internet. Alle Spiele auf einem Handy gehen auch ohne.', ['Ist das WLAN eingeschaltet und verbunden?', 'Ist der Flugmodus aus?']],
+    vermittler: ['Vermittler nicht erreichbar', 'Internet scheint da zu sein, aber keiner der Vermittlungsdienste antwortet. Darüber finden sich eure Geräte.', ['VPN oder Werbeblocker kurz ausschalten', 'In einem Schul-, Firmen- oder Hotel-WLAN: einen Handy-Hotspot benutzen', 'Eine Minute warten und erneut versuchen']],
+    keinelobby: ['Kein Spiel mit diesem Code', 'Unter diesem Code meldet sich kein Gastgeber.', ['Code vergleichen, er steht groß auf dem Gastgeber-Handy und auf dem Fernseher', 'Das Handy des Gastgebers darf nicht gesperrt sein, OKS muss dort offen sein']],
+    keinweg: ['Dieses Netz blockiert die Verbindung', 'Der Gastgeber ist gefunden, aber euer Netz lässt keine Verbindung zu.', ['Alle in dasselbe normale WLAN gehen, nicht ins Gast-WLAN', 'VPN ausschalten', 'Klappt es nicht: Ein Handy macht einen Hotspot auf, alle verbinden sich damit', FRITZ]],
+    voll: ['Das Spiel ist voll', 'Es spielen schon ' + OLeitung.MAX + ' Handys mit.', ['Warte, bis ein Platz frei wird, oder schau zu']],
+    zuvoll: ['Schon genug Zuschauer', 'Es schauen schon ' + OLeitung.MAX_ZUSCHAUER + ' Geräte zu.', ['Ein anderes Gerät muss erst aufhören zuzuschauen']],
+    version: ['Unterschiedliche Versionen', 'Dein Gerät und das Gastgeber-Handy haben nicht dieselbe Fassung von OKS geladen.', ['Auf beiden Geräten die Seite neu laden, danach passt es wieder']],
+    raus: ['Du wurdest entfernt', 'Der Gastgeber hat deinen Platz freigemacht.', []],
+    zu: ['Das Spiel ist beendet', 'Der Gastgeber hat das Spiel geschlossen.', []],
+    gastgeberweg: ['Gastgeber nicht mehr erreichbar', 'Auch nach mehreren Versuchen antwortet kein Gastgeber.', ['Bist du noch im selben WLAN?', 'Eröffnet sonst ein neues Spiel']],
+    tab: ['In einem anderen Tab geöffnet', 'OKS läuft auf diesem Gerät jetzt in einem anderen Tab weiter.', []],
+    alt: ['Dieser Browser reicht nicht', 'Für mehrere Handys braucht OKS einen aktuellen Browser. Die Spiele auf einem Handy gehen trotzdem.', ['iPhone und iPad: Safari ab iOS 15', 'Android: Chrome, Firefox oder Samsung Internet in aktueller Version']]
+  };
+  const SCHRITT = { vermittler: 'Mit dem Internet verbinden …', suche: 'Gastgeber suchen …', leitung: 'Gastgeber gefunden, Verbindung aufbauen …' };
+
+  /* ---------- Ablauf der Verbindung (nach dem Vorbild von HRML) ---------- */
+  const kannNetz = () => !!(window.RTCPeerConnection && window.crypto && crypto.subtle);
+  const codeAus = t => { t = String(t || ''); const m = t.match(/#([A-Za-z0-9]{4})$/); return (m ? m[1] : t).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); };
+  const adresse = c => location.origin + location.pathname + '#' + c;
+  function trennen() { clearInterval(uhr); uhr = null; if (M.SL) M.SL.schluss(false); if (M.MS) M.MS.schluss(); M.SL = M.MS = null; sitzung('mehrere', ''); }
+  /* zurück zum Menü „Mehrere Handys“, Name und Punkte gibt es nur im laufenden Spiel */
+  function menue() { trennen(); const v = M.vorCode; M = leer(); M.vorCode = v; klasse(); wake(false); }
+  function beendet(g, nochmal) { trennen(); M = leer(); M.seite = 'fehler'; M.fehler = g; M.nochmal = nochmal || null; klasse(); wake(false); neu(true); }
+  const klasse = () => { document.body.classList.toggle('tv', M.rolle === 'schau'); document.documentElement.classList.toggle('mpan', !!M.rolle); };
+  function karte(einst) {
+    const pool = []; cats().filter(c => einst.cats.includes(c.id)).forEach(c => c.words.forEach(w => pool.push({ c, w }))); if (!pool.length) return null;
+    const p = deal('imp:' + einst.cats.join(), pool); return { wort: p.w.w, hinweis: p.w.h || '', kat: p.c.name };
+  }
+  function gastgeber(code, gen, stand) {
+    M.rolle = 'gast'; M.code = code; M.seite = 'raum'; M.lost = ''; vermittler = true; sitzung('mehrere', JSON.stringify({ code, gast: true })); tabMelden(); klasse();
+    const netz = new N.Gastgeber(code, MEINID, gen), seit = performance.now(), I = S.imp;
+    const SL = M.SL = new OLeitung.Spielleiter({ id: MEINID, netz, code, gen, version: VERSION, name: S.mp.name, einst: { n: I.n, hint: I.hint, showCat: I.showCat, timer: I.timer, cats: I.cats.slice() }, karte, stand });
+    SL.on('L', (L, ich) => { if (M.SL === SL) neuerStand(L, ich); }).on('neu', n => { if (M.SL === SL) ding(); });
+    netz.on('vermittler', offen => { if (M.SL !== SL || (!offen && performance.now() - seit < 9000)) return; if (offen !== vermittler) { vermittler = offen; neu(); } });
+    netz.on('getrennt', (id, gewollt) => { if (!gewollt && M.SL === SL && !netz.leitungen.size) setTimeout(() => nachsehen(SL), 20000); });
+    setTimeout(() => { if (M.SL === SL && !netz.raum.offen) { if (SL.anwesend().length < 2 && gen === 1) return beendet(navigator.onLine === false ? 'offline' : 'vermittler', eroeffnen); vermittler = false; neu(); } }, 11000);
+    SL.senden(); wake(true); uhrAn();
+  }
+  function eroeffnen() { if (!kannNetz()) return beendet('alt'); trennen(); M = leer(); ac(); gastgeber(N.neuerCode(), 1, null); neu(true); }
+  /* War dieses Handy länger weg oder allein, spielt vielleicht schon jemand anders den Gastgeber. Dann dort mitspielen. */
+  async function nachsehen(SL) {
+    if (M.SL !== SL || SL.netz.leitungen.size || SL.leute.size < 2) return; const g = await N.sucheGastgeber(M.code, MEINID, 2600); if (M.SL !== SL) return;
+    if (g > SL.gen) { SL.abgeben(); M.SL = null; return beitreten(M.code, false); } setTimeout(() => nachsehen(SL), 15000);
+  }
+  function beitreten(code, schau) {
+    if (!kannNetz()) return beendet('alt'); trennen(); M = leer(); M.rolle = schau ? 'schau' : 'mit'; M.code = code; M.seite = 'verbinde'; M.schritt = 'vermittler'; sitzung('mehrere', JSON.stringify({ code, schau })); if (!schau) tabMelden(); klasse(); ac();
+    const ms = M.MS = new N.Mitspieler(code, schau ? MEINID + 'z' : MEINID, { version: VERSION, name: S.mp.name, zuschauer: !!schau }), da = () => M.MS === ms;
+    ms.on('schritt', s => { if (!da()) return; M.schritt = s; neu(); if (s === 'leitung') setTimeout(() => { if (da() && ms.zustand === 'leitung') { M.hinweis = 'Das dauert länger als üblich. Fragt dein Browser nach dem Zugriff auf das lokale Netzwerk, erlaube ihn.'; neu(); } }, 4500); });
+    ms.on('verbunden', () => { if (!da()) return; M.lost = ''; wake(true); neu(); });
+    ms.on('daten', o => {
+      if (!da()) return;
+      if (o.t === 'L') { if (M.L && o.L.gen === M.L.gen && o.L.nr <= M.L.nr) return; neuerStand(o.L, o.ich); }
+      else if (o.t === 'raus') beendet('raus');
+      else if (o.t === 'zu') { if (!o.weiter || !M.L) return beendet('zu'); M.lost = 'Der Gastgeber ist gegangen, gleich übernimmt ein anderes Handy …'; if (rang() === 0) return uebernehmen(); neu(); ms.loslassen(); setTimeout(() => { if (da()) ms.wiederverbinden(geduld()); }, 900); }
+    });
+    ms.on('getrennt', () => { if (!da()) return; M.lost = 'Verbindung verloren, verbinde neu …'; neu(); ms.wiederverbinden(geduld()); });
+    ms.on('fehler', g => {
+      if (!da()) return; if (g === 'gastgeberweg' && M.L && rang() >= 0) return uebernehmen();
+      if (M.lost && (g === 'offline' || g === 'vermittler')) { M.lost = g === 'offline' ? 'Kein Internet. Warte auf Verbindung …' : 'Vermittler nicht erreichbar, versuche es weiter …'; neu(); return setTimeout(() => { if (da()) ms.wiederverbinden(geduld()); }, 2500); }
+      if (g === 'keinelobby' && navigator.onLine === false) g = 'offline'; beendet(g, () => beitreten(code, schau));
+    });
+    uhrAn(); neu(true);
+  }
+  /* Wer übernimmt, wenn der Gastgeber ausfällt? Reihenfolge der Liste, Fernseher nie. Erst nach 15 Sekunden: Ein kurzer Blick in eine andere App soll die Runde nicht kosten. */
+  function rang() { if (M.rolle === 'schau' || !M.L) return -1; return M.L.spieler.filter(p => p.da && p.id !== M.L.host).findIndex(p => p.id === MEINID); }
+  const geduld = () => { const r = rang(); return r < 0 ? 100000 : 15000 + r * 9000; };
+  function uebernehmen() { const L = M.L, m = M.MS; M.MS = null; if (m) { m.loslassen(); m.schluss(); } M = leer(); gastgeber(L.code, (L.gen || 1) + 1, L); neu(true); }
+
+  function neuerStand(L, ich) {
+    const alt = M.L; M.L = L; M.ich = ich; M.seite = 'raum'; const neuBis = Date.now() + L.rest; if (L.phase !== 'reden' || !L.einst.timer) M.uhrBis = 0; else if (!M.uhrBis || (L.rest && Math.abs(neuBis - M.uhrBis) > 1200)) M.uhrBis = neuBis;
+    const wechsel = !alt || alt.phase !== L.phase || alt.runde !== L.runde || alt.wahlNr !== L.wahlNr; if (wechsel) { M.fest = false; M.qr = false; }
+    neu(wechsel); if (wechsel && alt) feiern(L);
+  }
+  function feiern(L) {
+    if (L.phase === 'karten') { vib(60); ding(); } else if (L.phase === 'wahl') { vib([60, 60, 60]); ding(); }
+    else if (L.phase === 'ende') { if (M.rolle === 'schau' || (L.erg.plus || {})[MEINID]) { confetti(70); fanfare(); vib([80, 60, 80]); } }
+  }
+
+  /* ---------- Anzeige ---------- */
+  /* Nur neu zeichnen, wenn sich wirklich etwas geändert hat, und nie, während jemand seine Karte ansieht */
+  function neu(oben) {
+    if (ui.view !== 'mp') { if (!M.rolle && M.seite !== 'fehler') return; ui.view = 'mp'; } if (HOLD) { spaeter = true; return; }
+    const alt = html, h = seite(); if (h === alt && document.getElementById('app').dataset.mp === '1') return; const f = document.activeElement, a = f && f.dataset && f.dataset.a, i = a && f.dataset.i, v = a && f.dataset.v;
+    render(); if (oben) window.scrollTo(0, 0);
+    if (a) { const g = [...document.querySelectorAll('[data-a="' + a + '"]')].find(b => b.dataset.i === i && b.dataset.v === v); if (g) g.focus(); }
+  }
+  function uhrAn() { if (!uhr) uhr = setInterval(uhrMalen, 250); }
+  function uhrMalen() {
+    const e = document.querySelector('[data-mpuhr]'); if (!e || !M.uhrBis) return; const s = Math.max(0, Math.ceil((M.uhrBis - Date.now()) / 1000)), t = mmss(s); if (e.textContent !== t) e.textContent = t;
+    if (!s && M.abgelaufen !== M.L.runde) { M.abgelaufen = M.L.runde; if (M.rolle === 'mit') vib(300); else buzzer(); }
+  }
+  const pav = (p, sm) => '<span class="avatar' + (sm ? ' sm' : '') + '" style="--c:' + PCOL[p.c % PCOL.length] + '">' + esc((p.name.trim().charAt(0) || '?').toUpperCase()) + '</span>';
+  const wer = id => { const p = M.L.spieler.find(x => x.id === id), n = M.L.erg && M.L.erg.namen[id]; return p || (n ? { id, name: n[0], c: n[1] } : { id, name: '?', c: 0 }); };
+  const knopf = (a, t, k, x) => '<button class="btn ' + (k || 'big c') + '" style="--c:' + C + '" data-a="' + a + '"' + (x || '') + '>' + t + '</button>';
+  const liste = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' und ' + l[l.length - 1];
+  const punkte = n => n + (n === 1 ? ' Punkt' : ' Punkte');
+  function qrSvg(text) { const q = qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += 'M' + (x + 3) + ' ' + (y + 3) + 'h1v1h-1z'; return '<svg class="mpqr" viewBox="0 0 ' + (n + 6) + ' ' + (n + 6) + '" shape-rendering="crispEdges" role="img" aria-label="QR-Code zum Mitspielen"><path fill="#fff" d="M0 0h' + (n + 6) + 'v' + (n + 6) + 'H0z"/><path fill="#000" d="' + d + '"/></svg>'; }
+
+  function seite() {
+    let h; const s = M.seite;
+    if (s === 'raum' && M.L) h = M.rolle === 'schau' ? tv() : raum();
+    else if (s === 'verbinde') h = kopf('Spiel ' + esc(M.code)) + '<div class="card stack" style="text-align:center"><h2>' + SCHRITT[M.schritt] + '</h2>' + (M.hinweis ? '<p class="muted small">' + M.hinweis + '</p>' : '') + '</div>' + knopf('mpmenue', 'Abbrechen', 'ghost');
+    else if (s === 'fehler') { const f = FEHLER[M.fehler]; h = kopf('Mehrere Handys') + '<div class="card stack" role="alert"><h2>' + f[0] + '</h2><p>' + f[1] + '</p>' + (f[2].length ? '<ul class="mptipps">' + f[2].map(t => '<li>' + t + '</li>').join('') + '</ul>' : '') + '</div>' + (M.nochmal ? knopf('mpnochmal', 'Erneut versuchen') : '') + knopf('mpmenue', 'Zum Menü', 'ghost'); }
+    else h = s === 'start' ? vStart() : vEingabe();
+    html = h; ui.mpk = s + (M.L ? M.L.phase + M.L.runde + '|' + M.L.wahlNr : ''); return h;
+  }
+  const kopf = (t, tag) => '<div class="row between" style="flex-wrap:nowrap"><button class="btn ghost small" data-a="mpzurueck">Zurück</button><span class="tag" style="--c:' + C + '">' + (tag || t) + '</span></div>';
+  function vStart() {
+    const q = (a, z, t, x) => '<button class="quest" style="--c:' + C + '" data-a="' + a + '"><span class="badge sm" style="--c:' + C + '"><span>' + z + '</span></span><span class="grow"><span class="t">' + t + '</span><br><span class="muted small">' + x + '</span></span></button>';
+    return kopf('Mehrere Handys') + '<div class="hero"><h1>Mehrere Handys</h1><p class="muted">Jeder spielt auf dem eigenen Handy, der Fernseher zeigt allen den Spielstand. Los geht es mit <b>Impostor</b>, 3 bis ' + OLeitung.MAX + ' Personen.</p></div>' +
+      q('mpauf', '＋', 'Spiel eröffnen', 'Du bist Gastgeber und bekommst einen Code für alle.') + q('mpbei', '→', 'Beitreten', 'Mit dem Code oder QR-Code eines anderen Handys.') + q('mpschau', '▣', 'Zuschauen', 'Für Fernseher, Tablet oder Laptop. Zeigt nie etwas Geheimes.') +
+      '<p class="muted small">Namen und Spielzüge gehen dabei an die Geräte, die mitspielen. Damit sie sich finden, laufen kurze Nachrichten über öffentliche Vermittler im Internet, verschlüsselt mit dem Code.</p>';
+  }
+  function vEingabe() {
+    const auf = M.ziel === 'auf', schau = M.ziel === 'schau', link = M.ziel === 'link', feld = (id, l, x) => '<label class="stack" style="gap:4px"><span class="lbl">' + l + '</span><input type="text" id="' + id + '" autocomplete="off" ' + x + '></label>';
+    return kopf(auf ? 'Eröffnen' : schau ? 'Zuschauen' : 'Beitreten') + '<div class="hero"><h1>' + (auf ? 'Spiel eröffnen' : schau ? 'Zuschauen' : link ? 'Spiel ' + esc(M.vorCode) : 'Beitreten') + '</h1>' + (schau ? '<p class="muted">Dieses Gerät zeigt den Spielstand groß an und spielt nicht mit.</p>' : '') + '</div>' +
+      '<form class="card stack" data-form="mp">' + (auf || link ? '' : feld('mpcode', 'Code', 'class="mpcode" maxlength="80" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="····" value="' + esc(M.vorCode) + '"')) +
+      (schau ? '' : feld('mpname', 'Dein Name', 'maxlength="16" autocapitalize="words" enterkeyhint="go" value="' + esc(S.mp.name) + '"')) + (M.feld ? '<p class="err" role="alert">' + M.feld + '</p>' : '') +
+      '<button class="btn big c" style="--c:' + C + '" type="submit">' + (auf ? 'Eröffnen' : schau ? 'Zuschauen' : 'Mitspielen') + '</button></form>' +
+      (link ? knopf('mpschaulink', 'Nur zuschauen (Fernseher)', 'ghost') : auf || schau ? '' : '<p class="muted small">Einfacher geht es mit dem QR-Code: Kamera des Handys öffnen, auf den Code halten, Link antippen.</p>');
+  }
+  function absenden() {
+    const c = document.getElementById('mpcode'), n = document.getElementById('mpname'); M.feld = ''; if (n) { const t = n.value.replace(/\s+/g, ' ').trim().slice(0, 16); S.mp.name = t; save(); if (!t) M.feld = 'Trag zuerst deinen Namen ein.'; }
+    const code = M.ziel === 'link' ? M.vorCode : c ? codeAus(c.value) : ''; if (c) M.vorCode = code; if (c && code.length < 4) M.feld = 'Der Code hat vier Zeichen.';
+    if (M.feld) { neu(); const f = document.getElementById(c && code.length < 4 ? 'mpcode' : 'mpname'); if (f) f.focus(); return; }
+    if (document.activeElement) document.activeElement.blur(); if (M.ziel === 'auf') eroeffnen(); else beitreten(code, M.ziel === 'schau');
+  }
+
+  /* ---------- Handy: Lobby und Runde ---------- */
+  function raum() {
+    const L = M.L, gast = M.rolle === 'gast', ich = L.spieler.find(p => p.id === MEINID) || { dabei: false }; let h = '<div class="row between" style="flex-wrap:nowrap"><button class="btn ghost small" data-a="mpzurueck">Verlassen</button><span class="tag" style="--c:' + C + '">Impostor · Code ' + esc(L.code) + '</span></div>';
+    if (M.lost) h += '<div class="note mpwarn" role="status">' + M.lost + '</div>'; else if (gast && !vermittler) h += '<div class="note mpwarn" role="status">Gerade kein Vermittler erreichbar. Wer dabei ist, spielt weiter. Neue können erst später dazukommen.</div>';
+    if (L.meldung) h += '<div class="note mpwarn" role="status">' + esc(L.meldung) + '</div>';
+    if (L.phase === 'lobby') return h + lobby(L, gast);
+    if (L.phase === 'ende') return h + ende(L, gast);
+    if (!ich.dabei) return h + '<div class="card stack" style="text-align:center"><h2>Die Runde läuft schon</h2><p class="muted">Bei der nächsten Runde bist du dabei.</p></div>' + rangliste(L);
+    if (L.phase === 'karten') h += meineKarte() + (ich.fertig ? '<p class="mphin">Gemerkt. ' + wartet(L) + '</p>' : '<p class="mphin">Schau deine Karte an, ohne dass jemand mitliest.</p>') + (gast && ich.fertig ? knopf('mpreden', 'Weiter ohne die anderen', 'ghost') : '');
+    else if (L.phase === 'reden') { const b = wer(L.beginnt); h += '<div class="card stack mpmitte"><span class="lbl">Es beginnt</span>' + pav(b) + '<h1>' + (L.beginnt === MEINID ? 'Du' : esc(b.name)) + '</h1><p class="muted small">Reihum sagt jede Person ein Wort zum Begriff. Nicht zu genau, sonst errät der Impostor das Wort. Nicht zu vage, sonst wirkt ihr verdächtig.</p>' + (L.einst.timer ? '<div class="tnum" data-mpuhr></div>' : '') + '</div>' + meineKarte() + (gast ? knopf('mpwahl', 'Zur Abstimmung') : '<p class="mphin">Der Gastgeber startet die Abstimmung.</p>'); }
+    else if (L.phase === 'wahl') h += wahl(L, gast);
+    else if (L.phase === 'raten') h += raten(L, gast);
+    return h + (gast ? '<button class="btn ghost small" style="align-self:center" data-a="mpabbruch">Runde abbrechen</button>' : '');
+  }
+  const wartet = L => { const l = L.spieler.filter(p => p.dabei && !p.fertig).map(p => esc(p.name)); return l.length ? 'Es ' + (l.length === 1 ? 'fehlt' : 'fehlen') + ' noch ' + liste(l) + '.' : ''; };
+  function meineKarte() {
+    const k = M.ich; if (!k) return ''; const viele = k.zahl > 1;
+    const innen = k.imp ? '<div class="reveal dark"><span class="lbl" style="color:#e9d4f5">Du bist</span><div class="word">der Impostor</div>' + (k.kat ? '<div class="sub">Kategorie: <b>' + esc(k.kat) + '</b></div>' : '') + (k.hinweis ? '<div class="sub">Hinweis: <b>' + esc(k.hinweis) + '</b></div>' : '') + '<div class="sub small">Lass dir nichts anmerken und bluffe mit.</div>' + (viele ? '<div class="sub small">Es gibt ' + k.zahl + ' davon.</div>' : '') + '</div>'
+      : '<div class="reveal" style="--c:' + C + '"><span class="lbl">Dein Wort</span><div class="word">' + esc(k.wort) + '</div>' + (k.kat ? '<div class="sub muted">Kategorie: ' + esc(k.kat) + '</div>' : '') + '<div class="sub small muted">Merk es dir und verrate es nicht.' + (viele ? ' Es gibt ' + k.zahl + ' Impostoren.' : '') + '</div></div>';
+    return '<div class="hold' + (M.L.phase === 'karten' ? '' : ' mpklein') + '" data-hold="mp" tabindex="0" role="button" aria-label="Gedrückt halten, um deine Karte zu sehen" style="--c:' + C + '"><div class="cover hc"><span class="tap">Deine Karte</span><span class="small" style="opacity:.92">Finger auf die Karte legen und halten. Loslassen verdeckt sie sofort.</span><span class="holdhint">👆 Gedrückt halten</span></div><div class="hrev">' + innen + '</div></div>';
+  }
+  function gesehen() { if (M.L && M.L.phase === 'karten') { if (M.SL) M.SL.gesehen(MEINID, M.L.runde); else if (M.MS) M.MS.schick({ t: 'gesehen', r: M.L.runde }); } if (spaeter) { spaeter = false; neu(); } }
+  const karteBeiAlt = () => M.ich && !M.ich.imp;
+  function wahl(L, gast) {
+    const w = M.ich && M.ich.wahl, l = (L.stich ? L.stich.map(wer) : L.spieler.filter(p => p.dabei)).filter(p => p.id !== MEINID);
+    return '<div class="card stack"><h2>' + (L.stich ? 'Stichwahl' : 'Wer ist der Impostor?') + '</h2><p class="muted small">' + (L.stich ? 'Gleichstand zwischen ' + liste(L.stich.map(x => esc(wer(x).name))) + '. Stimmt noch einmal ab. Steht es wieder gleich, gewinnt der Impostor.' : 'Tippe eine Person an. Niemand sieht, wen du wählst.') + '</p><div class="picks" style="--c:' + C + '">' +
+      l.map(p => '<button class="pick' + (p.id === w ? ' on' : '') + '" data-a="mpstimme" data-i="' + esc(p.id) + '" aria-pressed="' + (p.id === w) + '">' + pav(p, 1) + '<span class="grow">' + esc(p.name) + '</span></button>').join('') + '</div></div><p class="mphin">' + (w ? 'Deine Stimme zählt. Du kannst sie noch ändern. ' + wartet(L) : 'Wähle eine Person.') + '</p>' +
+      (gast && w ? knopf('mpaufl', M.fest ? 'Wirklich? Wer fehlt, zählt nicht' : 'Ohne die anderen auflösen', 'ghost') : '');
+  }
+  const stimmen = L => '<div class="mpstimmen">' + L.erg.stimmen.map(([id, n]) => { const p = wer(id); return '<span class="mpst">' + pav(p, 1) + '<b>' + esc(p.name) + '</b><span>' + n + (n === 1 ? ' Stimme' : ' Stimmen') + '</span></span>'; }).join('') + '</div>';
+  function raten(L, gast) {
+    const viele = L.erg.imps.length > 1, p = wer(L.erg.gewaehlt), ich = L.erg.imps.includes(MEINID);
+    return '<div class="card stack mpmitte' + (ich ? '' : ' mpgut') + '">' + pav(p) + '<h1>' + (p.id === MEINID ? 'Du bist erwischt!' : esc(p.name) + ' ist ein Impostor!') + '</h1><p>' + (ich ? 'Letzte Chance: Sag laut, welches Wort es war.' : 'Letzte Chance: ' + (viele ? liste(L.erg.imps.map(x => esc(wer(x).name))) + ' dürfen' : esc(p.name) + ' darf') + ' jetzt laut das Wort raten.') + ' Stimmt es, gewinnt der Impostor trotzdem.</p>' + stimmen(L) + '</div>' + (karteBeiAlt() ? meineKarte() : '') +
+      (gast ? (ich ? '<p class="mphin">Lass dir von den anderen sagen, ob es gestimmt hat.</p>' : '') + '<div class="row" style="flex-wrap:nowrap">' + knopf('mpurteil', 'Richtig geraten', 'big soft grow', ' data-v="1"') + knopf('mpurteil', 'Falsch geraten', 'big c grow', ' data-v="0"') + '</div>' : '<p class="mphin">Der Gastgeber trägt ein, ob es gestimmt hat.</p>');
+  }
+  const ausgang = L => { const e = L.erg, viele = e.imps.length > 1; return e.sieger === 'gruppe' ? ['Die Gruppe gewinnt!', 'Impostor erwischt, das Wort war falsch geraten.'] : [viele ? 'Die Impostoren gewinnen!' : 'Der Impostor gewinnt!', e.geraten ? 'Erwischt, aber das Wort richtig geraten.' : e.gewaehlt ? esc(wer(e.gewaehlt).name) + ' war unschuldig.' : 'Zweimal Gleichstand.']; };
+  const loesung = L => { const e = L.erg; return '<div class="reveal mpl" style="--c:' + C + '"><span class="lbl">' + (e.imps.length > 1 ? 'Die Impostoren' : 'Der Impostor') + '</span><div class="mpimps">' + e.imps.map(x => { const p = wer(x); return '<span>' + pav(p, 1) + '<b>' + esc(p.name) + '</b></span>'; }).join('') + '</div><span class="lbl">Das Wort war</span><div class="word">' + esc(e.wort) + '</div>' + (e.kat ? '<div class="sub muted">' + esc(e.kat) + '</div>' : '') + '</div>'; };
+  function ende(L, gast) {
+    const a = ausgang(L), pl = (L.erg.plus || {})[MEINID];
+    return '<div class="card stack mpmitte' + (pl ? ' mpgut' : '') + '"><h1>' + a[0] + '</h1><p>' + a[1] + '</p>' + (pl ? '<b>+' + punkte(pl) + ' für dich</b>' : '') + '</div>' + loesung(L) + '<div class="card stack"><h3>So habt ihr abgestimmt</h3>' + stimmen(L) + '</div>' + rangliste(L) + (gast ? knopf('mpstart', 'Neue Runde', 'big c', startbar(L) ? '' : ' disabled') + knopf('mplobby', 'Einstellungen', 'ghost') : '<p class="mphin">Der Gastgeber startet die nächste Runde.</p>');
+  }
+  const sortiert = L => L.spieler.slice().sort((a, b) => b.punkte - a.punkte);
+  function rangliste(L) {
+    const e = L.erg && L.erg.plus || {}, l = sortiert(L); let platz = 0, vor = null;
+    return '<div class="card stack mprang"><h3>Punkte</h3>' + l.map((p, i) => { if (p.punkte !== vor) { platz = i + 1; vor = p.punkte; } return '<div class="mpz' + (p.da ? '' : ' fort') + '"><span class="mppl">' + platz + '.</span>' + pav(p, 1) + '<b class="grow">' + esc(p.name) + (p.id === MEINID && M.rolle !== 'schau' ? ' (du)' : '') + '</b>' + (L.phase === 'ende' && e[p.id] ? '<span class="mpplus">+' + e[p.id] + '</span>' : '') + '<b>' + p.punkte + '</b></div>'; }).join('') + '</div>';
+  }
+  const startbar = L => L.spieler.filter(p => p.da).length >= OLeitung.MIN;
+  function lobby(L, gast) {
+    const da = L.spieler.filter(p => p.da).length, E = L.einst; let h = '';
+    const ein = '<div class="card stack mpmitte"><span class="lbl">Mitspielen</span>' + (gast || M.qr ? qrSvg(adresse(L.code)) : '') + '<strong class="mpgross">' + esc(L.code) + '</strong><p class="muted small">' + (gast || M.qr ? 'Mit der Handy-Kamera scannen. ' : '') + 'Am Fernseher: OKS öffnen, „Mehrere Handys“, „Zuschauen“, Code eingeben.</p><div class="row" style="justify-content:center">' + (gast ? '' : knopf('mpqr', M.qr ? 'QR-Code ausblenden' : 'QR-Code zeigen', 'soft small')) + knopf('mpteilen', M.kopiert ? 'Link kopiert' : 'Link teilen', 'soft small') + '</div></div>';
+    h += ein + '<div class="card stack"><div class="row between"><h3>Dabei</h3><span class="muted small">' + da + ' von höchstens ' + OLeitung.MAX + (L.zuschauer ? ' · ' + L.zuschauer + ' schau' + (L.zuschauer === 1 ? 't' : 'en') + ' zu' : '') + '</span></div>' +
+      L.spieler.map(p => '<div class="mpz' + (p.da ? '' : ' fort') + '">' + pav(p, 1) + '<b class="grow">' + esc(p.name) + '<span class="muted small">' + (p.id === MEINID ? ' du' : '') + (p.id === L.host ? ' · Gastgeber' : '') + (p.da ? '' : ' · gerade weg') + '</span></b>' + (p.punkte ? '<span class="muted small">' + punkte(p.punkte) + '</span>' : '') + (gast && p.id !== MEINID ? '<button class="mpx" data-a="mpraus" data-i="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' entfernen">×</button>' : '') + '</div>').join('') + '</div>';
+    if (!gast) return h + '<p class="mphin">Warte, bis der Gastgeber die Runde startet.</p>';
+    const mx = OLeitung.maxImpostoren(da), n = Math.min(E.n, mx); let zahl = ''; for (let i = 1; i <= mx; i++) zahl += '<button data-a="mpset" data-f="n" data-v="' + i + '" aria-pressed="' + (n === i) + '">' + i + '</button>';
+    h += knopf('mpstart', startbar(L) ? 'Runde starten' : 'Mindestens ' + OLeitung.MIN + ' Handys', 'big c', startbar(L) && E.cats.length ? '' : ' disabled');
+    h += '<div class="card stack" style="--c:' + C + '">' + optRow('Impostoren', da < 5 ? 'Ab 5 Personen sind 2 möglich' : 'Bis zu ' + mx + ' möglich', '<div class="seg" style="--c:' + C + '">' + zahl + '</div>') + optRow('Kategorie zeigen', 'Alle sehen, aus welchem Bereich das Wort kommt', seg('mpset', 'showCat', E.showCat ? 1 : 0, [[1, 'An'], [0, 'Aus']], C)) + optRow('Hinweis für Impostor', 'Ein verwandtes Wort als Hilfe', seg('mpset', 'hint', E.hint ? 1 : 0, [[1, 'An'], [0, 'Aus']], C)) + optRow('Uhr beim Reden', 'Läuft auf allen Geräten', seg('mpset', 'timer', E.timer, [[0, 'Aus'], [2, '2'], [3, '3'], [5, '5 Min']], C)) + '</div>';
+    return h + '<div class="card stack" style="--c:' + C + '"><h3>Kategorien</h3><div class="rrow">' + cats().map(c => { const on = E.cats.includes(c.id); return '<button class="rchip' + (on ? ' on' : '') + '" data-a="mpkat" data-v="' + c.id + '" aria-pressed="' + on + '">' + esc(c.name) + ' <span class="muted small">' + c.words.length + '</span></button>'; }).join('') + '</div></div>';
+  }
+
+  /* ---------- Fernseher ---------- */
+  function tv() {
+    const L = M.L, rund = !['lobby', 'ende'].includes(L.phase), dabei = L.spieler.filter(p => p.dabei), fertig = dabei.filter(p => p.fertig).length; let h, links, rechts;
+    const vollbild = document.fullscreenEnabled && !document.fullscreenElement ? knopf('mpvoll', 'Vollbild', 'ghost small') : '';
+    h = '<div class="tvkopf"><b>OKS</b><span>Impostor' + (L.runde ? ' · Runde ' + L.runde : '') + '</span><span class="grow"></span>' + (L.phase === 'lobby' ? '' : '<span>Mitmachen: Code <b>' + esc(L.code) + '</b></span>') + vollbild + '<button class="btn ghost small" data-a="mpzurueck">Beenden</button></div>';
+    if (M.lost || L.meldung) h += '<div class="tvwarn" role="status">' + (M.lost || esc(L.meldung)) + '</div>';
+    const kachel = (p, z) => '<div class="tvk' + (z ? ' ok' : '') + (p.da ? '' : ' fort') + '">' + pav(p) + '<b>' + esc(p.name) + '</b><span class="tvz">' + (z || (p.da ? '' : 'gerade weg')) + '</span></div>';
+    if (L.phase === 'lobby') { const n = L.spieler.filter(p => p.da).length; links = '<div class="tvqr">' + qrSvg(adresse(L.code)) + '<strong class="mpgross">' + esc(L.code) + '</strong><p>Mit der Handy-Kamera scannen</p></div>'; rechts = '<h1>' + (n < OLeitung.MIN ? 'Wer spielt mit?' : 'Gleich geht es los') + '</h1><p class="tvtext">' + (n < OLeitung.MIN ? 'Es braucht mindestens ' + OLeitung.MIN + ' Handys.' : n + ' sind dabei. ' + esc(wer(L.host).name) + ' startet die Runde.') + '</p><div class="tvks">' + L.spieler.map(p => kachel(p, p.punkte ? punkte(p.punkte) : '')).join('') + '</div>'; }
+    else if (L.phase === 'karten') { links = '<h1>Schaut eure Karten an</h1><p class="tvtext">Jeder auf dem eigenen Handy. Lasst niemanden mitlesen.</p><div class="tvzahl">' + fertig + ' von ' + dabei.length + '</div>'; rechts = '<div class="tvks">' + dabei.map(p => kachel(p, p.fertig ? 'gesehen' : '')).join('') + '</div>'; }
+    else if (L.phase === 'reden') { const b = wer(L.beginnt); links = '<span class="tvlbl">Es beginnt</span>' + pav(b) + '<h1>' + esc(b.name) + '</h1><p class="tvtext">Reihum sagt jede Person ein Wort zum Begriff.</p>' + (L.kat ? '<p class="tvtext">Kategorie: <b>' + esc(L.kat) + '</b></p>' : ''); rechts = (L.einst.timer ? '<div class="tvuhr" data-mpuhr></div>' : '') + '<div class="tvks">' + dabei.map(p => kachel(p, '')).join('') + '</div>'; }
+    else if (L.phase === 'wahl') { links = '<h1>' + (L.stich ? 'Stichwahl' : 'Wer ist der Impostor?') + '</h1><p class="tvtext">' + (L.stich ? 'Gleichstand zwischen ' + liste(L.stich.map(x => esc(wer(x).name))) + '. Steht es wieder gleich, gewinnt der Impostor.' : 'Stimmt geheim auf euren Handys ab.') + '</p><div class="tvzahl">' + fertig + ' von ' + dabei.length + '</div>'; rechts = '<div class="tvks">' + dabei.map(p => kachel(p, p.fertig ? 'hat gewählt' : '')).join('') + '</div>'; }
+    else if (L.phase === 'raten') { const p = wer(L.erg.gewaehlt), v = L.erg.imps.length > 1; links = pav(p) + '<h1>' + esc(p.name) + ' ist ein Impostor!</h1><p class="tvtext">Letzte Chance: ' + (v ? liste(L.erg.imps.map(x => esc(wer(x).name))) + ' dürfen' : esc(p.name) + ' darf') + ' laut das Wort raten.</p>'; rechts = '<h2>So habt ihr abgestimmt</h2>' + stimmen(L); }
+    else { const a = ausgang(L); links = '<h1>' + a[0] + '</h1><p class="tvtext">' + a[1] + '</p>' + loesung(L); rechts = rangliste(L); }
+    return h + '<div class="tvg' + (rund ? ' rund' : '') + '"><section>' + links + '</section><section>' + rechts + '</section></div>';
+  }
+
+  /* ---------- Tasten ---------- */
+  function verlassenFragen() {
+    if (M.seite !== 'raum' || M.rolle === 'schau' || !M.L) { if (M.seite === 'start') { M.vorCode = ''; go('home'); } else menue(); return render(); }
+    const andere = M.L.spieler.some(p => p.da && p.id !== MEINID), gast = M.rolle === 'gast';
+    ZURUECK.frage({ titel: 'Spiel verlassen?', text: gast ? andere ? 'Ein anderes Handy übernimmt. Eine laufende Runde wird abgebrochen, Namen und Punkte bleiben.' : 'Das Spiel wird geschlossen.' : 'Mit demselben Code kommst du wieder dazu.', ja: 'Verlassen', nein: 'Bleiben', jaKlick() { if (M.SL && andere) { M.SL.schluss(true); M.SL = null; } menue(); render(); } });
+  }
+  function act(a, d) {
+    const SL = M.SL;
+    if (a === 'mp') { menue(); go('mp'); return render(); }
+    if (a === 'mpzurueck') return verlassenFragen();
+    if (a === 'mpmenue') { menue(); return render(); }
+    if (a === 'mpnochmal') return M.nochmal && M.nochmal();
+    if (a === 'mpauf' || a === 'mpbei' || a === 'mpschau') { M.seite = 'eingabe'; M.ziel = a.slice(2); neu(true); const f = document.querySelector('#app form input'); if (f && !f.value) f.focus(); return; }
+    if (a === 'mpschaulink') return beitreten(M.vorCode, true);
+    if (a === 'mpqr') { M.qr = !M.qr; return neu(); }
+    if (a === 'mpteilen') { const u = adresse(M.L.code), kop = () => { M.kopiert = true; neu(); setTimeout(() => { M.kopiert = false; neu(); }, 2500); }; if (navigator.share) return navigator.share({ title: 'OKS', text: 'Spiel mit! Code ' + M.L.code, url: u }).catch(() => { }); if (navigator.clipboard) navigator.clipboard.writeText(u).then(kop, () => { }); return; }
+    if (a === 'mpvoll') { const e = document.documentElement; if (e.requestFullscreen) e.requestFullscreen().catch(() => { }); return; }
+    if (a === 'mpstimme') { if (!M.L || M.L.phase !== 'wahl') return; vib(20); if (SL) return SL.waehle(MEINID, d.i, M.L.runde, M.L.wahlNr); if (M.MS) M.MS.schick({ t: 'wahl', id: d.i, r: M.L.runde, w: M.L.wahlNr }); if (M.ich) M.ich.wahl = d.i; return neu(); }
+    if (!SL) return;                                    // ab hier nur der Gastgeber
+    if (a === 'mpstart') SL.starten(); else if (a === 'mpreden') SL.zumReden(); else if (a === 'mpwahl') SL.zurWahl(); else if (a === 'mpurteil') SL.urteil(d.v === '1'); else if (a === 'mplobby') SL.zurLobby(); else if (a === 'mpraus') SL.rauswerfen(d.i);
+    else if (a === 'mpaufl') { if (M.fest) SL.aufloesen(); else { M.fest = true; neu(); setTimeout(() => { M.fest = false; neu(); }, 4000); } }
+    else if (a === 'mpabbruch') ZURUECK.frage({ titel: 'Runde abbrechen?', text: 'Diese Runde zählt dann für niemanden.', ja: 'Abbrechen', nein: 'Weiterspielen', jaKlick() { if (M.SL) M.SL.zurLobby(); } });
+    else if (a === 'mpset') { const w = d.f === 'n' || d.f === 'timer' ? +d.v : d.v === '1'; S.imp[d.f] = w; save(); SL.setze(d.f, w); }
+    else if (a === 'mpkat') { const c = SL.einst.cats, n = c.includes(d.v) ? c.filter(x => x !== d.v) : c.concat(d.v); S.imp.cats = n.slice(); save(); SL.setze('cats', n); }
+  }
+
+  /* ---------- Wechsel zwischen Apps, Schließen, Link ---------- */
+  let wegSeit = 0;
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden) { wegSeit = Date.now(); return; } if (!M.rolle) return; if (M.L) wake(true); const SL = M.SL;
+    if (SL && Date.now() - wegSeit > 4000 && SL.leute.size > 1) { M.lost = 'Prüfe, ob ein anderes Handy übernommen hat …'; neu(); const g = await N.sucheGastgeber(M.code, MEINID, 2600); if (M.SL !== SL) return; M.lost = ''; if (g > SL.gen) { SL.abgeben(); M.SL = null; beitreten(M.code, false); } else neu(); }
+  });
+  addEventListener('pagehide', () => { if (M.SL) { const o = M.SL.leute.size > 1; M.SL.schluss(o); } });
+  addEventListener('beforeunload', e => { if (M.SL && M.L && !['lobby', 'ende'].includes(M.L.phase)) { e.preventDefault(); e.returnValue = ''; } });
+  addEventListener('online', () => { if (M.MS && M.lost) M.MS.wiederverbinden(geduld()); });
+  /* Link aus dem QR-Code: #CODE. Er wird gelesen und gleich aus der Adresse genommen, damit die Zurück-Geste nicht wieder dort landet. */
+  function link() { const m = location.hash.match(/^#([A-Za-z0-9]{4})$/); if (!m) return ''; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } return m[1].toUpperCase(); }
+  addEventListener('hashchange', () => { const c = link(); if (!c || M.SL || M.MS) return; mitLink(c); render(); });
+  function mitLink(c) { M = leer(); M.seite = 'eingabe'; M.ziel = 'link'; M.vorCode = c; ui.view = 'mp'; }
+  async function wieder(z) { M = leer(); M.rolle = 'gast'; M.code = z.code; M.seite = 'verbinde'; M.schritt = 'suche'; ui.view = 'mp'; neu(true); const m = M, g = await N.sucheGastgeber(z.code, MEINID, 3500); if (M !== m) return; if (g) return beitreten(z.code, false); M = leer(); gastgeber(z.code, 1, null); neu(true); }
+  /* Beim Laden: Link vor laufendem Spiel. Nach dem Neuladen geht es im selben Spiel weiter. */
+  function start() {
+    const c = link(); let z = null; try { z = JSON.parse(sitzung('mehrere') || 'null'); } catch (e) { }
+    if (z && /^[A-Z0-9]{4}$/.test(z.code) && (!c || c === z.code) && kannNetz() && (z.schau || S.mp.name)) { ui.view = 'mp'; if (z.gast) wieder(z); else beitreten(z.code, !!z.schau); return; }
+    if (c) mitLink(c);
+  }
+  return { seite, act, absenden, gesehen, start, zurueck: verlassenFragen, malen: uhrMalen, stand: () => M, id: MEINID, netz: N };
+})();
+
 /* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
 /* OKS – Ablauf und Anzeige der Spiele auf einem Handy. Inhalte stehen in inhalte.js, die beiden werden beim Bauen zusammengesetzt. */
 /* ================= Zustand ================= */
@@ -851,7 +2919,7 @@ function defaults(){return {players:[],sound:true,deckLen:20,sc:{},pi:{},night:n
   cha:{mode:'erk',time:60,src:['essen','tiere','berufe','sport','aktionen']},
   taboo:{time:60,target:30,packs:['mix']},
   quiz:{n:10,sec:12,subj:['allg'],face:true},
-  ww:{wolves:0,seer:true,witch:true,hunter:true,mod:''},
+  ww:{wolves:0,seer:true,witch:true,hunter:true,mod:''},mp:{name:''},
   draft:{size:5,cat:-1}};}
 function load(){var d=defaults();try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==='object'){
   if(Array.isArray(o.players))d.players=o.players.filter(function(x){return typeof x==='string';}).slice(0,20);
@@ -1006,6 +3074,7 @@ function vHome(){
   var h='<div class="hero"><h1>OKS</h1><p class="muted"><b>Och, komm schon</b><br>'+Object.keys(G).length+' Partyspiele für ein Handy. Einfach herumreichen.</p></div>';
   if(S.players.length<3)h+='<button class="note" data-a="nav" data-v="players" style="text-align:left;cursor:pointer">'+(S.players.length?S.players.length+' Spieler eingetragen. ':'')+'Tragt zuerst eure Namen ein. Die gelten dann für alle Spiele. <b style="color:var(--primary)">Spieler eintragen ›</b></button>';
   else h+='<div class="row" style="gap:6px">'+S.players.map(function(p){return '<span title="'+esc(p)+'">'+av(p,1)+'</span>';}).join('')+'<button class="btn ghost small" data-a="nav" data-v="players">Ändern</button></div>';
+  h+='<button class="quest" style="--c:var(--primary)" data-a="mp"><span class="badge sm" style="--c:var(--primary)"><span>WLAN</span></span><span class="grow"><span class="t">Mehrere Handys</span><br><span class="muted small">Jeder spielt auf dem eigenen Handy, der Fernseher schaut zu.</span></span></button>';
   h+=nHome();
   GROUPS.forEach(function(gr){
     h+='<div class="stack" style="gap:8px"><span class="lbl" style="margin-top:6px">'+esc(gr.n)+'</span>';
@@ -1014,7 +3083,7 @@ function vHome(){
     h+='</div>';
   });
   if(!alsApp())h+='<p class="muted small" style="text-align:center">Tipp: Im Browser-Menü „Zum Startbildschirm hinzufügen“ (iPhone: Teilen, „Zum Home-Bildschirm“), dann startet OKS wie eine App, auch ohne Internet.</p>';
-  h+='<p class="muted small" style="text-align:center">Namen und Punkte bleiben auf diesem Gerät. Die Seite liegt bei GitHub.</p>';
+  h+='<p class="muted small" style="text-align:center">Namen und Punkte bleiben auf diesem Gerät, außer ihr spielt mit mehreren Handys. Die Seite liegt bei GitHub.</p>';
   h+='<p class="muted small" style="text-align:center;margin-top:-6px">Version '+esc(VERSION)+' · © 2026 Christian Prager (CP)<br><a href="lizenz-inter.txt" style="color:inherit">Schrift: Inter (freie Lizenz)</a></p>';
   return h;
 }
@@ -1626,7 +3695,7 @@ function holdBox(name,rev,seen,action,label,c,kind){
 var HOLD=null;
 function holdOn(el){if(HOLD)return;HOLD=el;el.classList.add('on');vib(20);}
 function holdOff(){var el=HOLD;if(!el)return;HOLD=null;el.classList.remove('on');var k=el.getAttribute('data-hold');
-  if(k==='imp'&&ui.ir&&!ui.ir.seen){ui.ir.seen=true;render();}else if(k==='ww'&&ui.w&&!ui.w.hs){ui.w.hs=true;render();}}
+  if(k==='imp'&&ui.ir&&!ui.ir.seen){ui.ir.seen=true;render();}else if(k==='ww'&&ui.w&&!ui.w.hs){ui.w.hs=true;render();}else if(k==='mp')MP.gesehen();}
 document.addEventListener('pointerdown',function(e){var h=e.target.closest&&e.target.closest('.hold');if(!h)return;e.preventDefault();try{h.setPointerCapture(e.pointerId);}catch(x){}holdOn(h);});
 ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){document.addEventListener(t,function(){holdOff();});});
 window.addEventListener('blur',holdOff);
@@ -1957,6 +4026,7 @@ function setTheme(v){document.documentElement.setAttribute('data-theme',v==='dar
   setTheme(q&&q.matches?'dark':'light');if(q&&q.addEventListener)q.addEventListener('change',function(){setTheme(q.matches?'dark':'light');});})();
 /* Zurück-Geste (zurueck.js): im Spiel erst fragen, sonst zur Startseite */
 var W=ZURUECK.wache(function(){return ui.view!=='home';},function(){
+  if(ui.view==='mp'){MP.zurueck();return;}
   if(!inGame()||/-end$/.test(ui.view)){go(S.night&&S.night.cur?'night':'home');save();render();return;}
   ZURUECK.frage({titel:'Spiel verlassen?',text:'Die laufende Runde geht dabei verloren. Namen und Punkte bleiben gespeichert.',ja:'Verlassen',nein:'Weiterspielen',
     jaKlick:function(){go(S.night&&S.night.cur?'night':'home');save();render();}});});
@@ -1992,6 +4062,7 @@ function render(){
   else if(/-setup$/.test(v)&&DK[v.split('-')[0]])h=vDkSetup(v.split('-')[0]);
   else if(v==='dk')h=vDk();
   else if(v==='dk-end')h=vDkEnd();
+  else if(v==='mp')h=MP.seite();
   else if(v==='night-setup')h=vNightSetup();
   else if(v==='night')h=vNight();
   else if(v==='night-choose')h=vNightChoose();
@@ -2000,16 +4071,17 @@ function render(){
   else if(v==='night-end')h=vNightEnd();
   else if(/^night/.test(v))h=vNight();
   else h=vHome()+nav();
-  if(v!=='home'&&v!=='players'&&!/^night/.test(v)&&!/-setup$/.test(v)||v==='chooser-setup'){var gx=gHintBox();if(gx)h=gx+h;}
-  if(S.night&&S.night.cur&&ui.view!=='home'&&ui.view!=='players'&&!/^night/.test(v)&&!(v==='tg-run'&&S.cha.mode==='stirn'))h=nightBar()+h;
+  if(v!=='home'&&v!=='players'&&!/^night/.test(v)&&!/-setup$/.test(v)||v==='chooser-setup')if(v!=='mp'){var gx=gHintBox();if(gx)h=gx+h;}
+  if(v!=='mp'&&S.night&&S.night.cur&&ui.view!=='home'&&ui.view!=='players'&&!/^night/.test(v)&&!(v==='tg-run'&&S.cha.mode==='stirn'))h=nightBar()+h;
   var bare=v==='home'||v==='players';
   document.body.style.paddingBottom=bare?'':'calc(24px + env(safe-area-inset-bottom,0px))';
   document.body.classList.toggle('stirnmode',v==='tg-run'&&ui.tg&&ui.tg.kind==='cha'&&S.cha.mode==='stirn');
-  var app=document.getElementById('app');app.innerHTML=h;
-  var key=v+'|'+(ui.ir?ui.ir.i+'|'+ui.ir.open:'')+'|'+(ui.wr?ui.wr.i:'')+'|'+(ui.dk?ui.dk.i:'')+'|'+(ui.w?ui.w.i+ui.w.step+ui.w.open:'')+'|'+(ui.chm||'');
+  var app=document.getElementById('app');app.innerHTML=h;app.dataset.mp=v==='mp'?'1':'';
+  var key=v+'|'+(ui.ir?ui.ir.i+'|'+ui.ir.open:'')+'|'+(ui.wr?ui.wr.i:'')+'|'+(ui.dk?ui.dk.i:'')+'|'+(ui.w?ui.w.i+ui.w.step+ui.w.open:'')+'|'+(ui.chm||'')+(v==='mp'?'|'+ui.mpk:'');
   tischKarte(app);
   app.classList.remove('enter');if(key!==ui.lastKey&&v!=='tg-run'){ui.lastKey=key;void app.offsetWidth;app.classList.add('enter');celebrate(v);}
   if(v==='chooser-setup'&&(ui.chm||'finger')==='finger')fzInit();
+  if(v==='mp')MP.malen();
   W.sync();
 }
 function go(v){stopTimers();cdWeg();
@@ -2018,6 +4090,7 @@ function quitOr(v){if(!ui.quit){ui.quit=true;if(T.q)clearTimeout(T.q);T.q=setTim
 
 function act(a,d){
   var k,r,w;
+  if(a.slice(0,2)==='mp'){MP.act(a,d);return;}   /* Mehrere Handys: mehrere.js */
   {var nr=nAct(a,d);if(nr==='done')return;if(nr){save();render();return;}}
   if(xAct(a,d)){save();render();return;}
   switch(a){
@@ -2129,9 +4202,9 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-a]');if(!b||b.disabled)return;
   act(b.getAttribute('data-a'),{v:b.dataset.v,g:b.dataset.g,i:b.dataset.i,f:b.dataset.f,c:b.dataset.c,s:b.dataset.s,p:b.dataset.p});
 });
-document.addEventListener('submit',function(e){var f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();if(f.getAttribute('data-form')==='addp')addPlayer();else if(f.getAttribute('data-form')==='addown')ownAdd();});
-render();
-if(window.__PT)window.__P={act:act,G:G,S:function(){return S;},ui:function(){return ui;},render:render};
+document.addEventListener('submit',function(e){var f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();if(f.getAttribute('data-form')==='addp')addPlayer();else if(f.getAttribute('data-form')==='addown')ownAdd();else if(f.getAttribute('data-form')==='mp')MP.absenden();});
+MP.start();render();
+if(window.__PT)window.__P={act:act,MP:MP,G:G,S:function(){return S;},ui:function(){return ui;},render:render};
 
 })();
 if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js').catch(function(){});
