@@ -3,7 +3,7 @@
    Nur wenn das Netz fehlt oder nach 4 Sekunden nicht geantwortet hat, kommt die gespeicherte Fassung.
    HRML liegt unter derselben Adresse (github.io): nur Lager löschen, die mit „oks-“ anfangen. */
 'use strict';
-const LAGER = 'oks-2.0.1', DATEIEN = ['./', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'lizenz-inter.txt'];
+const LAGER = 'oks-2.1', DATEIEN = ['./', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'lizenz-inter.txt'];
 const frisch = u => fetch(u, { cache: 'no-cache' });
 
 self.addEventListener('install', e => e.waitUntil((async () => {

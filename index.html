@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <title>OKS – Och, komm schon</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="OKS: 25 Partyspiele für ein Handy, Impostor auch mit mehreren Handys und Fernseher. Ohne Anmeldung."><meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="OKS: 25 Partyspiele für ein Handy, drei davon auch mit mehreren Handys und Fernseher. Ohne Anmeldung."><meta name="theme-color" content="#FFFFFF">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OKS">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -296,6 +296,11 @@ input.mpcode{text-align:center;text-transform:uppercase;font-family:var(--font-d
 .mpklein .cover{min-height:120px;padding:14px;gap:8px}.mpklein .cover .tap{font-size:24px}.mpklein .cover .small{display:none}.mpklein .reveal{min-height:120px;padding:14px}
 .mpstimmen{display:flex;flex-direction:column;gap:8px;align-self:stretch}.mpst{display:flex;align-items:center;gap:10px;text-align:left}.mpst b{flex:1;min-width:0;overflow-wrap:anywhere}
 .mpimps{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center}.mpimps>span{display:inline-flex;align-items:center;gap:8px;font-size:20px}.mpimps .avatar{font-size:16px}
+.mpkoepfe{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mpfrage{min-height:0}.mpfrage .q{font-size:24px;overflow-wrap:anywhere}.mpspiel .badge{flex:none}
+.mpzahl{font-size:34px;overflow-wrap:anywhere;line-height:1.15}input.mpzahlen{text-transform:none;letter-spacing:.02em}
+.mpbalken{display:flex;align-items:center;gap:10px;text-align:left}.mpbalken b{min-width:0;overflow-wrap:anywhere}.mpbalken span{white-space:nowrap}.mpbalken .bar{display:block;margin-top:5px}
+.mpst.vorn>b,.mpbalken.vorn b{color:var(--good)}
 /* Fernseher: nur CSS, das ein Browser von 2020 kennt (kein color-mix, kein aspect-ratio) */
 .tv{padding:0!important}.tv .wrap{max-width:none;min-height:100vh;padding:2.2vh 2.6vw;gap:2.2vh}
 .tvkopf{display:flex;align-items:center;gap:16px;font-size:clamp(14px,1.5vw,26px);color:var(--muted);flex-wrap:wrap}.tvkopf>b{color:var(--ink);font-weight:800}.tvkopf span b{color:var(--ink);letter-spacing:.08em}
@@ -311,7 +316,8 @@ input.mpcode{text-align:center;text-transform:uppercase;font-family:var(--font-d
 .tvk.ok{border-color:var(--good)}.tvz{font-size:clamp(13px,1.1vw,22px);color:var(--muted);min-height:1.3em}.tvk.ok .tvz{color:var(--good);font-weight:600}
 .tv .tvk .avatar{width:clamp(44px,4vw,80px);height:clamp(44px,4vw,80px);font-size:clamp(20px,1.9vw,38px)}.tvg section>.avatar{width:clamp(72px,8vw,150px);height:clamp(72px,8vw,150px);font-size:clamp(34px,3.8vw,72px)}
 .tv .reveal{width:100%;min-height:0;background:var(--surface);border-color:var(--line)}.tv .reveal .word{font-size:clamp(34px,4.6vw,88px)}.tv .lbl{font-size:clamp(13px,1.2vw,24px)}.tv .mpimps>span{font-size:clamp(20px,2.2vw,42px)}
-.tv .mprang{width:100%;font-size:clamp(16px,1.6vw,32px);text-align:left;gap:.6vh}.tv .mprang h3{font-size:clamp(18px,1.9vw,38px)}.tv .mpz{min-height:0;gap:1vw}.tv .avatar.sm{width:clamp(34px,2.7vw,54px);height:clamp(34px,2.7vw,54px);font-size:clamp(16px,1.3vw,26px)}.tv .reveal .sub{font-size:clamp(14px,1.4vw,28px)}.tvkopf .btn{font-size:clamp(13px,1.1vw,22px);min-height:44px;padding:6px 16px}.tv .mpstimmen{font-size:clamp(18px,2vw,40px)}
+.tv .mprang{width:100%;font-size:clamp(16px,1.6vw,32px);text-align:left;gap:.6vh}.tv .mprang h3{font-size:clamp(18px,1.9vw,38px)}.tv .mpz{min-height:0;gap:1vw}.tv .avatar.sm{width:clamp(34px,2.7vw,54px);height:clamp(34px,2.7vw,54px);font-size:clamp(16px,1.3vw,26px)}.tv .reveal .sub{font-size:clamp(14px,1.4vw,28px)}.tvkopf .btn{font-size:clamp(13px,1.1vw,22px);min-height:44px;padding:6px 16px}.tv .mpstimmen{font-size:clamp(18px,1.9vw,36px);gap:1.3vh}.tv .mpbalken .avatar.sm,.tv .mpst .avatar.sm{flex:none}
+.tvpre{font-size:clamp(20px,2.4vw,46px);font-weight:700}.tvg h1.tvfrage{font-size:clamp(26px,3.6vw,68px)}.tvg .tvlang{font-size:clamp(34px,5vw,96px);overflow-wrap:anywhere;max-width:100%}.tvg .mpkoepfe .avatar{width:clamp(72px,8vw,150px);height:clamp(72px,8vw,150px);font-size:clamp(34px,3.8vw,72px)}
 @media (max-width:760px){.tvg{grid-template-columns:minmax(0,1fr);align-content:start}.tvks{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}}
 @media (min-width:1200px){.tvks{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
 @supports not (color:color-mix(in srgb,red,blue)){button:focus-visible,input:focus-visible,.hold:focus-visible{outline:4px solid var(--primary)}.cover{box-shadow:none}.tag{background:var(--surface)}.rchip.on{background:var(--surface)}.pick.on{background:var(--surface)}}
@@ -320,7 +326,7 @@ input.mpcode{text-align:center;text-transform:uppercase;font-family:var(--font-d
 <body>
 <div class="wrap" id="app"></div>
 <noscript>OKS braucht JavaScript.</noscript>
-<script>window.OKS_VERSION="2.0.1";</script>
+<script>window.OKS_VERSION="2.1";</script>
 <script>
 /* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
 /* Zurück-Geste am Handy: führt einen Schritt zurück statt aus OKS heraus. Kopie aus der Lern-App (web/zurueck.js), ohne Foto-Ansicht.
@@ -2503,20 +2509,21 @@ var ONetz = (function (W) {
    - privat(id):    das bekommt nur dieses eine Handy (eigene Karte, eigene Stimme).
    Alles Geheime steht in this.R und verlässt das Gastgeber-Handy nur über privat(id), bis zur Auflösung.
    Neues Spiel: erst festlegen, was öffentlich ist und was privat, dann den Mithör-Test ergänzen (tests/leitung.test.mjs).
-   Ablauf Impostor: lobby → karten → reden → wahl → (wahl 2 = Stichwahl) → raten oder ende. */
+   Ablauf Impostor: lobby → karten → reden → wahl → (wahl 2 = Stichwahl) → raten → ende.
+   Ablauf Fragespiele (wwe = „Wer würde eher …?“, circa): lobby → frage → aufl → frage → … → ende. Dort zählt wahlNr die Fragen. */
 var OLeitung = (function () {
   'use strict';
-  const MAX = 10, MAX_ZUSCHAUER = 4, MIN = 3, FARBEN = 10;
+  const MAX = 10, MAX_ZUSCHAUER = 4, MIN = { imp: 3, wwe: 3, circa: 2 }, FARBEN = 10;
   const mischen = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const name16 = t => String(t == null ? '' : t).replace(/\s+/g, ' ').trim().slice(0, 16);
   const maxImpostoren = n => Math.max(1, Math.floor((n - 1) / 2));
 
   class Spielleiter {
-    /* o: { id, netz, code, gen, name, version, einst, karte(einst) → {wort, hinweis, kat}, stand (öffentlicher Stand des ausgefallenen Gastgebers) } */
+    /* o: { id, netz, code, gen, name, version, einst, karte(einst) → {wort, hinweis, kat}, fragen(spiel, einst) → [{t, z?, e?}], stand (öffentlicher Stand des ausgefallenen Gastgebers) } */
     constructor(o) {
       this.o = o; this.id = o.id; this.netz = o.netz; this.gen = o.gen || 1; this.code = o.code; this._h = {}; this.nr = 0; this.zu = false;
       this.leute = new Map(); this.schau = new Set(); this.reserviert = new Map(); this.gesperrt = new Set(); this.phase = 'lobby'; this.runde = 0; this.R = null; this.meldung = '';
-      this.einst = Object.assign({ n: 1, hint: true, showCat: true, timer: 0, cats: [] }, o.einst);
+      this.einst = Object.assign({ spiel: 'imp', fragen: 10, packs: [], n: 1, hint: true, showCat: true, timer: 0, cats: [] }, o.einst);
       if (o.stand) this._uebernehmen(o.stand); else this._neu(this.id, o.name).da = true;
       const n = this.netz; n.annahme = x => this._annahme(x);
       n.on('verbunden', id => this._verbunden(id)).on('getrennt', (id, gewollt) => this._getrennt(id, gewollt)).on('daten', (id, x) => this._daten(id, x));
@@ -2563,31 +2570,37 @@ var OLeitung = (function () {
     /* Jemand geht mit Absicht. Mitten in der Runde: weiter ohne die Person, solange das Spiel noch Sinn ergibt. */
     _raus(id, liste) {
       const p = this.leute.get(id), R = this.R; if (liste === 'weg') this.leute.delete(id);
-      if (!this._inRunde(id) || this.phase === 'ende' || this.phase === 'raten') return;
+      if (!this._inRunde(id) || ['ende', 'raten', 'aufl'].includes(this.phase)) return;
+      if (this.phase === 'frage') { R.leute = R.leute.filter(x => x !== id); delete R.antwort[id]; for (const k of Object.keys(R.antwort)) if (R.antwort[k] === id) delete R.antwort[k]; R.zahl[id] = 0; return R.leute.length < this.min() ? this.abbrechen(p.name + ' ist gegangen. Zu wenige für dieses Spiel.') : this._weiter(); }
       R.leute = R.leute.filter(x => x !== id); R.gegangen.push({ id, name: p.name, c: p.c }); delete R.stimmen[id]; for (const k of Object.keys(R.stimmen)) if (R.stimmen[k] === id) delete R.stimmen[k];
       if (R.stich) R.stich = R.stich.filter(x => x !== id);
-      if (R.leute.length < MIN || !R.imps.some(x => R.leute.includes(x)) || (R.stich && R.stich.length < 2)) return this.abbrechen(p.name + ' ist gegangen. Die Runde zählt nicht.');
+      if (R.leute.length < MIN.imp || !R.imps.some(x => R.leute.includes(x)) || (R.stich && R.stich.length < 2)) return this.abbrechen(p.name + ' ist gegangen. Die Runde zählt nicht.');
       this._weiter();
     }
 
     /* ---------- Runde ---------- */
     anwesend() { return [...this.leute.values()].filter(p => p.da); }
     setze(k, w) { if (this.phase !== 'lobby') return; this.einst[k] = w; this.senden(); }
+    min() { return MIN[this.einst.spiel]; }
     starten() {
-      if (!['lobby', 'ende'].includes(this.phase)) return false; const l = this.anwesend().map(p => p.id); if (l.length < MIN) return false;
+      if (!['lobby', 'ende'].includes(this.phase)) return false; const l = this.anwesend().map(p => p.id); if (l.length < this.min()) return false;
+      if (this.einst.spiel !== 'imp') {
+        const f = this.o.fragen(this.einst.spiel, this.einst); if (!f.length) return false;
+        this.R = { spiel: this.einst.spiel, fragen: f, leute: l, antwort: {}, zahl: {}, namen: {}, wahlNr: 0, erg: null }; this.runde++; this.meldung = ''; this._frage(); return true;
+      }
       const n = Math.min(this.einst.n, maxImpostoren(l.length)), imps = mischen(l).slice(0, n), brav = l.filter(x => !imps.includes(x)), k = this.o.karte(this.einst); if (!k) return false;
-      this.R = { leute: l, imps, wort: k.wort, hinweis: k.hinweis, kat: k.kat, beginnt: mischen(brav)[0], gesehen: new Set(), stimmen: {}, wahlNr: 0, stich: null, erg: null, gegangen: [] };
+      this.R = { spiel: 'imp', leute: l, imps, wort: k.wort, hinweis: k.hinweis, kat: k.kat, beginnt: mischen(brav)[0], gesehen: new Set(), stimmen: {}, wahlNr: 0, stich: null, erg: null, gegangen: [] };
       this.runde++; this.meldung = ''; this._phase('karten'); return true;
     }
     _phase(p) { this.phase = p; this.bis = p === 'reden' && this.einst.timer ? Date.now() + this.einst.timer * 60000 : 0; this.senden(); }
     /* Sind alle fertig, geht es von selbst weiter. Wer nur kurz weg ist, auf den wird gewartet. */
-    _weiter() { const R = this.R; if (this.phase === 'karten' && R.leute.every(x => R.gesehen.has(x))) this._phase('reden'); else if (this.phase === 'wahl' && R.leute.every(x => R.stimmen[x])) this._zaehlen(); else this.senden(); }
+    _weiter() { const R = this.R; if (this.phase === 'karten' && R.leute.every(x => R.gesehen.has(x))) this._phase('reden'); else if (this.phase === 'wahl' && R.leute.every(x => R.stimmen[x])) this._zaehlen(); else if (this.phase === 'frage' && R.leute.every(x => x in R.antwort)) this._auswerten(); else this.senden(); }
     gesehen(id, runde) { if (this.phase !== 'karten' || runde !== this.runde || !this._inRunde(id) || this.R.gesehen.has(id)) return; this.R.gesehen.add(id); this._weiter(); }
     zumReden() { if (this.phase === 'karten') this._phase('reden'); }
     zurWahl() { if (this.phase !== 'reden') return; this.R.wahlNr = 1; this.R.stimmen = {}; this._phase('wahl'); }
     waehlbar(id) { const R = this.R; return (R.stich || R.leute).filter(x => x !== id); }
     waehle(id, ziel, runde, wahlNr) { if (this.phase !== 'wahl' || runde !== this.runde || wahlNr !== this.R.wahlNr || !this._inRunde(id) || !this.waehlbar(id).includes(ziel)) return; this.R.stimmen[id] = ziel; this._weiter(); }
-    aufloesen() { if (this.phase === 'wahl' && Object.keys(this.R.stimmen).length) this._zaehlen(); }
+    aufloesen() { if (this.phase === 'frage' && Object.keys(this.R.antwort).length) this._auswerten(); if (this.phase === 'wahl' && Object.keys(this.R.stimmen).length) this._zaehlen(); }
     _zaehlen() {
       const R = this.R, z = {}; for (const x of Object.values(R.stimmen)) z[x] = (z[x] || 0) + 1;
       const m = Math.max(...Object.values(z)), vorn = Object.keys(z).filter(x => z[x] === m), stimmen = Object.keys(z).map(x => [x, z[x]]).sort((a, b) => b[1] - a[1]);
@@ -2602,19 +2615,42 @@ var OLeitung = (function () {
       const R = this.R, plus = {}; for (const id of R.leute) { const p = this.leute.get(id), imp = R.imps.includes(id), n = sieger === 'impostor' ? (imp ? 2 : 0) : imp ? 0 : 1; if (p && n) { p.punkte += n; plus[id] = n; } }
       Object.assign(R.erg, { sieger, geraten, plus, wort: R.wort, kat: R.kat }); this._phase('ende');
     }
+
+    /* ---------- Fragespiele ---------- */
+    /* Jede Frage beginnt mit allen, die gerade da sind: Neue steigen hier ein, wer weg ist, hält niemanden auf. */
+    _frage() { const R = this.R; R.wahlNr++; R.antwort = {}; R.erg = null; R.leute = this.anwesend().map(p => p.id); if (R.leute.length < this.min()) return this.abbrechen('Zu wenige für dieses Spiel.'); this._phase('frage'); }
+    antworte(id, x, runde, nr) {
+      const R = this.R; if (this.phase !== 'frage' || runde !== this.runde || nr !== R.wahlNr || !this._inRunde(id)) return;
+      if (R.spiel === 'wwe' ? !R.leute.includes(x) : typeof x !== 'number' || !isFinite(x) || Math.abs(x) > 1e15) return; R.antwort[id] = x; this._weiter();
+    }
+    _auswerten() {
+      const R = this.R, f = R.fragen[R.wahlNr - 1], e = R.erg = { namen: this._namen() };
+      if (R.spiel === 'wwe') { const z = {}; for (const x of Object.values(R.antwort)) { z[x] = (z[x] || 0) + 1; R.zahl[x] = (R.zahl[x] || 0) + 1; } e.stimmen = Object.keys(z).map(x => [x, z[x]]).sort((a, b) => b[1] - a[1]); }
+      else {
+        const l = Object.keys(R.antwort).map(id => [id, R.antwort[id], Math.abs(R.antwort[id] - f.z)]).sort((a, b) => a[2] - b[2]), best = l[0][2]; e.plus = {};
+        for (const x of l) if (x[2] - best <= 1e-9) { const p = this.leute.get(x[0]); e.plus[x[0]] = 1; R.zahl[x[0]] = (R.zahl[x[0]] || 0) + 1; if (p) p.punkte++; } e.tipps = l.map(x => [x[0], x[1]]); e.antwort = f.z;
+      }
+      this._phase('aufl');
+    }
+    _namen() { for (const p of this.leute.values()) this.R.namen[p.id] = [p.name, p.c]; return this.R.namen; }
+    naechste() {
+      if (this.phase !== 'aufl') return; const R = this.R; if (R.wahlNr < R.fragen.length) return this._frage();
+      R.erg = { namen: this._namen(), liste: Object.keys(R.zahl).filter(x => R.zahl[x]).map(x => [x, R.zahl[x]]).sort((a, b) => b[1] - a[1]) }; if (R.spiel === 'circa') R.erg.plus = Object.fromEntries(R.erg.liste); this._phase('ende');
+    }
     abbrechen(text) { this.R = null; this.meldung = text || ''; this._phase('lobby'); }
     zurLobby() { if (this.phase === 'ende') this.abbrechen(''); else if (this.phase !== 'lobby') this.abbrechen('Der Gastgeber hat die Runde abgebrochen.'); }
 
     /* ---------- Was wer erfährt ---------- */
     oeffentlich() {
-      const R = this.R, ph = this.phase, fertig = id => !!R && (ph === 'karten' ? R.gesehen.has(id) : ph === 'wahl' ? !!R.stimmen[id] : false);
+      const R = this.R, ph = this.phase, fertig = id => !!R && (ph === 'karten' ? R.gesehen.has(id) : ph === 'wahl' ? !!R.stimmen[id] : ph === 'frage' ? id in R.antwort : false), fr = R && R.fragen && (ph === 'frage' || ph === 'aufl') ? R.fragen[R.wahlNr - 1] : null;
       const sp = [...this.leute.values()].map(p => ({ id: p.id, name: p.name, c: p.c, punkte: p.punkte, da: p.da, dabei: this._inRunde(p.id), fertig: fertig(p.id) }));
       return { code: this.code, gen: this.gen, host: this.id, nr: this.nr, phase: ph, runde: this.runde, einst: this.einst, meldung: this.meldung, zuschauer: this.schau.size, spieler: sp,
-        kat: R && this.einst.showCat && ph !== 'karten' ? R.kat : '', beginnt: R && ph === 'reden' ? R.beginnt : '', wahlNr: R ? R.wahlNr : 0, stich: R && ph === 'wahl' ? R.stich : null, rest: this.bis ? Math.max(0, this.bis - Date.now()) : 0,
-        erg: R && (ph === 'raten' || ph === 'ende') ? R.erg : null };
+        spiel: R ? R.spiel : this.einst.spiel, frage: fr ? { t: fr.t, e: fr.e || '' } : null, fragen: R && R.fragen ? R.fragen.length : 0,
+        kat: R && this.einst.showCat && ph !== 'karten' ? R.kat || '' : '', beginnt: R && ph === 'reden' ? R.beginnt : '', wahlNr: R ? R.wahlNr : 0, stich: R && ph === 'wahl' ? R.stich : null, rest: this.bis ? Math.max(0, this.bis - Date.now()) : 0,
+        erg: R && (ph === 'raten' || ph === 'aufl' || ph === 'ende') ? R.erg : null };
     }
     privat(id) {
-      const R = this.R; if (!R || this.phase === 'ende' || !this._inRunde(id)) return null; const imp = R.imps.includes(id), o = { imp, zahl: R.imps.length, kat: this.einst.showCat ? R.kat : '' };
+      const R = this.R; if (!R || this.phase === 'ende' || !this._inRunde(id)) return null; if (R.spiel !== 'imp') return { antwort: id in R.antwort ? R.antwort[id] : null }; const imp = R.imps.includes(id), o = { imp, zahl: R.imps.length, kat: this.einst.showCat ? R.kat : '' };
       if (imp) o.hinweis = this.einst.hint ? R.hinweis || '' : ''; else o.wort = R.wort;
       if (this.phase === 'wahl') o.wahl = R.stimmen[id] || ''; return o;
     }
@@ -2625,7 +2661,7 @@ var OLeitung = (function () {
       this.melde('L', L, this.privat(this.id));
     }
     _daten(id, x) {
-      if (!x || this.schau.has(id)) return; if (x.t === 'gesehen') this.gesehen(id, x.r); else if (x.t === 'wahl') this.waehle(id, x.id, x.r, x.w);
+      if (!x || this.schau.has(id)) return; if (x.t === 'gesehen') this.gesehen(id, x.r); else if (x.t === 'wahl') this.waehle(id, x.id, x.r, x.w); else if (x.t === 'antwort') this.antworte(id, x.x, x.r, x.w);
     }
     /* weiter: ein anderes Handy soll übernehmen. Sonst ist für alle Schluss. */
     schluss(weiter) { if (this.zu) return; this._aus(); this.netz.alle({ t: 'zu', weiter: !!weiter }, true); this.netz.schluss(); }
@@ -2642,8 +2678,9 @@ var OLeitung = (function () {
    Die Fernseher-Ansicht (tv…) nutzt bewusst nur altes CSS: Der LG OLED42C2 hat einen Browser von 2020. */
 var MP = (function () {
   'use strict';
-  const N = ONetz, C = '#8E3DB8';
-  const leer = () => ({ seite: 'start', ziel: '', code: '', vorCode: '', rolle: '', SL: null, MS: null, L: null, ich: null, lost: '', schritt: '', hinweis: '', fehler: '', nochmal: null, uhrBis: 0, fest: false, kopiert: false, abgelaufen: 0, qr: false, feld: '' });
+  const N = ONetz, LILA = '#8E3DB8', SPIELE = ['imp', 'wwe', 'circa'];
+  let C = LILA;                                          // Farbe des gewählten Spiels, seite() setzt sie
+  const leer = () => ({ seite: 'start', ziel: '', code: '', vorCode: '', rolle: '', SL: null, MS: null, L: null, ich: null, lost: '', schritt: '', hinweis: '', fehler: '', nochmal: null, uhrBis: 0, fest: false, aendern: false, zahl: '', kopiert: false, abgelaufen: 0, qr: false, feld: '' });
   let M = leer(), html = '', spaeter = false, uhr = null, vermittler = true;
 
   /* ---------- Merken ---------- */
@@ -2685,10 +2722,16 @@ var MP = (function () {
     const pool = []; cats().filter(c => einst.cats.includes(c.id)).forEach(c => c.words.forEach(w => pool.push({ c, w }))); if (!pool.length) return null;
     const p = deal('imp:' + einst.cats.join(), pool); return { wort: p.w.w, hinweis: p.w.h || '', kat: p.c.name };
   }
+  /* Fragen für „Wer würde eher …?“ und Circa. z = Lösung, bleibt bis zur Auflösung in der Spielleitung. */
+  function fragen(spiel, einst) {
+    const ziehe = (key, l) => { const s = new Set(); for (let i = 0; s.size < Math.min(einst.fragen, l.length) && i < 500; i++) s.add(deal(key, l)); return [...s]; };   // keine Frage zweimal in einer Runde
+    if (spiel === 'circa') return ziehe('circa', CIRCA).map(k => ({ t: k[0], z: k[1], e: k[2] }));
+    const packs = einst.packs.filter(p => WWE[p]), l = []; packs.forEach(p => WWE[p].q.forEach(q => l.push(q))); return ziehe('wwe:' + packs.slice().sort().join(), l).map(q => ({ t: q + '?' }));
+  }
   function gastgeber(code, gen, stand) {
     M.rolle = 'gast'; M.code = code; M.seite = 'raum'; M.lost = ''; vermittler = true; sitzung('mehrere', JSON.stringify({ code, gast: true })); tabMelden(); klasse();
     const netz = new N.Gastgeber(code, MEINID, gen), seit = performance.now(), I = S.imp;
-    const SL = M.SL = new OLeitung.Spielleiter({ id: MEINID, netz, code, gen, version: VERSION, name: S.mp.name, einst: { n: I.n, hint: I.hint, showCat: I.showCat, timer: I.timer, cats: I.cats.slice() }, karte, stand });
+    const SL = M.SL = new OLeitung.Spielleiter({ id: MEINID, netz, code, gen, version: VERSION, name: S.mp.name, einst: { spiel: S.mp.spiel, fragen: S.mp.fragen, packs: S.wwe.packs.slice(), n: I.n, hint: I.hint, showCat: I.showCat, timer: I.timer, cats: I.cats.slice() }, karte, fragen, stand });
     SL.on('L', (L, ich) => { if (M.SL === SL) neuerStand(L, ich); }).on('neu', n => { if (M.SL === SL) ding(); });
     netz.on('vermittler', offen => { if (M.SL !== SL || (!offen && performance.now() - seit < 9000)) return; if (offen !== vermittler) { vermittler = offen; neu(); } });
     netz.on('getrennt', (id, gewollt) => { if (!gewollt && M.SL === SL && !netz.leitungen.size) setTimeout(() => nachsehen(SL), 20000); });
@@ -2727,20 +2770,22 @@ var MP = (function () {
 
   function neuerStand(L, ich) {
     const alt = M.L; M.L = L; M.ich = ich; M.seite = 'raum'; const neuBis = Date.now() + L.rest; if (L.phase !== 'reden' || !L.einst.timer) M.uhrBis = 0; else if (!M.uhrBis || (L.rest && Math.abs(neuBis - M.uhrBis) > 1200)) M.uhrBis = neuBis;
-    const wechsel = !alt || alt.phase !== L.phase || alt.runde !== L.runde || alt.wahlNr !== L.wahlNr; if (wechsel) { M.fest = false; M.qr = false; }
+    const wechsel = !alt || alt.phase !== L.phase || alt.runde !== L.runde || alt.wahlNr !== L.wahlNr; if (wechsel) { M.fest = false; M.qr = false; M.aendern = false; M.zahl = ''; }
     neu(wechsel); if (wechsel && alt) feiern(L);
   }
   function feiern(L) {
-    if (L.phase === 'karten') { vib(60); ding(); } else if (L.phase === 'wahl') { vib([60, 60, 60]); ding(); }
-    else if (L.phase === 'ende') { if (M.rolle === 'schau' || (L.erg.plus || {})[MEINID]) { confetti(70); fanfare(); vib([80, 60, 80]); } }
+    if (L.phase === 'karten') { vib(60); ding(); } else if (L.phase === 'wahl') { vib([60, 60, 60]); ding(); } else if (L.phase === 'frage') { vib(60); if (M.rolle !== 'mit') ding(); }
+    else if (L.phase === 'aufl') { if ((L.erg.plus || {})[MEINID]) { confetti(25); vib([60, 60, 60]); } if (M.rolle !== 'mit') ding(); }
+    else if (L.phase === 'ende') { if (M.rolle === 'schau' || L.spiel === 'wwe' || (L.spiel === 'circa' ? L.erg.liste.length && L.erg.liste[0][1] === (L.erg.plus || {})[MEINID] : (L.erg.plus || {})[MEINID])) { confetti(70); fanfare(); vib([80, 60, 80]); } }
   }
 
   /* ---------- Anzeige ---------- */
   /* Nur neu zeichnen, wenn sich wirklich etwas geändert hat, und nie, während jemand seine Karte ansieht */
   function neu(oben) {
     if (ui.view !== 'mp') { if (!M.rolle && M.seite !== 'fehler') return; ui.view = 'mp'; } if (HOLD) { spaeter = true; return; }
-    const alt = html, h = seite(); if (h === alt && document.getElementById('app').dataset.mp === '1') return; const f = document.activeElement, a = f && f.dataset && f.dataset.a, i = a && f.dataset.i, v = a && f.dataset.v;
-    render(); if (oben) window.scrollTo(0, 0);
+    const alt = html, h = seite(); if (h === alt && document.getElementById('app').dataset.mp === '1') return; const f = document.activeElement, a = f && f.dataset && f.dataset.a, i = a && f.dataset.i, v = a && f.dataset.v, tippt = f && f.id === 'mpzahl';
+    if (document.getElementById('mpzahl')) M.zahl = document.getElementById('mpzahl').value;
+    render(); if (tippt && document.getElementById('mpzahl')) document.getElementById('mpzahl').focus(); if (oben) window.scrollTo(0, 0);
     if (a) { const g = [...document.querySelectorAll('[data-a="' + a + '"]')].find(b => b.dataset.i === i && b.dataset.v === v); if (g) g.focus(); }
   }
   function uhrAn() { if (!uhr) uhr = setInterval(uhrMalen, 250); }
@@ -2756,7 +2801,7 @@ var MP = (function () {
   function qrSvg(text) { const q = qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += 'M' + (x + 3) + ' ' + (y + 3) + 'h1v1h-1z'; return '<svg class="mpqr" viewBox="0 0 ' + (n + 6) + ' ' + (n + 6) + '" shape-rendering="crispEdges" role="img" aria-label="QR-Code zum Mitspielen"><path fill="#fff" d="M0 0h' + (n + 6) + 'v' + (n + 6) + 'H0z"/><path fill="#000" d="' + d + '"/></svg>'; }
 
   function seite() {
-    let h; const s = M.seite;
+    let h; const s = M.seite; C = M.L ? G[M.L.spiel].c : LILA;
     if (s === 'raum' && M.L) h = M.rolle === 'schau' ? tv() : raum();
     else if (s === 'verbinde') h = kopf('Spiel ' + esc(M.code)) + '<div class="card stack" style="text-align:center"><h2>' + SCHRITT[M.schritt] + '</h2>' + (M.hinweis ? '<p class="muted small">' + M.hinweis + '</p>' : '') + '</div>' + knopf('mpmenue', 'Abbrechen', 'ghost');
     else if (s === 'fehler') { const f = FEHLER[M.fehler]; h = kopf('Mehrere Handys') + '<div class="card stack" role="alert"><h2>' + f[0] + '</h2><p>' + f[1] + '</p>' + (f[2].length ? '<ul class="mptipps">' + f[2].map(t => '<li>' + t + '</li>').join('') + '</ul>' : '') + '</div>' + (M.nochmal ? knopf('mpnochmal', 'Erneut versuchen') : '') + knopf('mpmenue', 'Zum Menü', 'ghost'); }
@@ -2766,7 +2811,7 @@ var MP = (function () {
   const kopf = (t, tag) => '<div class="row between" style="flex-wrap:nowrap"><button class="btn ghost small" data-a="mpzurueck">Zurück</button><span class="tag" style="--c:' + C + '">' + (tag || t) + '</span></div>';
   function vStart() {
     const q = (a, z, t, x) => '<button class="quest" style="--c:' + C + '" data-a="' + a + '"><span class="badge sm" style="--c:' + C + '"><span>' + z + '</span></span><span class="grow"><span class="t">' + t + '</span><br><span class="muted small">' + x + '</span></span></button>';
-    return kopf('Mehrere Handys') + '<div class="hero"><h1>Mehrere Handys</h1><p class="muted">Jeder spielt auf dem eigenen Handy, der Fernseher zeigt allen den Spielstand. Los geht es mit <b>Impostor</b>, 3 bis ' + OLeitung.MAX + ' Personen.</p></div>' +
+    return kopf('Mehrere Handys') + '<div class="hero"><h1>Mehrere Handys</h1><p class="muted">Jeder spielt auf dem eigenen Handy, der Fernseher zeigt allen den Spielstand. Zur Wahl stehen <b>Impostor</b>, <b>Wer würde eher …?</b> und <b>Circa</b>, für 2 bis ' + OLeitung.MAX + ' Personen.</p></div>' +
       q('mpauf', '＋', 'Spiel eröffnen', 'Du bist Gastgeber und bekommst einen Code für alle.') + q('mpbei', '→', 'Beitreten', 'Mit dem Code oder QR-Code eines anderen Handys.') + q('mpschau', '▣', 'Zuschauen', 'Für Fernseher, Tablet oder Laptop. Zeigt nie etwas Geheimes.') +
       '<p class="muted small">Namen und Spielzüge gehen dabei an die Geräte, die mitspielen. Damit sie sich finden, laufen kurze Nachrichten über öffentliche Vermittler im Internet, verschlüsselt mit dem Code.</p>';
   }
@@ -2779,6 +2824,7 @@ var MP = (function () {
       (link ? knopf('mpschaulink', 'Nur zuschauen (Fernseher)', 'ghost') : auf || schau ? '' : '<p class="muted small">Einfacher geht es mit dem QR-Code: Kamera des Handys öffnen, auf den Code halten, Link antippen.</p>');
   }
   function absenden() {
+    if (M.seite === 'raum') return zahlSenden();
     const c = document.getElementById('mpcode'), n = document.getElementById('mpname'); M.feld = ''; if (n) { const t = n.value.replace(/\s+/g, ' ').trim().slice(0, 16); S.mp.name = t; save(); if (!t) M.feld = 'Trag zuerst deinen Namen ein.'; }
     const code = M.ziel === 'link' ? M.vorCode : c ? codeAus(c.value) : ''; if (c) M.vorCode = code; if (c && code.length < 4) M.feld = 'Der Code hat vier Zeichen.';
     if (M.feld) { neu(); const f = document.getElementById(c && code.length < 4 ? 'mpcode' : 'mpname'); if (f) f.focus(); return; }
@@ -2787,17 +2833,20 @@ var MP = (function () {
 
   /* ---------- Handy: Lobby und Runde ---------- */
   function raum() {
-    const L = M.L, gast = M.rolle === 'gast', ich = L.spieler.find(p => p.id === MEINID) || { dabei: false }; let h = '<div class="row between" style="flex-wrap:nowrap"><button class="btn ghost small" data-a="mpzurueck">Verlassen</button><span class="tag" style="--c:' + C + '">Impostor · Code ' + esc(L.code) + '</span></div>';
+    const L = M.L, gast = M.rolle === 'gast', ich = L.spieler.find(p => p.id === MEINID) || { dabei: false }; let h = '<div class="row between" style="flex-wrap:nowrap"><button class="btn ghost small" data-a="mpzurueck">Verlassen</button><span class="tag" style="--c:' + C + '">' + esc(G[L.spiel].name) + ' · Code ' + esc(L.code) + '</span></div>';
     if (M.lost) h += '<div class="note mpwarn" role="status">' + M.lost + '</div>'; else if (gast && !vermittler) h += '<div class="note mpwarn" role="status">Gerade kein Vermittler erreichbar. Wer dabei ist, spielt weiter. Neue können erst später dazukommen.</div>';
     if (L.meldung) h += '<div class="note mpwarn" role="status">' + esc(L.meldung) + '</div>';
     if (L.phase === 'lobby') return h + lobby(L, gast);
-    if (L.phase === 'ende') return h + ende(L, gast);
-    if (!ich.dabei) return h + '<div class="card stack" style="text-align:center"><h2>Die Runde läuft schon</h2><p class="muted">Bei der nächsten Runde bist du dabei.</p></div>' + rangliste(L);
+    if (L.phase === 'ende') return h + (L.spiel === 'imp' ? ende(L, gast) : frageEnde(L, gast));
+    const ab = gast ? '<button class="btn ghost small" style="align-self:center" data-a="mpabbruch">Runde abbrechen</button>' : '';
+    if (L.phase === 'aufl') return h + aufl(L, gast) + ab;
+    if (!ich.dabei) return h + '<div class="card stack" style="text-align:center"><h2>Die Runde läuft schon</h2><p class="muted">Bei der nächsten ' + (L.phase === 'frage' ? 'Frage' : 'Runde') + ' bist du dabei.</p></div>' + (L.phase === 'frage' ? '' : rangliste(L)) + ab;
+    if (L.phase === 'frage') return h + frage(L, gast) + ab;
     if (L.phase === 'karten') h += meineKarte() + (ich.fertig ? '<p class="mphin">Gemerkt. ' + wartet(L) + '</p>' : '<p class="mphin">Schau deine Karte an, ohne dass jemand mitliest.</p>') + (gast && ich.fertig ? knopf('mpreden', 'Weiter ohne die anderen', 'ghost') : '');
     else if (L.phase === 'reden') { const b = wer(L.beginnt); h += '<div class="card stack mpmitte"><span class="lbl">Es beginnt</span>' + pav(b) + '<h1>' + (L.beginnt === MEINID ? 'Du' : esc(b.name)) + '</h1><p class="muted small">Reihum sagt jede Person ein Wort zum Begriff. Nicht zu genau, sonst errät der Impostor das Wort. Nicht zu vage, sonst wirkt ihr verdächtig.</p>' + (L.einst.timer ? '<div class="tnum" data-mpuhr></div>' : '') + '</div>' + meineKarte() + (gast ? knopf('mpwahl', 'Zur Abstimmung') : '<p class="mphin">Der Gastgeber startet die Abstimmung.</p>'); }
     else if (L.phase === 'wahl') h += wahl(L, gast);
     else if (L.phase === 'raten') h += raten(L, gast);
-    return h + (gast ? '<button class="btn ghost small" style="align-self:center" data-a="mpabbruch">Runde abbrechen</button>' : '');
+    return h + ab;
   }
   const wartet = L => { const l = L.spieler.filter(p => p.dabei && !p.fertig).map(p => esc(p.name)); return l.length ? 'Es ' + (l.length === 1 ? 'fehlt' : 'fehlen') + ' noch ' + liste(l) + '.' : ''; };
   function meineKarte() {
@@ -2824,22 +2873,63 @@ var MP = (function () {
   const loesung = L => { const e = L.erg; return '<div class="reveal mpl" style="--c:' + C + '"><span class="lbl">' + (e.imps.length > 1 ? 'Die Impostoren' : 'Der Impostor') + '</span><div class="mpimps">' + e.imps.map(x => { const p = wer(x); return '<span>' + pav(p, 1) + '<b>' + esc(p.name) + '</b></span>'; }).join('') + '</div><span class="lbl">Das Wort war</span><div class="word">' + esc(e.wort) + '</div>' + (e.kat ? '<div class="sub muted">' + esc(e.kat) + '</div>' : '') + '</div>'; };
   function ende(L, gast) {
     const a = ausgang(L), pl = (L.erg.plus || {})[MEINID];
-    return '<div class="card stack mpmitte' + (pl ? ' mpgut' : '') + '"><h1>' + a[0] + '</h1><p>' + a[1] + '</p>' + (pl ? '<b>+' + punkte(pl) + ' für dich</b>' : '') + '</div>' + loesung(L) + '<div class="card stack"><h3>So habt ihr abgestimmt</h3>' + stimmen(L) + '</div>' + rangliste(L) + (gast ? knopf('mpstart', 'Neue Runde', 'big c', startbar(L) ? '' : ' disabled') + knopf('mplobby', 'Einstellungen', 'ghost') : '<p class="mphin">Der Gastgeber startet die nächste Runde.</p>');
+    return '<div class="card stack mpmitte' + (pl ? ' mpgut' : '') + '"><h1>' + a[0] + '</h1><p>' + a[1] + '</p>' + (pl ? '<b>+' + punkte(pl) + ' für dich</b>' : '') + '</div>' + loesung(L) + '<div class="card stack"><h3>So habt ihr abgestimmt</h3>' + stimmen(L) + '</div>' + rangliste(L) + (gast ? knopf('mpstart', 'Neue Runde', 'big c', startbar(L) ? '' : ' disabled') + knopf('mplobby', 'Anderes Spiel oder Einstellungen', 'ghost') : '<p class="mphin">Der Gastgeber startet die nächste Runde.</p>');
+  }
+
+  /* ---------- Fragespiele ---------- */
+  const frageKarte = L => '<div class="bar" style="--c:' + C + '"><i style="width:' + Math.round(L.wahlNr / L.fragen * 100) + '%"></i></div><div class="qcard mpfrage" style="--c:' + C + '"><div class="row between"><span class="pre">' + frageKopf(L) + '</span><span class="muted small">Frage ' + L.wahlNr + ' von ' + L.fragen + '</span></div><div class="q">' + esc(L.frage.t) + '</div>' + (L.phase === 'frage' && L.frage.e ? '<span class="muted">Antwort in ' + esc(L.frage.e) + '</span>' : '') + '</div>';
+  const frageKopf = L => L.spiel === 'wwe' ? 'Wer würde eher …' : 'Schätzt mal!';
+  const mitEinheit = (z, L) => esc(fmtNum(z)) + (L.frage.e ? ' ' + esc(L.frage.e) : '');
+  /* Solange jemand tippt, darf sich hier nichts ändern (sonst klappt die Tastatur zu). Wer noch fehlt, steht deshalb erst nach der eigenen Antwort da. */
+  function frage(L, gast) {
+    const a = M.ich ? M.ich.antwort : null, hat = a != null; let h = frageKarte(L);
+    if (L.spiel === 'wwe') h += '<div class="picks" style="--c:' + C + '">' + L.spieler.filter(p => p.dabei).map(p => '<button class="pick' + (p.id === a ? ' on' : '') + '" data-a="mptipp" data-i="' + esc(p.id) + '" aria-pressed="' + (p.id === a) + '">' + pav(p, 1) + '<span class="grow">' + esc(p.name) + (p.id === MEINID ? ' <span class="muted small">(du)</span>' : '') + '</span></button>').join('') + '</div><p class="mphin">' + (hat ? 'Du kannst noch ändern. ' + wartet(L) : 'Tippe eine Person an. Niemand sieht, wen du wählst.') + '</p>';
+    else if (hat && !M.aendern) h += '<div class="card stack mpmitte"><span class="lbl">Deine Schätzung</span><div class="tnum mpzahl">' + mitEinheit(a, L) + '</div>' + knopf('mpaendern', 'Ändern', 'soft small') + '</div><p class="mphin">' + wartet(L) + '</p>';
+    else h += '<form class="card stack" data-form="mp"><label class="stack" style="gap:4px"><span class="lbl">Deine Schätzung' + (L.frage.e ? ' in ' + esc(L.frage.e) : '') + '</span><input type="text" id="mpzahl" class="mpcode mpzahlen" inputmode="decimal" autocomplete="off" maxlength="20" enterkeyhint="send" value="' + esc(M.zahl) + '"></label>' + (M.feld ? '<p class="err" role="alert">' + M.feld + '</p>' : '') + '<button class="btn big c" style="--c:' + C + '" type="submit">Abgeben</button></form><p class="mphin">Niemand sieht deine Zahl, bis alle fertig sind.</p>';
+    return h + (gast && hat && !M.aendern ? knopf('mpaufl', M.fest ? 'Wirklich? Wer fehlt, zählt nicht' : 'Ohne die anderen auflösen', 'ghost') : '');
+  }
+  /* „1.900“ und „1 900“ sind tausendneunhundert, „2,54“ und „2.54“ sind zweieinhalb */
+  function zahlAus(t) { t = String(t).replace(/[\s\u00a0']/g, ''); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ''); t = t.replace(',', '.'); return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN; }
+  function zahlSenden() {
+    const f = document.getElementById('mpzahl'), z = f ? zahlAus(f.value) : NaN; if (!f || !M.L || M.L.phase !== 'frage') return; M.zahl = f.value;
+    if (!isFinite(z) || Math.abs(z) > 1e15) { M.feld = 'Gib eine Zahl ein, zum Beispiel 250.'; neu(); const g = document.getElementById('mpzahl'); if (g) g.focus(); return; }
+    M.feld = ''; M.aendern = false; f.blur(); antworten(z);
+  }
+  function antworten(x) { const L = M.L; if (M.SL) { M.SL.antworte(MEINID, x, L.runde, L.wahlNr); return neu(); } if (M.MS) M.MS.schick({ t: 'antwort', x, r: L.runde, w: L.wahlNr }); if (M.ich) M.ich.antwort = x; neu(); }
+  /* Balken: [Person, Zahl, Text dahinter, hervorgehoben]. Der längste gehört dem höchsten Wert. */
+  function balken(l) { const m = Math.max(...l.map(x => x[1]), 1); return '<div class="mpstimmen">' + l.map(([id, n, t, vorn]) => { const p = wer(id); return '<div class="mpbalken' + (vorn ? ' vorn' : '') + '">' + pav(p, 1) + '<div class="grow"><div class="row between" style="flex-wrap:nowrap"><b>' + esc(p.name) + '</b><span>' + t + '</span></div><span class="bar" style="--c:' + PCOL[p.c % PCOL.length] + '"><i style="width:' + Math.round(n / m * 100) + '%"></i></span></div></div>'; }).join('') + '</div>'; }
+  const gewaehlt = L => { const s = L.erg.stimmen, m = s[0][1]; return s.filter(x => x[1] === m).map(x => x[0]); };
+  const stimmenBalken = L => { const v = gewaehlt(L); return balken(L.erg.stimmen.map(([id, n]) => [id, n, n + (n === 1 ? ' Stimme' : ' Stimmen'), v.includes(id)])); };
+  const tippListe = L => '<div class="mpstimmen">' + L.erg.tipps.map(([id, z]) => { const p = wer(id), plus = L.erg.plus[id]; return '<div class="mpst' + (plus ? ' vorn' : '') + '">' + pav(p, 1) + '<b>' + esc(p.name) + (id === MEINID && M.rolle !== 'schau' ? ' (du)' : '') + '</b><span>' + esc(fmtNum(z)) + '</span>' + (plus ? '<span class="mpplus">+1</span>' : '') + '</div>'; }).join('') + '</div>';
+  const naechsteTaste = L => L.wahlNr < L.fragen ? 'Nächste Frage' : 'Zum Ergebnis';
+  function aufl(L, gast) {
+    let h = frageKarte(L);
+    if (L.spiel === 'wwe') { const v = gewaehlt(L); h += '<div class="card stack mpmitte">' + '<div class="mpkoepfe">' + v.map(x => pav(wer(x))).join('') + '</div><h1>' + (v.length === 1 && v[0] === MEINID ? 'Du!' : liste(v.map(x => esc(wer(x).name)))) + '</h1></div><div class="card stack">' + stimmenBalken(L) + '</div>'; }
+    else h += '<div class="reveal" style="--c:' + C + ';min-height:0"><span class="lbl">Die Antwort</span><div class="word">' + mitEinheit(L.erg.antwort, L) + '</div></div><div class="card stack"><h3>Eure Schätzungen</h3>' + tippListe(L) + '</div>';
+    return h + (gast ? knopf('mpnaechste', naechsteTaste(L)) : '<p class="mphin">' + (L.wahlNr < L.fragen ? 'Der Gastgeber startet die nächste Frage.' : 'Der Gastgeber zeigt gleich das Ergebnis.') + '</p>');
+  }
+  /* Ergebnis nach der letzten Frage */
+  const frageSieger = L => { const l = L.erg.liste, m = l.length ? l[0][1] : 0, v = l.filter(x => x[1] === m).map(x => esc(wer(x[0]).name)); return L.spiel === 'wwe' ? [l.length ? liste(v) : 'Geschafft!', l.length ? 'Am häufigsten gewählt: ' + m + (m === 1 ? ' Stimme' : ' Stimmen') + ' in ' + L.fragen + ' Fragen.' : ''] : [liste(v) + (v.length === 1 ? ' gewinnt!' : ' gewinnen!'), m + ' von ' + L.fragen + ' Mal am nächsten dran.']; };
+  const ruf = L => balken(L.erg.liste.map(([id, n], i, l) => [id, n, n, n === l[0][1]]));
+  function frageEnde(L, gast) {
+    const s = frageSieger(L); return '<div class="card stack mpmitte mpgut"><h1>' + s[0] + '</h1><p>' + s[1] + '</p></div>' + (L.spiel === 'wwe' ? '<div class="card stack"><h3>Alle Stimmen zusammen</h3>' + ruf(L) + '</div>' : rangliste(L)) + (gast ? knopf('mpstart', 'Neue Runde', 'big c', startbar(L) ? '' : ' disabled') + knopf('mplobby', 'Anderes Spiel oder Einstellungen', 'ghost') : '<p class="mphin">Der Gastgeber startet die nächste Runde.</p>');
   }
   const sortiert = L => L.spieler.slice().sort((a, b) => b.punkte - a.punkte);
   function rangliste(L) {
     const e = L.erg && L.erg.plus || {}, l = sortiert(L); let platz = 0, vor = null;
     return '<div class="card stack mprang"><h3>Punkte</h3>' + l.map((p, i) => { if (p.punkte !== vor) { platz = i + 1; vor = p.punkte; } return '<div class="mpz' + (p.da ? '' : ' fort') + '"><span class="mppl">' + platz + '.</span>' + pav(p, 1) + '<b class="grow">' + esc(p.name) + (p.id === MEINID && M.rolle !== 'schau' ? ' (du)' : '') + '</b>' + (L.phase === 'ende' && e[p.id] ? '<span class="mpplus">+' + e[p.id] + '</span>' : '') + '<b>' + p.punkte + '</b></div>'; }).join('') + '</div>';
   }
-  const startbar = L => L.spieler.filter(p => p.da).length >= OLeitung.MIN;
+  const startbar = L => L.spieler.filter(p => p.da).length >= OLeitung.MIN[L.einst.spiel];
   function lobby(L, gast) {
     const da = L.spieler.filter(p => p.da).length, E = L.einst; let h = '';
     const ein = '<div class="card stack mpmitte"><span class="lbl">Mitspielen</span>' + (gast || M.qr ? qrSvg(adresse(L.code)) : '') + '<strong class="mpgross">' + esc(L.code) + '</strong><p class="muted small">' + (gast || M.qr ? 'Mit der Handy-Kamera scannen. ' : '') + 'Am Fernseher: OKS öffnen, „Mehrere Handys“, „Zuschauen“, Code eingeben.</p><div class="row" style="justify-content:center">' + (gast ? '' : knopf('mpqr', M.qr ? 'QR-Code ausblenden' : 'QR-Code zeigen', 'soft small')) + knopf('mpteilen', M.kopiert ? 'Link kopiert' : 'Link teilen', 'soft small') + '</div></div>';
     h += ein + '<div class="card stack"><div class="row between"><h3>Dabei</h3><span class="muted small">' + da + ' von höchstens ' + OLeitung.MAX + (L.zuschauer ? ' · ' + L.zuschauer + ' schau' + (L.zuschauer === 1 ? 't' : 'en') + ' zu' : '') + '</span></div>' +
       L.spieler.map(p => '<div class="mpz' + (p.da ? '' : ' fort') + '">' + pav(p, 1) + '<b class="grow">' + esc(p.name) + '<span class="muted small">' + (p.id === MEINID ? ' du' : '') + (p.id === L.host ? ' · Gastgeber' : '') + (p.da ? '' : ' · gerade weg') + '</span></b>' + (p.punkte ? '<span class="muted small">' + punkte(p.punkte) + '</span>' : '') + (gast && p.id !== MEINID ? '<button class="mpx" data-a="mpraus" data-i="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' entfernen">×</button>' : '') + '</div>').join('') + '</div>';
-    if (!gast) return h + '<p class="mphin">Warte, bis der Gastgeber die Runde startet.</p>';
+    if (!gast) return h + '<p class="mphin">Gespielt wird <b>' + esc(G[E.spiel].name) + '</b>. Warte, bis der Gastgeber die Runde startet.</p>';
+    h += '<div class="card stack"><h3>Spiel</h3>' + SPIELE.map(g => '<button class="pick mpspiel' + (g === E.spiel ? ' on' : '') + '" style="--c:' + G[g].c + '" data-a="mpset" data-f="spiel" data-v="' + g + '" aria-pressed="' + (g === E.spiel) + '">' + badge(g) + '<span class="grow">' + esc(G[g].name) + '</span><span class="muted small">ab ' + OLeitung.MIN[g] + '</span></button>').join('') + '</div>';
     const mx = OLeitung.maxImpostoren(da), n = Math.min(E.n, mx); let zahl = ''; for (let i = 1; i <= mx; i++) zahl += '<button data-a="mpset" data-f="n" data-v="' + i + '" aria-pressed="' + (n === i) + '">' + i + '</button>';
-    h += knopf('mpstart', startbar(L) ? 'Runde starten' : 'Mindestens ' + OLeitung.MIN + ' Handys', 'big c', startbar(L) && E.cats.length ? '' : ' disabled');
+    h += knopf('mpstart', startbar(L) ? 'Runde starten' : 'Mindestens ' + OLeitung.MIN[E.spiel] + ' Handys', 'big c', startbar(L) && (E.spiel !== 'imp' || E.cats.length) && (E.spiel !== 'wwe' || E.packs.length) ? '' : ' disabled');
+    if (E.spiel !== 'imp') return h + '<div class="card stack" style="--c:' + C + '">' + optRow('Fragen', 'Pro Runde', seg('mpset', 'fragen', E.fragen, [[5, '5'], [10, '10'], [20, '20']], C)) + (E.spiel === 'wwe' ? '<div class="rrow">' + Object.keys(WWE).map(k => { const on = E.packs.includes(k); return '<button class="rchip' + (on ? ' on' : '') + '" data-a="mppack" data-v="' + k + '" aria-pressed="' + on + '">' + esc(WWE[k].name) + ' <span class="muted small">' + WWE[k].q.length + '</span></button>'; }).join('') + '</div>' : '') + '</div>';
     h += '<div class="card stack" style="--c:' + C + '">' + optRow('Impostoren', da < 5 ? 'Ab 5 Personen sind 2 möglich' : 'Bis zu ' + mx + ' möglich', '<div class="seg" style="--c:' + C + '">' + zahl + '</div>') + optRow('Kategorie zeigen', 'Alle sehen, aus welchem Bereich das Wort kommt', seg('mpset', 'showCat', E.showCat ? 1 : 0, [[1, 'An'], [0, 'Aus']], C)) + optRow('Hinweis für Impostor', 'Ein verwandtes Wort als Hilfe', seg('mpset', 'hint', E.hint ? 1 : 0, [[1, 'An'], [0, 'Aus']], C)) + optRow('Uhr beim Reden', 'Läuft auf allen Geräten', seg('mpset', 'timer', E.timer, [[0, 'Aus'], [2, '2'], [3, '3'], [5, '5 Min']], C)) + '</div>';
     return h + '<div class="card stack" style="--c:' + C + '"><h3>Kategorien</h3><div class="rrow">' + cats().map(c => { const on = E.cats.includes(c.id); return '<button class="rchip' + (on ? ' on' : '') + '" data-a="mpkat" data-v="' + c.id + '" aria-pressed="' + on + '">' + esc(c.name) + ' <span class="muted small">' + c.words.length + '</span></button>'; }).join('') + '</div></div>';
   }
@@ -2848,14 +2938,18 @@ var MP = (function () {
   function tv() {
     const L = M.L, rund = !['lobby', 'ende'].includes(L.phase), dabei = L.spieler.filter(p => p.dabei), fertig = dabei.filter(p => p.fertig).length; let h, links, rechts;
     const vollbild = document.fullscreenEnabled && !document.fullscreenElement ? knopf('mpvoll', 'Vollbild', 'ghost small') : '';
-    h = '<div class="tvkopf"><b>OKS</b><span>Impostor' + (L.runde ? ' · Runde ' + L.runde : '') + '</span><span class="grow"></span>' + (L.phase === 'lobby' ? '' : '<span>Mitmachen: Code <b>' + esc(L.code) + '</b></span>') + vollbild + '<button class="btn ghost small" data-a="mpzurueck">Beenden</button></div>';
+    h = '<div class="tvkopf"><b>OKS</b><span>' + esc(G[L.spiel].name) + (L.phase === 'frage' || L.phase === 'aufl' ? ' · Frage ' + L.wahlNr + ' von ' + L.fragen : L.runde ? ' · Runde ' + L.runde : '') + '</span><span class="grow"></span>' + (L.phase === 'lobby' ? '' : '<span>Mitmachen: Code <b>' + esc(L.code) + '</b></span>') + vollbild + '<button class="btn ghost small" data-a="mpzurueck">Beenden</button></div>';
     if (M.lost || L.meldung) h += '<div class="tvwarn" role="status">' + (M.lost || esc(L.meldung)) + '</div>';
     const kachel = (p, z) => '<div class="tvk' + (z ? ' ok' : '') + (p.da ? '' : ' fort') + '">' + pav(p) + '<b>' + esc(p.name) + '</b><span class="tvz">' + (z || (p.da ? '' : 'gerade weg')) + '</span></div>';
-    if (L.phase === 'lobby') { const n = L.spieler.filter(p => p.da).length; links = '<div class="tvqr">' + qrSvg(adresse(L.code)) + '<strong class="mpgross">' + esc(L.code) + '</strong><p>Mit der Handy-Kamera scannen</p></div>'; rechts = '<h1>' + (n < OLeitung.MIN ? 'Wer spielt mit?' : 'Gleich geht es los') + '</h1><p class="tvtext">' + (n < OLeitung.MIN ? 'Es braucht mindestens ' + OLeitung.MIN + ' Handys.' : n + ' sind dabei. ' + esc(wer(L.host).name) + ' startet die Runde.') + '</p><div class="tvks">' + L.spieler.map(p => kachel(p, p.punkte ? punkte(p.punkte) : '')).join('') + '</div>'; }
+    if (L.phase === 'lobby') { const n = L.spieler.filter(p => p.da).length; links = '<div class="tvqr">' + qrSvg(adresse(L.code)) + '<strong class="mpgross">' + esc(L.code) + '</strong><p>Mit der Handy-Kamera scannen</p></div>'; rechts = '<h1>' + (n < OLeitung.MIN[L.spiel] ? 'Wer spielt mit?' : 'Gleich geht es los') + '</h1><p class="tvtext">' + (n < OLeitung.MIN[L.spiel] ? 'Es braucht mindestens ' + OLeitung.MIN[L.spiel] + ' Handys.' : n + ' sind dabei. ' + esc(wer(L.host).name) + ' startet die Runde.') + '</p><div class="tvks">' + L.spieler.map(p => kachel(p, p.punkte ? punkte(p.punkte) : '')).join('') + '</div>'; }
     else if (L.phase === 'karten') { links = '<h1>Schaut eure Karten an</h1><p class="tvtext">Jeder auf dem eigenen Handy. Lasst niemanden mitlesen.</p><div class="tvzahl">' + fertig + ' von ' + dabei.length + '</div>'; rechts = '<div class="tvks">' + dabei.map(p => kachel(p, p.fertig ? 'gesehen' : '')).join('') + '</div>'; }
     else if (L.phase === 'reden') { const b = wer(L.beginnt); links = '<span class="tvlbl">Es beginnt</span>' + pav(b) + '<h1>' + esc(b.name) + '</h1><p class="tvtext">Reihum sagt jede Person ein Wort zum Begriff.</p>' + (L.kat ? '<p class="tvtext">Kategorie: <b>' + esc(L.kat) + '</b></p>' : ''); rechts = (L.einst.timer ? '<div class="tvuhr" data-mpuhr></div>' : '') + '<div class="tvks">' + dabei.map(p => kachel(p, '')).join('') + '</div>'; }
     else if (L.phase === 'wahl') { links = '<h1>' + (L.stich ? 'Stichwahl' : 'Wer ist der Impostor?') + '</h1><p class="tvtext">' + (L.stich ? 'Gleichstand zwischen ' + liste(L.stich.map(x => esc(wer(x).name))) + '. Steht es wieder gleich, gewinnt der Impostor.' : 'Stimmt geheim auf euren Handys ab.') + '</p><div class="tvzahl">' + fertig + ' von ' + dabei.length + '</div>'; rechts = '<div class="tvks">' + dabei.map(p => kachel(p, p.fertig ? 'hat gewählt' : '')).join('') + '</div>'; }
     else if (L.phase === 'raten') { const p = wer(L.erg.gewaehlt), v = L.erg.imps.length > 1; links = pav(p) + '<h1>' + esc(p.name) + ' ist ein Impostor!</h1><p class="tvtext">Letzte Chance: ' + (v ? liste(L.erg.imps.map(x => esc(wer(x).name))) + ' dürfen' : esc(p.name) + ' darf') + ' laut das Wort raten.</p>'; rechts = '<h2>So habt ihr abgestimmt</h2>' + stimmen(L); }
+    else if (L.phase === 'frage') { links = '<span class="tvpre" style="color:' + C + '">' + frageKopf(L) + '</span><h1 class="tvfrage">' + esc(L.frage.t) + '</h1>' + (L.frage.e ? '<p class="tvtext">Antwort in ' + esc(L.frage.e) + '</p>' : '') + '<div class="tvzahl">' + fertig + ' von ' + dabei.length + '</div>'; rechts = '<div class="tvks">' + dabei.map(p => kachel(p, p.fertig ? 'fertig' : '')).join('') + '</div>'; }
+    else if (L.phase === 'aufl' && L.spiel === 'wwe') { const v = gewaehlt(L); links = '<span class="tvpre" style="color:' + C + '">' + frageKopf(L) + '</span><h2>' + esc(L.frage.t) + '</h2><div class="mpkoepfe">' + v.map(x => pav(wer(x))).join('') + '</div><h1>' + liste(v.map(x => esc(wer(x).name))) + '</h1>'; rechts = stimmenBalken(L); }
+    else if (L.phase === 'aufl') { links = '<h2>' + esc(L.frage.t) + '</h2><span class="tvlbl">Die Antwort</span><div class="tvzahl tvlang">' + mitEinheit(L.erg.antwort, L) + '</div>'; rechts = '<h2>Eure Schätzungen</h2>' + tippListe(L); }
+    else if (L.spiel !== 'imp') { const s = frageSieger(L); links = '<h1>' + s[0] + '</h1><p class="tvtext">' + s[1] + '</p>'; rechts = L.spiel === 'wwe' ? ruf(L) : rangliste(L); }
     else { const a = ausgang(L); links = '<h1>' + a[0] + '</h1><p class="tvtext">' + a[1] + '</p>' + loesung(L); rechts = rangliste(L); }
     return h + '<div class="tvg' + (rund ? ' rund' : '') + '"><section>' + links + '</section><section>' + rechts + '</section></div>';
   }
@@ -2878,11 +2972,14 @@ var MP = (function () {
     if (a === 'mpteilen') { const u = adresse(M.L.code), kop = () => { M.kopiert = true; neu(); setTimeout(() => { M.kopiert = false; neu(); }, 2500); }; if (navigator.share) return navigator.share({ title: 'OKS', text: 'Spiel mit! Code ' + M.L.code, url: u }).catch(() => { }); if (navigator.clipboard) navigator.clipboard.writeText(u).then(kop, () => { }); return; }
     if (a === 'mpvoll') { const e = document.documentElement; if (e.requestFullscreen) e.requestFullscreen().catch(() => { }); return; }
     if (a === 'mpstimme') { if (!M.L || M.L.phase !== 'wahl') return; vib(20); if (SL) return SL.waehle(MEINID, d.i, M.L.runde, M.L.wahlNr); if (M.MS) M.MS.schick({ t: 'wahl', id: d.i, r: M.L.runde, w: M.L.wahlNr }); if (M.ich) M.ich.wahl = d.i; return neu(); }
+    if (a === 'mptipp') { if (!M.L || M.L.phase !== 'frage') return; vib(20); return antworten(d.i); }
+    if (a === 'mpaendern') { M.aendern = true; if (M.ich && M.ich.antwort != null) M.zahl = fmtNum(M.ich.antwort); neu(); const f = document.getElementById('mpzahl'); if (f) { f.focus(); f.select(); } return; }
     if (!SL) return;                                    // ab hier nur der Gastgeber
-    if (a === 'mpstart') SL.starten(); else if (a === 'mpreden') SL.zumReden(); else if (a === 'mpwahl') SL.zurWahl(); else if (a === 'mpurteil') SL.urteil(d.v === '1'); else if (a === 'mplobby') SL.zurLobby(); else if (a === 'mpraus') SL.rauswerfen(d.i);
+    if (a === 'mpstart') SL.starten(); else if (a === 'mpnaechste') SL.naechste(); else if (a === 'mpreden') SL.zumReden(); else if (a === 'mpwahl') SL.zurWahl(); else if (a === 'mpurteil') SL.urteil(d.v === '1'); else if (a === 'mplobby') SL.zurLobby(); else if (a === 'mpraus') SL.rauswerfen(d.i);
     else if (a === 'mpaufl') { if (M.fest) SL.aufloesen(); else { M.fest = true; neu(); setTimeout(() => { M.fest = false; neu(); }, 4000); } }
     else if (a === 'mpabbruch') ZURUECK.frage({ titel: 'Runde abbrechen?', text: 'Diese Runde zählt dann für niemanden.', ja: 'Abbrechen', nein: 'Weiterspielen', jaKlick() { if (M.SL) M.SL.zurLobby(); } });
-    else if (a === 'mpset') { const w = d.f === 'n' || d.f === 'timer' ? +d.v : d.v === '1'; S.imp[d.f] = w; save(); SL.setze(d.f, w); }
+    else if (a === 'mpset') { const w = d.f === 'spiel' ? d.v : ['n', 'timer', 'fragen'].includes(d.f) ? +d.v : d.v === '1'; (d.f === 'spiel' || d.f === 'fragen' ? S.mp : S.imp)[d.f] = w; save(); SL.setze(d.f, w); }
+    else if (a === 'mppack') { const p = SL.einst.packs, n = p.includes(d.v) ? p.filter(x => x !== d.v) : p.concat(d.v); if (n.length) { S.wwe.packs = n.slice(); save(); SL.setze('packs', n); } }
     else if (a === 'mpkat') { const c = SL.einst.cats, n = c.includes(d.v) ? c.filter(x => x !== d.v) : c.concat(d.v); S.imp.cats = n.slice(); save(); SL.setze('cats', n); }
   }
 
@@ -2921,7 +3018,7 @@ function defaults(){return {players:[],sound:true,deckLen:20,sc:{},pi:{},night:n
   cha:{mode:'erk',time:60,src:['essen','tiere','berufe','sport','aktionen']},
   taboo:{time:60,target:30,packs:['mix']},
   quiz:{n:10,sec:12,subj:['allg'],face:true},
-  ww:{wolves:0,seer:true,witch:true,hunter:true,mod:''},mp:{name:''},
+  ww:{wolves:0,seer:true,witch:true,hunter:true,mod:''},mp:{name:'',spiel:'imp',fragen:10},
   draft:{size:5,cat:-1}};}
 function load(){var d=defaults();try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==='object'){
   if(Array.isArray(o.players))d.players=o.players.filter(function(x){return typeof x==='string';}).slice(0,20);
@@ -2936,7 +3033,7 @@ function load(){var d=defaults();try{var r=localStorage.getItem(KEY);if(r){var o
   d.imp.cats=d.imp.cats.filter(function(id){return id==='eigene'||CATS.some(function(c){return c.id===id;});});
   d.taboo.packs=d.taboo.packs.filter(function(id){return id==='eigene'||TABOO_P[id];});if(!d.taboo.packs.length)d.taboo.packs=['mix'];
   d.quiz.subj=d.quiz.subj.filter(function(x){return typeof x==='string';});if(!d.imp.cats.length)d.imp.cats=CATS.map(function(c){return c.id;});
-  d.wwe.packs=d.wwe.packs.filter(function(id){return WWE[id];});if(!d.wwe.packs.length)d.wwe.packs=['harmlos'];
+  d.wwe.packs=d.wwe.packs.filter(function(id){return WWE[id];});if(!d.wwe.packs.length)d.wwe.packs=['harmlos'];if(['imp','wwe','circa'].indexOf(d.mp.spiel)<0)d.mp.spiel='imp';
   if(o.bomb&&o.bomb.scores&&!d.sc.bomb)d.sc.bomb=o.bomb.scores;
 }}}catch(e){}return d;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
