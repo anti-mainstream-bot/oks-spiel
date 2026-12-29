@@ -330,7 +330,7 @@ input.mpcode{text-align:center;text-transform:uppercase;font-family:var(--font-d
 <body>
 <div class="wrap" id="app"></div>
 <noscript>OKS braucht JavaScript.</noscript>
-<script>window.OKS_VERSION="2.2";</script>
+<script>window.OKS_VERSION="2.2.1";</script>
 <script>
 /* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
 /* Zurück-Geste am Handy: führt einen Schritt zurück statt aus OKS heraus. Kopie aus der Lern-App (web/zurueck.js), ohne Foto-Ansicht.
@@ -2556,16 +2556,18 @@ var OLeitung = (function () {
       const i = x && x.info || {}, id = x && x.von; if (typeof id !== 'string' || !id || id === this.id) return { ok: false, grund: 'version' };
       if (i.version !== this.o.version) return { ok: false, grund: 'version' };
       const jetzt = Date.now(); for (const [k, r] of this.reserviert) if (jetzt - r.z > 20000) this.reserviert.delete(k);
+      /* Jedes Gerät hat einen eigenen Schlüssel, den nur der Gastgeber erfährt. Die Kennungen stehen offen in der Liste, damit allein bekommt niemand eine fremde Karte. */
+      const g = String(i.geheim || ''), alt = this.leute.get(id); if (i.zuschauer ? alt : this.schau.has(id) || alt && alt.geheim != null && alt.geheim !== g) return { ok: false, grund: 'platz' };
       if (i.zuschauer) { const n = new Set([...this.schau, ...[...this.reserviert].filter(r => r[1].schau).map(r => r[0])]); if (!n.has(id) && n.size >= MAX_ZUSCHAUER) return { ok: false, grund: 'zuvoll' }; this.reserviert.set(id, { z: jetzt, schau: true }); return { ok: true }; }
       if (this.gesperrt.has(id)) return { ok: false, grund: 'raus' };
       const b = this._belegt(); for (const [k, r] of this.reserviert) if (r.schau) b.delete(k);
       if (!b.has(id) && b.size >= MAX) return { ok: false, grund: 'voll' };
-      this.reserviert.set(id, { z: jetzt, schau: false, name: i.name }); return { ok: true };
+      this.reserviert.set(id, { z: jetzt, schau: false, name: i.name, geheim: g }); return { ok: true };
     }
     _verbunden(id) {
       const r = this.reserviert.get(id); this.reserviert.delete(id);
       if (r ? r.schau : this.schau.has(id)) { this.schau.add(id); return this.senden(); }
-      const p = this.leute.get(id) || this._neu(id, r && r.name); const neu = !p.da; p.da = true; this.senden(); if (neu) this.melde('neu', p.name);
+      const p = this.leute.get(id) || this._neu(id, r && r.name); const neu = !p.da; p.da = true; if (r) p.geheim = r.geheim; this.senden(); if (neu) this.melde('neu', p.name);
     }
     _getrennt(id, gewollt) {
       this.reserviert.delete(id); if (this.schau.delete(id)) return this.senden();
@@ -2580,7 +2582,8 @@ var OLeitung = (function () {
       R.leute = R.leute.filter(x => x !== id); R.gegangen.push({ id, name: p.name, c: p.c }); delete R.stimmen[id]; for (const k of Object.keys(R.stimmen)) if (R.stimmen[k] === id) delete R.stimmen[k];
       for (const k of Object.keys(R.zeigt)) if (k === id || R.zeigt[k] === id) delete R.zeigt[k];
       if (R.stich) R.stich = R.stich.filter(x => x !== id);
-      if (R.leute.length < MIN.imp || !R.imps.some(x => R.leute.includes(x)) || (R.stich && R.stich.length < 2)) return this.abbrechen(p.name + ' ist gegangen. Die Runde zählt nicht.');
+      const gesucht = R.imps.filter(x => R.leute.includes(x)).length;      // müssen in der Minderheit bleiben
+      if (R.leute.length < MIN.imp || !gesucht || gesucht * 2 >= R.leute.length || (R.stich && R.stich.length < 2)) return this.abbrechen(p.name + ' ist gegangen. Die Runde zählt nicht.');
       this._weiter();
     }
 
@@ -2595,7 +2598,8 @@ var OLeitung = (function () {
         this.R = { spiel: this.einst.spiel, fragen: f, leute: l, antwort: {}, zahl: {}, namen: {}, wahlNr: 0, erg: null }; this.runde++; this.meldung = ''; this._frage(); return true;
       }
       const n = Math.min(this.einst.n, maxImpostoren(l.length)), imps = mischen(l).slice(0, n), brav = l.filter(x => !imps.includes(x)), k = this.o.karte(this.einst.spiel, this.einst); if (!k) return false;
-      this.R = { spiel: this.einst.spiel, leute: l, imps, wort: k.wort, hinweis: k.hinweis || '', kat: k.kat || '', art: k.art || '', zeigt: {}, beginnt: mischen(brav)[0], gesehen: new Set(), stimmen: {}, wahlNr: 0, stich: null, erg: null, gegangen: [] };
+      /* Beginnen kann jeder, auch der Gesuchte: Sonst wäre die genannte Person für alle entlastet. Nur ein Impostor ganz ohne Hilfe muss nicht das erste Wort sagen. */
+      this.R = { spiel: this.einst.spiel, leute: l, imps, wort: k.wort, hinweis: k.hinweis || '', kat: k.kat || '', art: k.art || '', zeigt: {}, beginnt: mischen(this.einst.spiel === 'spy' || k.kat && this.einst.showCat || k.hinweis && this.einst.hint ? l : brav)[0], gesehen: new Set(), stimmen: {}, wahlNr: 0, stich: null, erg: null, gegangen: [] };
       this.runde++; this.meldung = ''; this._phase('karten'); return true;
     }
     _phase(p) { this.phase = p; this.bis = p === 'reden' && this._uhr() ? Date.now() + this._uhr() * 60000 : 0; this.senden(); }
@@ -2616,13 +2620,15 @@ var OLeitung = (function () {
     zurWahl() { if (this.phase !== 'reden') return; this.R.wahlNr = 1; this.R.stimmen = {}; this._phase('wahl'); }
     waehlbar(id) { const R = this.R; return (R.stich || R.leute).filter(x => x !== id); }
     waehle(id, ziel, runde, wahlNr) { if (this.phase !== 'wahl' || runde !== this.runde || wahlNr !== this.R.wahlNr || !this._inRunde(id) || !this.waehlbar(id).includes(ziel)) return; this.R.stimmen[id] = ziel; this._weiter(); }
-    aufloesen() { if (this.phase === 'frage' && Object.keys(this.R.antwort).length) this._auswerten(); if (this.phase === 'wahl' && Object.keys(this.R.stimmen).length) this._zaehlen(); }
+    /* Vorzeitig auflösen. Eine einzelne geheime Stimme würde verraten, von wem sie ist, deshalb erst ab zwei. Schätzungen erscheinen ohnehin mit Namen. */
+    aufloesen() { const R = this.R, n = o => Object.keys(o).length; if (this.phase === 'frage' && n(R.antwort) >= (R.spiel === 'wwe' ? 2 : 1)) this._auswerten(); else if (this.phase === 'wahl' && n(R.stimmen) >= 2) this._zaehlen(); }
     _zaehlen() {
       const R = this.R, z = {}; for (const x of Object.values(R.stimmen)) z[x] = (z[x] || 0) + 1;
       const m = Math.max(...Object.values(z)), vorn = Object.keys(z).filter(x => z[x] === m), stimmen = Object.keys(z).map(x => [x, z[x]]).sort((a, b) => b[1] - a[1]);
-      if (vorn.length > 1 && R.wahlNr === 1) { R.wahlNr = 2; R.stich = vorn; R.stimmen = {}; return this._phase('wahl'); }
-      R.erg = { gewaehlt: vorn.length > 1 ? '' : vorn[0], stimmen, imps: R.imps, namen: this._alleNamen() };
-      if (vorn.length === 1 && R.imps.includes(vorn[0])) return R.spiel === 'liar' ? this._ende('gruppe', null) : this._phase('raten');
+      const erwischt = vorn.every(x => R.imps.includes(x));      // auch wenn zwei Gesuchte gleichauf liegen
+      if (vorn.length > 1 && !erwischt && R.wahlNr === 1) { R.wahlNr = 2; R.stich = vorn; R.stimmen = {}; return this._phase('wahl'); }
+      R.erg = { gewaehlt: vorn.length > 1 && !erwischt ? '' : vorn[0], stimmen, imps: R.imps, namen: this._alleNamen() };
+      if (erwischt) return R.spiel === 'liar' ? this._ende('gruppe', null) : this._phase('raten');
       this._ende('impostor', null);
     }
     urteil(richtig) { if (this.phase === 'raten') this._ende(richtig ? 'impostor' : 'gruppe', !!richtig); }
@@ -2703,6 +2709,8 @@ var MP = (function () {
   const sitzung = (k, w) => { try { if (w === undefined) return sessionStorage.getItem('oks-' + k) || ''; if (w) sessionStorage.setItem('oks-' + k, w); else sessionStorage.removeItem('oks-' + k); } catch (e) { } return ''; };
   /* Die Kennung bleibt auf dem Gerät: Wer den Tab schließt und den QR-Code neu scannt, bekommt seinen Platz zurück. */
   const MEINID = (() => { let id = ''; try { id = localStorage.getItem('oks-geraet') || ''; if (!/^[a-z0-9]{12}$/.test(id)) { id = N.neueId(); localStorage.setItem('oks-geraet', id); } } catch (e) { id = id || N.neueId(); } return id; })();
+  /* Schlüssel dieses Geräts, geht nur an den Gastgeber: Er schützt den Platz davor, dass sich jemand anders für dieses Gerät ausgibt */
+  const GEHEIM = (() => { let g = ''; try { g = localStorage.getItem('oks-schluessel') || ''; if (!g) { g = N.neueId() + N.neueId(); localStorage.setItem('oks-schluessel', g); } } catch (e) { g = g || N.neueId(); } return g; })();
   /* Zwei Tabs mit derselben Kennung würden sich gegenseitig hinauswerfen: Der neuere gewinnt. */
   const TAB = N.neueId(), tabMelden = () => { try { localStorage.setItem('oks-tab', TAB); } catch (e) { } };
   addEventListener('storage', e => { if (e.key === 'oks-tab' && e.newValue && e.newValue !== TAB && (M.SL || M.MS) && M.rolle !== 'schau') { if (M.SL) M.SL.abgeben(); M.SL = null; beendet('tab'); } });
@@ -2718,6 +2726,7 @@ var MP = (function () {
     zuvoll: ['Schon genug Zuschauer', 'Es schauen schon ' + OLeitung.MAX_ZUSCHAUER + ' Geräte zu.', ['Ein anderes Gerät muss erst aufhören zuzuschauen']],
     version: ['Unterschiedliche Versionen', 'Dein Gerät und das Gastgeber-Handy haben nicht dieselbe Fassung von OKS geladen.', ['Auf beiden Geräten die Seite neu laden, danach passt es wieder']],
     raus: ['Du wurdest entfernt', 'Der Gastgeber hat deinen Platz freigemacht.', []],
+    platz: ['Dieser Platz ist vergeben', 'Unter der Kennung dieses Geräts spielt schon ein anderes mit.', ['Seite neu laden und noch einmal beitreten']],
     zu: ['Das Spiel ist beendet', 'Der Gastgeber hat das Spiel geschlossen.', []],
     gastgeberweg: ['Gastgeber nicht mehr erreichbar', 'Auch nach mehreren Versuchen antwortet kein Gastgeber.', ['Bist du noch im selben WLAN?', 'Eröffnet sonst ein neues Spiel']],
     tab: ['In einem anderen Tab geöffnet', 'OKS läuft auf diesem Gerät jetzt in einem anderen Tab weiter.', []],
@@ -2765,7 +2774,7 @@ var MP = (function () {
   }
   function beitreten(code, schau) {
     if (!kannNetz()) return beendet('alt'); trennen(); M = leer(); M.rolle = schau ? 'schau' : 'mit'; M.code = code; M.seite = 'verbinde'; M.schritt = 'vermittler'; sitzung('mehrere', JSON.stringify({ code, schau })); if (!schau) tabMelden(); klasse(); ac();
-    const ms = M.MS = new N.Mitspieler(code, schau ? MEINID + 'z' : MEINID, { version: VERSION, name: S.mp.name, zuschauer: !!schau }), da = () => M.MS === ms;
+    const ms = M.MS = new N.Mitspieler(code, schau ? MEINID + 'z' : MEINID, { version: VERSION, name: S.mp.name, zuschauer: !!schau, geheim: GEHEIM }), da = () => M.MS === ms;
     ms.on('schritt', s => { if (!da()) return; M.schritt = s; neu(); if (s === 'leitung') setTimeout(() => { if (da() && ms.zustand === 'leitung') { M.hinweis = 'Das dauert länger als üblich. Fragt dein Browser nach dem Zugriff auf das lokale Netzwerk, erlaube ihn.'; neu(); } }, 4500); });
     ms.on('verbunden', () => { if (!da()) return; M.lost = ''; wake(true); neu(); });
     ms.on('daten', o => {
@@ -2898,7 +2907,7 @@ var MP = (function () {
     const w = M.ich && M.ich.wahl, l = (L.stich ? L.stich.map(wer) : L.spieler.filter(p => p.dabei)).filter(p => p.id !== MEINID);
     return (L.spiel === 'liar' ? zeigListe(L) : '') + '<div class="card stack"><h2>' + (L.stich ? 'Stichwahl' : 'Wer ist der ' + rolle().n + '?') + '</h2><p class="muted small">' + (L.stich ? 'Gleichstand zwischen ' + liste(L.stich.map(x => esc(wer(x).name))) + '. Stimmt noch einmal ab. Steht es wieder gleich, gewinnt der ' + rolle().n + '.' : 'Tippe eine Person an. Niemand sieht, wen du wählst.') + '</p><div class="picks" style="--c:' + C + '">' +
       l.map(p => '<button class="pick' + (p.id === w ? ' on' : '') + '" data-a="mpstimme" data-i="' + esc(p.id) + '" aria-pressed="' + (p.id === w) + '">' + pav(p, 1) + '<span class="grow">' + esc(p.name) + '</span></button>').join('') + '</div></div><p class="mphin">' + (w ? 'Deine Stimme zählt. Du kannst sie noch ändern. ' + wartet(L) : 'Wähle eine Person.') + '</p>' +
-      (gast && w ? knopf('mpaufl', M.fest ? 'Wirklich? Wer fehlt, zählt nicht' : 'Ohne die anderen auflösen', 'ghost') : '');
+      (gast && w && L.spieler.filter(p => p.fertig).length > 1 ? knopf('mpaufl', M.fest ? 'Wirklich? Wer fehlt, zählt nicht' : 'Ohne die anderen auflösen', 'ghost') : '');
   }
   const stimmen = L => '<div class="mpstimmen">' + L.erg.stimmen.map(([id, n]) => { const p = wer(id); return '<span class="mpst">' + pav(p, 1) + '<b>' + esc(p.name) + '</b><span>' + n + (n === 1 ? ' Stimme' : ' Stimmen') + '</span></span>'; }).join('') + '</div>';
   /* Spion erwischt oder selbst aufgedeckt: Er tippt den Ort an, die Spielleitung prüft */
@@ -2931,10 +2940,11 @@ var MP = (function () {
   /* Solange jemand tippt, darf sich hier nichts ändern (sonst klappt die Tastatur zu). Wer noch fehlt, steht deshalb erst nach der eigenen Antwort da. */
   function frage(L, gast) {
     const a = M.ich ? M.ich.antwort : null, hat = a != null; let h = frageKarte(L);
+    const zwei = L.spieler.filter(p => p.fertig).length > 1;
     if (L.spiel === 'wwe') h += '<div class="picks" style="--c:' + C + '">' + L.spieler.filter(p => p.dabei).map(p => '<button class="pick' + (p.id === a ? ' on' : '') + '" data-a="mptipp" data-i="' + esc(p.id) + '" aria-pressed="' + (p.id === a) + '">' + pav(p, 1) + '<span class="grow">' + esc(p.name) + (p.id === MEINID ? ' <span class="muted small">(du)</span>' : '') + '</span></button>').join('') + '</div><p class="mphin">' + (hat ? 'Du kannst noch ändern. ' + wartet(L) : 'Tippe eine Person an. Niemand sieht, wen du wählst.') + '</p>';
     else if (hat && !M.aendern) h += '<div class="card stack mpmitte"><span class="lbl">Deine Schätzung</span><div class="tnum mpzahl">' + mitEinheit(a, L) + '</div>' + knopf('mpaendern', 'Ändern', 'soft small') + '</div><p class="mphin">' + wartet(L) + '</p>';
     else h += '<form class="card stack" data-form="mp"><label class="stack" style="gap:4px"><span class="lbl">Deine Schätzung' + (L.frage.e ? ' in ' + esc(L.frage.e) : '') + '</span><input type="text" id="mpzahl" class="mpcode mpzahlen" inputmode="decimal" autocomplete="off" maxlength="20" enterkeyhint="send" value="' + esc(M.zahl) + '"></label>' + (M.feld ? '<p class="err" role="alert">' + M.feld + '</p>' : '') + '<button class="btn big c" style="--c:' + C + '" type="submit">Abgeben</button></form><p class="mphin">Niemand sieht deine Zahl, bis alle fertig sind.</p>';
-    return h + (gast && hat && !M.aendern ? knopf('mpaufl', M.fest ? 'Wirklich? Wer fehlt, zählt nicht' : 'Ohne die anderen auflösen', 'ghost') : '');
+    return h + (gast && hat && !M.aendern && (zwei || L.spiel === 'circa') ? knopf('mpaufl', M.fest ? 'Wirklich? Wer fehlt, zählt nicht' : 'Ohne die anderen auflösen', 'ghost') : '');
   }
   /* „1.900“ und „1 900“ sind tausendneunhundert, „2,54“ und „2.54“ sind zweieinhalb */
   function zahlAus(t) { t = String(t).replace(/[\s\u00a0']/g, ''); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ''); t = t.replace(',', '.'); return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN; }
@@ -3854,7 +3864,7 @@ function holdOff(){var el=HOLD;if(!el)return;HOLD=null;el.classList.remove('on')
   if(k==='imp'&&ui.ir&&!ui.ir.seen){ui.ir.seen=true;render();}else if(k==='ww'&&ui.w&&!ui.w.hs){ui.w.hs=true;render();}else if(k==='mp')MP.gesehen();}
 document.addEventListener('pointerdown',function(e){var h=e.target.closest&&e.target.closest('.hold');if(!h)return;e.preventDefault();try{h.setPointerCapture(e.pointerId);}catch(x){}holdOn(h);});
 ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){document.addEventListener(t,function(){holdOff();});});
-window.addEventListener('blur',holdOff);
+window.addEventListener('blur',holdOff);document.addEventListener('visibilitychange',function(){if(document.hidden)holdOff();});
 document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('.hold'))e.preventDefault();});
 document.addEventListener('keydown',function(e){var h=e.target.closest&&e.target.closest('.hold');if(h&&(e.key===' '||e.key==='Enter')){e.preventDefault();holdOn(h);}});
 document.addEventListener('keyup',function(e){if(HOLD&&(e.key===' '||e.key==='Enter'))holdOff();});
