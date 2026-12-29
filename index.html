@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <title>OKS – Och, komm schon</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="OKS: 25 Partyspiele für ein Handy, fünf davon auch mit mehreren Handys und Fernseher. Ohne Anmeldung."><meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="OKS: 25 Partyspiele für ein Handy, sieben davon auch mit mehreren Handys und Fernseher. Ohne Anmeldung."><meta name="theme-color" content="#FFFFFF">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OKS">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -316,6 +316,7 @@ input.mpcode{text-align:center;text-transform:uppercase;font-family:var(--font-d
 .tvk{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--surface);border:3px solid transparent;border-radius:18px;padding:1.4vh 8px;min-width:0}.tvk b{font-size:clamp(16px,1.6vw,32px);overflow-wrap:anywhere;line-height:1.15}
 .tvantw .tvz{font-size:clamp(17px,1.7vw,34px);color:var(--ink);font-weight:600}.tvantw .tvz i{color:var(--good);font-style:normal}
 .tv .reveal .word.q{font-size:clamp(24px,2.8vw,54px)}
+.tv .verdict{align-self:stretch;padding:2.4vh 2vw;gap:1.2vh}.tv .verdict b{font-size:clamp(34px,5vw,96px);line-height:1.1}.tv .verdict span{font-size:clamp(17px,2vw,38px);line-height:1.3}
 .tvorte{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;font-size:clamp(14px,1.25vw,25px)}.tvorte span{background:var(--surface);border-radius:10px;padding:4px 12px}
 .tvk.ok{border-color:var(--good)}.tvz{font-size:clamp(13px,1.1vw,22px);color:var(--muted);min-height:1.3em}.tvk.ok .tvz{color:var(--good);font-weight:600}
 .tv .tvk .avatar{width:clamp(44px,4vw,80px);height:clamp(44px,4vw,80px);font-size:clamp(20px,1.9vw,38px)}.tvg section>.avatar{width:clamp(72px,8vw,150px);height:clamp(72px,8vw,150px);font-size:clamp(34px,3.8vw,72px)}
@@ -330,7 +331,7 @@ input.mpcode{text-align:center;text-transform:uppercase;font-family:var(--font-d
 <body>
 <div class="wrap" id="app"></div>
 <noscript>OKS braucht JavaScript.</noscript>
-<script>window.OKS_VERSION="2.2.1";</script>
+<script>window.OKS_VERSION="2.3";</script>
 <script>
 /* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
 /* Zurück-Geste am Handy: führt einen Schritt zurück statt aus OKS heraus. Kopie aus der Lern-App (web/zurueck.js), ohne Foto-Ansicht.
@@ -2513,18 +2514,20 @@ var ONetz = (function (W) {
    - privat(id):    das bekommt nur dieses eine Handy (eigene Karte, eigene Stimme).
    Alles Geheime steht in this.R und verlässt das Gastgeber-Handy nur über privat(id), bis zur Auflösung.
    Neues Spiel: erst festlegen, was öffentlich ist und was privat, dann den Mithör-Test ergänzen (tests/leitung.test.mjs).
-   Rollenspiele (imp = Impostor, spy = Spion, liar = Lügner): lobby → karten → reden → wahl → (wahl 2 = Stichwahl) → raten → ende.
-     Spion: kann sich beim Reden aufdecken und rät am eigenen Handy. Lügner: vor dem Reden kommt „zeigen“ (alle antworten geheim), kein Raten.
-   Ablauf Fragespiele (wwe = „Wer würde eher …?“, circa): lobby → frage → aufl → frage → … → ende. Dort zählt wahlNr die Fragen. */
+   Rollenspiele (imp = Impostor, spy = Spion, liar = Lügner, cimp = Circa Impostor): lobby → karten → reden → wahl → (wahl 2 = Stichwahl) → raten → ende.
+     Spion: kann sich beim Reden aufdecken und rät am eigenen Handy. Lügner und Circa Impostor (ANTWORT): vor dem Reden kommt „zeigen“ (alle antworten geheim), kein Raten.
+     Circa Impostor: Der Gesuchte hat eine andere Frage (anders) und darf das selbst nicht erfahren, privat() sagt es ihm nicht.
+   Ablauf Fragespiele (wwe = „Wer würde eher …?“, circa, fof = Fake oder Fakt): lobby → frage → aufl → frage → … → ende. Dort zählt wahlNr die Fragen. */
 var OLeitung = (function () {
   'use strict';
-  const MAX = 10, MAX_ZUSCHAUER = 4, MIN = { imp: 3, spy: 3, liar: 3, wwe: 3, circa: 2 }, FRAGESPIEL = { wwe: 1, circa: 1 }, FARBEN = 10;
+  const MAX = 10, MAX_ZUSCHAUER = 4, MIN = { imp: 3, spy: 3, liar: 3, cimp: 3, wwe: 3, circa: 2, fof: 2 }, FRAGESPIEL = { wwe: 1, circa: 1, fof: 1 }, ANTWORT = { liar: 1, cimp: 1 }, FARBEN = 10;
+  const zahlOk = x => typeof x === 'number' && isFinite(x) && Math.abs(x) <= 1e15;
   const mischen = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const name16 = t => String(t == null ? '' : t).replace(/\s+/g, ' ').trim().slice(0, 16);
   const maxImpostoren = n => Math.max(1, Math.floor((n - 1) / 2));
 
   class Spielleiter {
-    /* o: { id, netz, code, gen, name, version, einst, karte(spiel, einst) → {wort, hinweis?, kat?, art?}, fragen(spiel, einst) → [{t, z?, e?}], stand (öffentlicher Stand des ausgefallenen Gastgebers) } */
+    /* o: { id, netz, code, gen, name, version, einst, karte(spiel, einst) → {wort, hinweis?, kat?, art?, anders?}, fragen(spiel, einst) → [{t, z?, e?, x?}], stand (öffentlicher Stand des ausgefallenen Gastgebers) } */
     constructor(o) {
       this.o = o; this.id = o.id; this.netz = o.netz; this.gen = o.gen || 1; this.code = o.code; this._h = {}; this.nr = 0; this.zu = false;
       this.leute = new Map(); this.schau = new Set(); this.reserviert = new Map(); this.gesperrt = new Set(); this.phase = 'lobby'; this.runde = 0; this.R = null; this.meldung = '';
@@ -2599,7 +2602,7 @@ var OLeitung = (function () {
       }
       const n = Math.min(this.einst.n, maxImpostoren(l.length)), imps = mischen(l).slice(0, n), brav = l.filter(x => !imps.includes(x)), k = this.o.karte(this.einst.spiel, this.einst); if (!k) return false;
       /* Beginnen kann jeder, auch der Gesuchte: Sonst wäre die genannte Person für alle entlastet. Nur ein Impostor ganz ohne Hilfe muss nicht das erste Wort sagen. */
-      this.R = { spiel: this.einst.spiel, leute: l, imps, wort: k.wort, hinweis: k.hinweis || '', kat: k.kat || '', art: k.art || '', zeigt: {}, beginnt: mischen(this.einst.spiel === 'spy' || k.kat && this.einst.showCat || k.hinweis && this.einst.hint ? l : brav)[0], gesehen: new Set(), stimmen: {}, wahlNr: 0, stich: null, erg: null, gegangen: [] };
+      this.R = { spiel: this.einst.spiel, leute: l, imps, wort: k.wort, hinweis: k.hinweis || '', kat: k.kat || '', art: k.art || '', anders: k.anders || '', zeigt: {}, beginnt: mischen(this.einst.spiel === 'spy' || k.kat && this.einst.showCat || k.hinweis && this.einst.hint ? l : brav)[0], gesehen: new Set(), stimmen: {}, wahlNr: 0, stich: null, erg: null, gegangen: [] };
       this.runde++; this.meldung = ''; this._phase('karten'); return true;
     }
     _phase(p) { this.phase = p; this.bis = p === 'reden' && this._uhr() ? Date.now() + this._uhr() * 60000 : 0; this.senden(); }
@@ -2607,11 +2610,11 @@ var OLeitung = (function () {
     /* Sind alle fertig, geht es von selbst weiter. Wer nur kurz weg ist, auf den wird gewartet. */
     _weiter() { const R = this.R; if (this.phase === 'karten' && R.leute.every(x => R.gesehen.has(x))) this.zumReden(); else if (this.phase === 'zeigen' && R.leute.every(x => x in R.zeigt)) this._phase('reden'); else if (this.phase === 'wahl' && R.leute.every(x => R.stimmen[x])) this._zaehlen(); else if (this.phase === 'frage' && R.leute.every(x => x in R.antwort)) this._auswerten(); else this.senden(); }
     gesehen(id, runde) { if (this.phase !== 'karten' || runde !== this.runde || !this._inRunde(id) || this.R.gesehen.has(id)) return; this.R.gesehen.add(id); this._weiter(); }
-    zumReden() { if (this.phase === 'karten') this._phase(this.R.spiel === 'liar' ? 'zeigen' : 'reden'); else if (this.phase === 'zeigen' && Object.keys(this.R.zeigt).length) this._phase('reden'); }
-    /* Lügner: Antwort je nach Art der Frage. Eine Person, eine Zahl von 0 bis 10 oder Daumen (1 hoch, 0 runter) */
+    zumReden() { if (this.phase === 'karten') this._phase(ANTWORT[this.R.spiel] ? 'zeigen' : 'reden'); else if (this.phase === 'zeigen' && Object.keys(this.R.zeigt).length) this._phase('reden'); }
+    /* Antwort je nach Art der Frage: eine Person, eine Zahl von 0 bis 10, Daumen (1 hoch, 0 runter) oder eine freie Zahl */
     zeige(id, x, runde) {
       const R = this.R; if (this.phase !== 'zeigen' || runde !== this.runde || !this._inRunde(id)) return;
-      if (R.art === 'person' ? !R.leute.includes(x) : !Number.isInteger(x) || x < 0 || x > (R.art === 'zahl' ? 10 : 1)) return; R.zeigt[id] = x; this._weiter();
+      if (R.art === 'person' ? !R.leute.includes(x) : R.art === 'frei' ? !zahlOk(x) : !Number.isInteger(x) || x < 0 || x > (R.art === 'zahl' ? 10 : 1)) return; R.zeigt[id] = x; this._weiter();
     }
     /* Spion: deckt sich selbst auf und rät. Wer keiner ist, erreicht damit nichts. */
     aufdecken(id, runde) { const R = this.R; if (this.phase !== 'reden' || runde !== this.runde || R.spiel !== 'spy' || !this._inRunde(id) || !R.imps.includes(id)) return; R.erg = { gewaehlt: '', auf: id, stimmen: [], imps: R.imps, namen: this._alleNamen() }; this._phase('raten'); }
@@ -2628,13 +2631,13 @@ var OLeitung = (function () {
       const erwischt = vorn.every(x => R.imps.includes(x));      // auch wenn zwei Gesuchte gleichauf liegen
       if (vorn.length > 1 && !erwischt && R.wahlNr === 1) { R.wahlNr = 2; R.stich = vorn; R.stimmen = {}; return this._phase('wahl'); }
       R.erg = { gewaehlt: vorn.length > 1 && !erwischt ? '' : vorn[0], stimmen, imps: R.imps, namen: this._alleNamen() };
-      if (erwischt) return R.spiel === 'liar' ? this._ende('gruppe', null) : this._phase('raten');
+      if (erwischt) return ANTWORT[R.spiel] ? this._ende('gruppe', null) : this._phase('raten');
       this._ende('impostor', null);
     }
     urteil(richtig) { if (this.phase === 'raten') this._ende(richtig ? 'impostor' : 'gruppe', !!richtig); }
     _ende(sieger, geraten) {
       const R = this.R, plus = {}; for (const id of R.leute) { const p = this.leute.get(id), imp = R.imps.includes(id), n = sieger === 'impostor' ? (imp ? 2 : 0) : imp ? 0 : 1; if (p && n) { p.punkte += n; plus[id] = n; } }
-      Object.assign(R.erg, { sieger, geraten, plus, wort: R.wort, kat: R.kat }); this._phase('ende');
+      Object.assign(R.erg, { sieger, geraten, plus, wort: R.wort, kat: R.kat }); if (R.anders) R.erg.anders = R.anders; this._phase('ende');
     }
 
     /* ---------- Fragespiele ---------- */
@@ -2642,11 +2645,12 @@ var OLeitung = (function () {
     _frage() { const R = this.R; R.wahlNr++; R.antwort = {}; R.erg = null; R.leute = this.anwesend().map(p => p.id); if (R.leute.length < this.min()) return this.abbrechen('Zu wenige für dieses Spiel.'); this._phase('frage'); }
     antworte(id, x, runde, nr) {
       const R = this.R; if (this.phase !== 'frage' || runde !== this.runde || nr !== R.wahlNr || !this._inRunde(id)) return;
-      if (R.spiel === 'wwe' ? !R.leute.includes(x) : typeof x !== 'number' || !isFinite(x) || Math.abs(x) > 1e15) return; R.antwort[id] = x; this._weiter();
+      if (R.spiel === 'wwe' ? !R.leute.includes(x) : R.spiel === 'fof' ? x !== 0 && x !== 1 : !zahlOk(x)) return; R.antwort[id] = x; this._weiter();
     }
     _auswerten() {
       const R = this.R, f = R.fragen[R.wahlNr - 1], e = R.erg = { namen: this._namen() };
       if (R.spiel === 'wwe') { const z = {}; for (const x of Object.values(R.antwort)) { z[x] = (z[x] || 0) + 1; R.zahl[x] = (R.zahl[x] || 0) + 1; } e.stimmen = Object.keys(z).map(x => [x, z[x]]).sort((a, b) => b[1] - a[1]); }
+      else if (R.spiel === 'fof') { e.plus = {}; for (const id of Object.keys(R.antwort)) if (R.antwort[id] === f.z) { const p = this.leute.get(id); e.plus[id] = 1; R.zahl[id] = (R.zahl[id] || 0) + 1; if (p) p.punkte++; } e.tipps = Object.keys(R.antwort).map(id => [id, R.antwort[id]]).sort((a, b) => (b[1] === f.z) - (a[1] === f.z)); e.antwort = f.z; e.warum = f.x; }
       else {
         const l = Object.keys(R.antwort).map(id => [id, R.antwort[id], Math.abs(R.antwort[id] - f.z)]).sort((a, b) => a[2] - b[2]), best = l[0][2]; e.plus = {};
         for (const x of l) if (x[2] - best <= 1e-9) { const p = this.leute.get(x[0]); e.plus[x[0]] = 1; R.zahl[x[0]] = (R.zahl[x[0]] || 0) + 1; if (p) p.punkte++; } e.tipps = l.map(x => [x[0], x[1]]); e.antwort = f.z;
@@ -2656,23 +2660,23 @@ var OLeitung = (function () {
     _namen() { for (const p of this.leute.values()) this.R.namen[p.id] = [p.name, p.c]; return this.R.namen; }
     naechste() {
       if (this.phase !== 'aufl') return; const R = this.R; if (R.wahlNr < R.fragen.length) return this._frage();
-      R.erg = { namen: this._namen(), liste: Object.keys(R.zahl).filter(x => R.zahl[x]).map(x => [x, R.zahl[x]]).sort((a, b) => b[1] - a[1]) }; if (R.spiel === 'circa') R.erg.plus = Object.fromEntries(R.erg.liste); this._phase('ende');
+      R.erg = { namen: this._namen(), liste: Object.keys(R.zahl).filter(x => R.zahl[x]).map(x => [x, R.zahl[x]]).sort((a, b) => b[1] - a[1]) }; if (R.spiel !== 'wwe') R.erg.plus = Object.fromEntries(R.erg.liste); this._phase('ende');
     }
     abbrechen(text) { this.R = null; this.meldung = text || ''; this._phase('lobby'); }
     zurLobby() { if (this.phase === 'ende') this.abbrechen(''); else if (this.phase !== 'lobby') this.abbrechen('Der Gastgeber hat die Runde abgebrochen.'); }
 
     /* ---------- Was wer erfährt ---------- */
     oeffentlich() {
-      const R = this.R, ph = this.phase, fertig = id => !!R && (ph === 'karten' ? R.gesehen.has(id) : ph === 'zeigen' ? id in R.zeigt : ph === 'wahl' ? !!R.stimmen[id] : ph === 'frage' ? id in R.antwort : false), fr = R && R.fragen && (ph === 'frage' || ph === 'aufl') ? R.fragen[R.wahlNr - 1] : R && R.spiel === 'liar' && (ph === 'reden' || ph === 'wahl') ? { t: R.wort } : null;
+      const R = this.R, ph = this.phase, fertig = id => !!R && (ph === 'karten' ? R.gesehen.has(id) : ph === 'zeigen' ? id in R.zeigt : ph === 'wahl' ? !!R.stimmen[id] : ph === 'frage' ? id in R.antwort : false), fr = R && R.fragen && (ph === 'frage' || ph === 'aufl') ? R.fragen[R.wahlNr - 1] : R && ANTWORT[R.spiel] && (ph === 'reden' || ph === 'wahl') ? { t: R.wort } : null;
       const sp = [...this.leute.values()].map(p => ({ id: p.id, name: p.name, c: p.c, punkte: p.punkte, da: p.da, dabei: this._inRunde(p.id), fertig: fertig(p.id) }));
       return { code: this.code, gen: this.gen, host: this.id, nr: this.nr, phase: ph, runde: this.runde, einst: this.einst, meldung: this.meldung, zuschauer: this.schau.size, spieler: sp,
         spiel: R ? R.spiel : this.einst.spiel, frage: fr ? { t: fr.t, e: fr.e || '' } : null, fragen: R && R.fragen ? R.fragen.length : 0,
-        kat: R && this.einst.showCat && ph !== 'karten' ? R.kat || '' : '', beginnt: R && ph === 'reden' && R.spiel !== 'liar' ? R.beginnt : '', uhr: this._uhr(), art: R && R.art && ph !== 'karten' ? R.art : '', zeigt: R && R.spiel === 'liar' && (ph === 'reden' || ph === 'wahl') ? R.zeigt : null, wahlNr: R ? R.wahlNr : 0, stich: R && ph === 'wahl' ? R.stich : null, rest: this.bis ? Math.max(0, this.bis - Date.now()) : 0,
+        kat: R && this.einst.showCat && ph !== 'karten' ? R.kat || '' : '', beginnt: R && ph === 'reden' && !ANTWORT[R.spiel] ? R.beginnt : '', uhr: this._uhr(), art: R && R.art && ph !== 'karten' ? R.art : '', zeigt: R && ANTWORT[R.spiel] && (ph === 'reden' || ph === 'wahl') ? R.zeigt : null, wahlNr: R ? R.wahlNr : 0, stich: R && ph === 'wahl' ? R.stich : null, rest: this.bis ? Math.max(0, this.bis - Date.now()) : 0,
         erg: R && (ph === 'raten' || ph === 'aufl' || ph === 'ende') ? R.erg : null };
     }
     privat(id) {
-      const R = this.R; if (!R || this.phase === 'ende' || !this._inRunde(id)) return null; if (FRAGESPIEL[R.spiel]) return { antwort: id in R.antwort ? R.antwort[id] : null }; const imp = R.imps.includes(id), o = { imp, zahl: R.imps.length, kat: this.einst.showCat ? R.kat : '' };
-      if (imp) o.hinweis = this.einst.hint ? R.hinweis : ''; else o.wort = R.wort;
+      const R = this.R; if (!R || this.phase === 'ende' || !this._inRunde(id)) return null; if (FRAGESPIEL[R.spiel]) return { antwort: id in R.antwort ? R.antwort[id] : null }; const imp = R.imps.includes(id), o = R.spiel === 'cimp' ? { wort: imp ? R.anders : R.wort } : { imp, zahl: R.imps.length, kat: this.einst.showCat ? R.kat : '' };
+      if (R.spiel === 'cimp') ; else if (imp) o.hinweis = this.einst.hint ? R.hinweis : ''; else o.wort = R.wort;
       if (this.phase === 'zeigen') o.zeigt = id in R.zeigt ? R.zeigt[id] : null;
       if (this.phase === 'wahl') o.wahl = R.stimmen[id] || ''; return o;
     }
@@ -2690,7 +2694,7 @@ var OLeitung = (function () {
     abgeben() { this._aus(); this.netz.sofortAus(); }
     _aus() { this.zu = true; clearInterval(this._t); }
   }
-  return { Spielleiter, MAX, MAX_ZUSCHAUER, MIN, FRAGESPIEL, maxImpostoren };
+  return { Spielleiter, MAX, MAX_ZUSCHAUER, MIN, FRAGESPIEL, ANTWORT, maxImpostoren };
 })();
 
 /* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
@@ -2700,7 +2704,7 @@ var OLeitung = (function () {
    Die Fernseher-Ansicht (tv…) nutzt bewusst nur altes CSS: Der LG OLED42C2 hat einen Browser von 2020. */
 var MP = (function () {
   'use strict';
-  const N = ONetz, LILA = '#8E3DB8', SPIELE = ['imp', 'spy', 'liar', 'wwe', 'circa'];
+  const N = ONetz, LILA = '#8E3DB8', SPIELE = ['imp', 'spy', 'liar', 'cimp', 'wwe', 'circa', 'fof'];
   let C = LILA;                                          // Farbe des gewählten Spiels, seite() setzt sie
   const leer = () => ({ seite: 'start', ziel: '', code: '', vorCode: '', rolle: '', SL: null, MS: null, L: null, ich: null, lost: '', schritt: '', hinweis: '', fehler: '', nochmal: null, uhrBis: 0, fest: false, aendern: false, zahl: '', kopiert: false, abgelaufen: 0, qr: false, feld: '' });
   let M = leer(), html = '', spaeter = false, uhr = null, vermittler = true;
@@ -2746,6 +2750,7 @@ var MP = (function () {
   /* Karte einer Runde: wort = was alle außer Impostor, Spion oder Lügner sehen. art = wie beim Lügner geantwortet wird */
   function karte(spiel, einst) {
     if (spiel === 'spy') return { wort: deal('spy', SPY) };
+    if (spiel === 'cimp') { const q = deal('cimp', CIRCA_IMP); return { wort: q.a, anders: q.b, art: 'frei' }; }
     if (spiel === 'liar') { const f = deal('liar', LIAR), m = f.match(/^(Zeigt mit den Fingern|Daumen hoch oder runter): (.+)$/); return m ? { wort: m[2], art: m[1][0] === 'Z' ? 'zahl' : 'daumen' } : { wort: f, art: 'person' }; }
     const pool = []; cats().filter(c => einst.cats.includes(c.id)).forEach(c => c.words.forEach(w => pool.push({ c, w }))); if (!pool.length) return null;
     const p = deal('imp:' + einst.cats.join(), pool); return { wort: p.w.w, hinweis: p.w.h || '', kat: p.c.name };
@@ -2754,6 +2759,7 @@ var MP = (function () {
   function fragen(spiel, einst) {
     const ziehe = (key, l) => { const s = new Set(); for (let i = 0; s.size < Math.min(einst.fragen, l.length) && i < 500; i++) s.add(deal(key, l)); return [...s]; };   // keine Frage zweimal in einer Runde
     if (spiel === 'circa') return ziehe('circa', CIRCA).map(k => ({ t: k[0], z: k[1], e: k[2] }));
+    if (spiel === 'fof') return ziehe('fof', FOF).map(k => ({ t: k[0], z: k[1] ? 1 : 0, x: k[2] }));
     const packs = einst.packs.filter(p => WWE[p]), l = []; packs.forEach(p => WWE[p].q.forEach(q => l.push(q))); return ziehe('wwe:' + packs.slice().sort().join(), l).map(q => ({ t: q + '?' }));
   }
   function gastgeber(code, gen, stand) {
@@ -2839,7 +2845,7 @@ var MP = (function () {
   const kopf = (t, tag) => '<div class="row between" style="flex-wrap:nowrap"><button class="btn ghost small" data-a="mpzurueck">Zurück</button><span class="tag" style="--c:' + C + '">' + (tag || t) + '</span></div>';
   function vStart() {
     const q = (a, z, t, x) => '<button class="quest" style="--c:' + C + '" data-a="' + a + '"><span class="badge sm" style="--c:' + C + '"><span>' + z + '</span></span><span class="grow"><span class="t">' + t + '</span><br><span class="muted small">' + x + '</span></span></button>';
-    return kopf('Mehrere Handys') + '<div class="hero"><h1>Mehrere Handys</h1><p class="muted">Jeder spielt auf dem eigenen Handy, der Fernseher zeigt allen den Spielstand. Zur Wahl stehen <b>Impostor</b>, <b>Spion</b>, <b>Lügner</b>, <b>Wer würde eher …?</b> und <b>Circa</b>, für 2 bis ' + OLeitung.MAX + ' Personen.</p></div>' +
+    return kopf('Mehrere Handys') + '<div class="hero"><h1>Mehrere Handys</h1><p class="muted">Jeder spielt auf dem eigenen Handy, der Fernseher zeigt allen den Spielstand. Zur Wahl stehen <b>Impostor</b>, <b>Spion</b>, <b>Lügner</b>, <b>Circa Impostor</b>, <b>Wer würde eher …?</b>, <b>Circa</b> und <b>Fake oder Fakt</b>, für 2 bis ' + OLeitung.MAX + ' Personen.</p></div>' +
       q('mpauf', '＋', 'Spiel eröffnen', 'Du bist Gastgeber und bekommst einen Code für alle.') + q('mpbei', '→', 'Beitreten', 'Mit dem Code oder QR-Code eines anderen Handys.') + q('mpschau', '▣', 'Zuschauen', 'Für Fernseher, Tablet oder Laptop. Zeigt nie etwas Geheimes.') +
       '<p class="muted small">Namen und Spielzüge gehen dabei an die Geräte, die mitspielen. Damit sie sich finden, laufen kurze Nachrichten über öffentliche Vermittler im Internet, verschlüsselt mit dem Code.</p>';
   }
@@ -2872,7 +2878,7 @@ var MP = (function () {
     if (L.phase === 'frage') return h + frage(L, gast) + ab;
     if (L.phase === 'karten') h += meineKarte() + (ich.fertig ? '<p class="mphin">Gemerkt. ' + wartet(L) + '</p>' : '<p class="mphin">Schau deine Karte an, ohne dass jemand mitliest.</p>') + (gast && ich.fertig ? knopf('mpreden', 'Weiter ohne die anderen', 'ghost') : '');
     else if (L.phase === 'zeigen') h += zeigen(L, gast);
-    else if (L.phase === 'reden' && L.spiel === 'liar') h += zeigListe(L) + '<p class="mphin">Wessen Antwort passt nicht? Redet darüber, der Lügner muss sich herausreden.</p>' + (gast ? knopf('mpwahl', 'Zur Abstimmung') : '<p class="mphin">Der Gastgeber startet die Abstimmung.</p>');
+    else if (L.phase === 'reden' && L.zeigt) h += zeigListe(L) + '<p class="mphin">' + (L.spiel === 'liar' ? 'Wessen Antwort passt nicht? Redet darüber, der Lügner muss sich herausreden.' : 'Wessen Zahl passt nicht? Redet darüber. Welche Frage du hattest, siehst nur du auf deiner Karte.') + '</p>' + (L.spiel === 'cimp' ? meineKarte() : '') + (gast ? knopf('mpwahl', 'Zur Abstimmung') : '<p class="mphin">Der Gastgeber startet die Abstimmung.</p>');
     else if (L.phase === 'reden') { const b = wer(L.beginnt), spion = L.spiel === 'spy'; h += '<div class="card stack mpmitte"><span class="lbl">Es beginnt</span>' + pav(b) + '<h1>' + (L.beginnt === MEINID ? 'Du' : esc(b.name)) + '</h1><p class="muted small">' + (spion ? 'Stell einer beliebigen Person eine Frage zum Ort, ohne ihn zu verraten. Wer antwortet, fragt als Nächstes.' : 'Reihum sagt jede Person ein Wort zum Begriff. Nicht zu genau, sonst errät der Impostor das Wort. Nicht zu vage, sonst wirkt ihr verdächtig.') + '</p>' + (L.uhr ? '<div class="tnum" data-mpuhr></div>' : '') + '</div>' + meineKarte() + (spion ? '<details class="card small"><summary><b>Alle möglichen Orte</b></summary><p style="margin-top:8px">' + orte().map(esc).join(' · ') + '</p></details>' + knopf('mpauf2', 'Ich bin der Spion und rate', 'ghost') : '') + (gast ? knopf('mpwahl', 'Zur Abstimmung') : '<p class="mphin">Der Gastgeber startet die Abstimmung.</p>'); }
     else if (L.phase === 'wahl') h += wahl(L, gast);
     else if (L.phase === 'raten') h += raten(L, gast);
@@ -2882,7 +2888,7 @@ var MP = (function () {
   function meineKarte() {
     const k = M.ich; if (!k) return ''; const viele = k.zahl > 1, r = rolle();
     const innen = k.imp ? '<div class="reveal dark"><span class="lbl" style="color:#e9d4f5">Du bist</span><div class="word">der ' + r.n + '</div>' + (k.kat ? '<div class="sub">Kategorie: <b>' + esc(k.kat) + '</b></div>' : '') + (k.hinweis ? '<div class="sub">Hinweis: <b>' + esc(k.hinweis) + '</b></div>' : '') + '<div class="sub small">' + r.tipp + '</div>' + (viele ? '<div class="sub small">Es gibt ' + k.zahl + ' davon.</div>' : '') + '</div>'
-      : '<div class="reveal" style="--c:' + C + '"><span class="lbl">' + r.karte + '</span><div class="word' + (M.L.spiel === 'liar' ? ' q' : '') + '">' + esc(k.wort) + '</div>' + (k.kat ? '<div class="sub muted">Kategorie: ' + esc(k.kat) + '</div>' : '') + '<div class="sub small muted">' + r.merk + (viele ? ' Es gibt ' + k.zahl + ' ' + r.die + '.' : '') + '</div></div>';
+      : '<div class="reveal" style="--c:' + C + '"><span class="lbl">' + r.karte + '</span><div class="word' + (OLeitung.ANTWORT[M.L.spiel] ? ' q' : '') + '">' + esc(k.wort) + '</div>' + (k.kat ? '<div class="sub muted">Kategorie: ' + esc(k.kat) + '</div>' : '') + '<div class="sub small muted">' + r.merk + (viele ? ' Es gibt ' + k.zahl + ' ' + r.die + '.' : '') + '</div></div>';
     return '<div class="hold' + (M.L.phase === 'karten' ? '' : ' mpklein') + '" data-hold="mp" tabindex="0" role="button" aria-label="Gedrückt halten, um deine Karte zu sehen" style="--c:' + C + '"><div class="cover hc"><span class="tap">Deine Karte</span><span class="small" style="opacity:.92">Finger auf die Karte legen und halten. Loslassen verdeckt sie sofort.</span><span class="holdhint">👆 Gedrückt halten</span></div><div class="hrev">' + innen + '</div></div>';
   }
   function gesehen() { if (M.L && M.L.phase === 'karten') { if (M.SL) M.SL.gesehen(MEINID, M.L.runde); else if (M.MS) M.MS.schick({ t: 'gesehen', r: M.L.runde }); } if (spaeter) { spaeter = false; neu(); } }
@@ -2891,21 +2897,29 @@ var MP = (function () {
   const ROLLE = {
     imp: { n: 'Impostor', die: 'Impostoren', karte: 'Dein Wort', war: 'Das Wort war', merk: 'Merk es dir und verrate es nicht.', tipp: 'Lass dir nichts anmerken und bluffe mit.', ding: 'das Wort' },
     spy: { n: 'Spion', die: 'Spione', karte: 'Euer Ort', war: 'Der Ort war', merk: 'Merk ihn dir und verrate ihn nicht.', tipp: 'Finde heraus, wo die anderen sind, ohne aufzufliegen.', ding: 'den Ort' },
-    liar: { n: 'Lügner', die: 'Lügner', karte: 'Die Frage', war: 'Die Frage war', merk: 'Du antwortest gleich am Handy.', tipp: 'Du kennst die Frage nicht. Antworte gleich trotzdem und rede dich danach heraus.', ding: 'die Frage' }
+    liar: { n: 'Lügner', die: 'Lügner', karte: 'Die Frage', war: 'Die Frage war', merk: 'Du antwortest gleich am Handy.', tipp: 'Du kennst die Frage nicht. Antworte gleich trotzdem und rede dich danach heraus.', ding: 'die Frage' },
+    cimp: { n: 'Impostor', die: 'Impostoren', karte: 'Deine Frage', war: 'Die echte Frage war', merk: 'Überleg dir deine Zahl. Du tippst sie gleich ein.', ding: 'die Frage' }
   };
   const rolle = () => ROLLE[M.L.spiel], orte = () => SPY.slice().sort((a, b) => a.localeCompare(b, 'de'));
   /* ---------- Lügner: geheim antworten, dann alle Antworten zeigen ---------- */
-  const ARTTEXT = { person: 'Tippe eine Person an, auch dich selbst.', zahl: 'Tippe eine Zahl von 0 bis 10 an.', daumen: 'Daumen hoch oder runter?' };
-  const zeigText = (id, x) => M.L.art === 'person' ? '→ ' + (x === id ? 'sich selbst' : esc(wer(x).name)) : M.L.art === 'zahl' ? String(x) : x ? '👍 hoch' : '👎 runter';
+  const ARTTEXT = { person: 'Tippe eine Person an, auch dich selbst.', zahl: 'Tippe eine Zahl von 0 bis 10 an.', daumen: 'Daumen hoch oder runter?', frei: 'Tippe deine Zahl ein.' };
+  const zeigText = (id, x) => M.L.art === 'person' ? '→ ' + (x === id ? 'sich selbst' : esc(wer(x).name)) : M.L.art === 'zahl' ? String(x) : M.L.art === 'frei' ? esc(fmtNum(x)) : x ? '👍 hoch' : '👎 runter';
+  /* Freie Zahl (Circa Impostor). Auch hier gilt: Solange jemand tippt, darf sich nichts ändern. */
+  function zeigenFrei(L, gast) {
+    const z = M.ich ? M.ich.zeigt : null, hat = z != null && !M.aendern;
+    return meineKarte() + (hat ? '<div class="card stack mpmitte"><span class="lbl">Deine Zahl</span><div class="tnum mpzahl">' + esc(fmtNum(z)) + '</div>' + knopf('mpaendern', 'Ändern', 'soft small') + '</div><p class="mphin">' + wartet(L) + '</p>' : zahlFeld('Deine Zahl') + '<p class="mphin">Alle Zahlen erscheinen gleichzeitig. Frage vergessen? Halte deine Karte gedrückt.</p>') + (gast && hat ? knopf('mpreden', 'Weiter ohne die anderen', 'ghost') : '');
+  }
+  const zahlFeld = l => '<form class="card stack" data-form="mp"><label class="stack" style="gap:4px"><span class="lbl">' + l + '</span><input type="text" id="mpzahl" class="mpcode mpzahlen" inputmode="decimal" autocomplete="off" maxlength="20" enterkeyhint="send" value="' + esc(M.zahl) + '"></label>' + (M.feld ? '<p class="err" role="alert">' + M.feld + '</p>' : '') + '<button class="btn big c" style="--c:' + C + '" type="submit">Abgeben</button></form>';
   function zeigen(L, gast) {
+    if (L.art === 'frei') return zeigenFrei(L, gast);
     const z = M.ich ? M.ich.zeigt : null, hat = z != null, taste = (x, t) => '<button class="pick' + (x === z ? ' on' : '') + (L.art === 'zahl' ? ' mpziffer' : '') + '" data-a="mpzeigt" data-i="' + esc(x) + '" aria-pressed="' + (x === z) + '">' + t + '</button>';
     const l = L.art === 'person' ? L.spieler.filter(p => p.dabei).map(p => taste(p.id, pav(p, 1) + '<span class="grow">' + esc(p.name) + (p.id === MEINID ? ' <span class="muted small">(du)</span>' : '') + '</span>')) : L.art === 'zahl' ? Array.from({ length: 11 }, (_, i) => taste(i, String(i))) : [taste(1, '<span class="grow">👍 hoch</span>'), taste(0, '<span class="grow">👎 runter</span>')];
     return '<div class="card stack"><h2>Deine Antwort</h2><p class="muted small">' + ARTTEXT[L.art] + ' Alle Antworten erscheinen gleichzeitig.</p><div class="' + (L.art === 'zahl' ? 'mpziffern' : 'picks') + '" style="--c:' + C + '">' + l.join('') + '</div></div>' + meineKarte() + '<p class="mphin">' + (hat ? 'Du kannst noch ändern. ' + wartet(L) : 'Frage vergessen? Halte deine Karte gedrückt.') + '</p>' + (gast && hat ? knopf('mpreden', 'Weiter ohne die anderen', 'ghost') : '');
   }
-  const zeigListe = L => '<div class="qcard mpfrage" style="--c:' + C + '"><div class="pre">Die Frage</div><div class="q">' + esc(L.frage.t) + '</div></div><div class="card stack"><div class="mpstimmen">' + L.spieler.filter(p => p.dabei).map(p => '<div class="mpst">' + pav(p, 1) + '<b>' + esc(p.name) + '</b><span>' + (p.id in L.zeigt ? zeigText(p.id, L.zeigt[p.id]) : 'keine Antwort') + '</span></div>').join('') + '</div></div>';
+  const zeigListe = L => '<div class="qcard mpfrage" style="--c:' + C + '"><div class="pre">' + (L.spiel === 'cimp' ? 'Die echte Frage' : 'Die Frage') + '</div><div class="q">' + esc(L.frage.t) + '</div></div><div class="card stack"><div class="mpstimmen">' + L.spieler.filter(p => p.dabei).map(p => '<div class="mpst">' + pav(p, 1) + '<b>' + esc(p.name) + '</b><span>' + (p.id in L.zeigt ? zeigText(p.id, L.zeigt[p.id]) : 'keine Antwort') + '</span></div>').join('') + '</div></div>';
   function wahl(L, gast) {
     const w = M.ich && M.ich.wahl, l = (L.stich ? L.stich.map(wer) : L.spieler.filter(p => p.dabei)).filter(p => p.id !== MEINID);
-    return (L.spiel === 'liar' ? zeigListe(L) : '') + '<div class="card stack"><h2>' + (L.stich ? 'Stichwahl' : 'Wer ist der ' + rolle().n + '?') + '</h2><p class="muted small">' + (L.stich ? 'Gleichstand zwischen ' + liste(L.stich.map(x => esc(wer(x).name))) + '. Stimmt noch einmal ab. Steht es wieder gleich, gewinnt der ' + rolle().n + '.' : 'Tippe eine Person an. Niemand sieht, wen du wählst.') + '</p><div class="picks" style="--c:' + C + '">' +
+    return (L.zeigt ? zeigListe(L) : '') + '<div class="card stack"><h2>' + (L.stich ? 'Stichwahl' : 'Wer ist der ' + rolle().n + '?') + '</h2><p class="muted small">' + (L.stich ? 'Gleichstand zwischen ' + liste(L.stich.map(x => esc(wer(x).name))) + '. Stimmt noch einmal ab. Steht es wieder gleich, gewinnt der ' + rolle().n + '.' : 'Tippe eine Person an. Niemand sieht, wen du wählst.') + '</p><div class="picks" style="--c:' + C + '">' +
       l.map(p => '<button class="pick' + (p.id === w ? ' on' : '') + '" data-a="mpstimme" data-i="' + esc(p.id) + '" aria-pressed="' + (p.id === w) + '">' + pav(p, 1) + '<span class="grow">' + esc(p.name) + '</span></button>').join('') + '</div></div><p class="mphin">' + (w ? 'Deine Stimme zählt. Du kannst sie noch ändern. ' + wartet(L) : 'Wähle eine Person.') + '</p>' +
       (gast && w && L.spieler.filter(p => p.fertig).length > 1 ? knopf('mpaufl', M.fest ? 'Wirklich? Wer fehlt, zählt nicht' : 'Ohne die anderen auflösen', 'ghost') : '');
   }
@@ -2925,9 +2939,9 @@ var MP = (function () {
   }
   const ausgang = L => {
     const e = L.erg, viele = e.imps.length > 1, r = rolle(), wie = e.auf ? 'Aufgedeckt' : 'Erwischt';
-    return e.sieger === 'gruppe' ? ['Die Gruppe gewinnt!', L.spiel === 'liar' ? 'Der Lügner ist erwischt.' : L.spiel === 'spy' ? wie + (e.tipp ? ', aber der Tipp „' + esc(e.tipp) + '“ war falsch.' : ', ohne Tipp.') : 'Impostor erwischt, das Wort war falsch geraten.'] : [viele ? 'Die ' + r.die + ' gewinnen!' : 'Der ' + r.n + ' gewinnt!', e.geraten ? (L.spiel === 'spy' ? wie + ' und den Ort richtig geraten.' : 'Erwischt, aber das Wort richtig geraten.') : e.gewaehlt ? esc(wer(e.gewaehlt).name) + ' war unschuldig.' : 'Zweimal Gleichstand.'];
+    return e.sieger === 'gruppe' ? ['Die Gruppe gewinnt!', OLeitung.ANTWORT[L.spiel] ? 'Der ' + r.n + ' ist erwischt.' : L.spiel === 'spy' ? wie + (e.tipp ? ', aber der Tipp „' + esc(e.tipp) + '“ war falsch.' : ', ohne Tipp.') : 'Impostor erwischt, das Wort war falsch geraten.'] : [viele ? 'Die ' + r.die + ' gewinnen!' : 'Der ' + r.n + ' gewinnt!', e.geraten ? (L.spiel === 'spy' ? wie + ' und den Ort richtig geraten.' : 'Erwischt, aber das Wort richtig geraten.') : e.gewaehlt ? esc(wer(e.gewaehlt).name) + ' war unschuldig.' : 'Zweimal Gleichstand.'];
   };
-  const loesung = L => { const e = L.erg; return '<div class="reveal mpl" style="--c:' + C + '"><span class="lbl">' + (e.imps.length > 1 ? 'Die ' + rolle().die : 'Der ' + rolle().n) + '</span><div class="mpimps">' + e.imps.map(x => { const p = wer(x); return '<span>' + pav(p, 1) + '<b>' + esc(p.name) + '</b></span>'; }).join('') + '</div><span class="lbl">' + rolle().war + '</span><div class="word' + (L.spiel === 'liar' ? ' q' : '') + '">' + esc(e.wort) + '</div>' + (e.kat ? '<div class="sub muted">' + esc(e.kat) + '</div>' : '') + '</div>'; };
+  const loesung = L => { const e = L.erg; return '<div class="reveal mpl" style="--c:' + C + '"><span class="lbl">' + (e.imps.length > 1 ? 'Die ' + rolle().die : 'Der ' + rolle().n) + '</span><div class="mpimps">' + e.imps.map(x => { const p = wer(x); return '<span>' + pav(p, 1) + '<b>' + esc(p.name) + '</b></span>'; }).join('') + '</div><span class="lbl">' + rolle().war + '</span><div class="word' + (OLeitung.ANTWORT[L.spiel] ? ' q' : '') + '">' + esc(e.wort) + '</div>' + (e.anders ? '<span class="lbl">Die andere Frage war</span><div class="sub"><b>' + esc(e.anders) + '</b></div>' : '') + (e.kat ? '<div class="sub muted">' + esc(e.kat) + '</div>' : '') + '</div>'; };
   function ende(L, gast) {
     const a = ausgang(L), pl = (L.erg.plus || {})[MEINID];
     return '<div class="card stack mpmitte' + (pl ? ' mpgut' : '') + '"><h1>' + a[0] + '</h1><p>' + a[1] + '</p>' + (pl ? '<b>+' + punkte(pl) + ' für dich</b>' : '') + '</div>' + loesung(L) + (L.erg.stimmen.length ? '<div class="card stack"><h3>So habt ihr abgestimmt</h3>' + stimmen(L) + '</div>' : '') + rangliste(L) + (gast ? knopf('mpstart', 'Neue Runde', 'big c', startbar(L) ? '' : ' disabled') + knopf('mplobby', 'Anderes Spiel oder Einstellungen', 'ghost') : '<p class="mphin">Der Gastgeber startet die nächste Runde.</p>');
@@ -2935,39 +2949,44 @@ var MP = (function () {
 
   /* ---------- Fragespiele ---------- */
   const frageKarte = L => '<div class="bar" style="--c:' + C + '"><i style="width:' + Math.round(L.wahlNr / L.fragen * 100) + '%"></i></div><div class="qcard mpfrage" style="--c:' + C + '"><div class="row between"><span class="pre">' + frageKopf(L) + '</span><span class="muted small">Frage ' + L.wahlNr + ' von ' + L.fragen + '</span></div><div class="q">' + esc(L.frage.t) + '</div>' + (L.phase === 'frage' && L.frage.e ? '<span class="muted">Antwort in ' + esc(L.frage.e) + '</span>' : '') + '</div>';
-  const frageKopf = L => L.spiel === 'wwe' ? 'Wer würde eher …' : 'Schätzt mal!';
+  const frageKopf = L => ({ wwe: 'Wer würde eher …', circa: 'Schätzt mal!', fof: 'Fake oder Fakt?' })[L.spiel];
+  const fakt = x => x ? 'Fakt' : 'Fake';
   const mitEinheit = (z, L) => esc(fmtNum(z)) + (L.frage.e ? ' ' + esc(L.frage.e) : '');
   /* Solange jemand tippt, darf sich hier nichts ändern (sonst klappt die Tastatur zu). Wer noch fehlt, steht deshalb erst nach der eigenen Antwort da. */
   function frage(L, gast) {
     const a = M.ich ? M.ich.antwort : null, hat = a != null; let h = frageKarte(L);
     const zwei = L.spieler.filter(p => p.fertig).length > 1;
     if (L.spiel === 'wwe') h += '<div class="picks" style="--c:' + C + '">' + L.spieler.filter(p => p.dabei).map(p => '<button class="pick' + (p.id === a ? ' on' : '') + '" data-a="mptipp" data-i="' + esc(p.id) + '" aria-pressed="' + (p.id === a) + '">' + pav(p, 1) + '<span class="grow">' + esc(p.name) + (p.id === MEINID ? ' <span class="muted small">(du)</span>' : '') + '</span></button>').join('') + '</div><p class="mphin">' + (hat ? 'Du kannst noch ändern. ' + wartet(L) : 'Tippe eine Person an. Niemand sieht, wen du wählst.') + '</p>';
+    else if (L.spiel === 'fof') h += '<div class="picks" style="--c:' + C + '">' + [1, 0].map(x => '<button class="pick mpziffer' + (x === a ? ' on' : '') + '" data-a="mptipp" data-i="' + x + '" aria-pressed="' + (x === a) + '">' + (x ? '👍 Fakt' : '👎 Fake') + '</button>').join('') + '</div><p class="mphin">' + (hat ? 'Du kannst noch ändern. ' + wartet(L) : 'Stimmt das? Niemand sieht deinen Tipp, bis alle fertig sind.') + '</p>';
     else if (hat && !M.aendern) h += '<div class="card stack mpmitte"><span class="lbl">Deine Schätzung</span><div class="tnum mpzahl">' + mitEinheit(a, L) + '</div>' + knopf('mpaendern', 'Ändern', 'soft small') + '</div><p class="mphin">' + wartet(L) + '</p>';
-    else h += '<form class="card stack" data-form="mp"><label class="stack" style="gap:4px"><span class="lbl">Deine Schätzung' + (L.frage.e ? ' in ' + esc(L.frage.e) : '') + '</span><input type="text" id="mpzahl" class="mpcode mpzahlen" inputmode="decimal" autocomplete="off" maxlength="20" enterkeyhint="send" value="' + esc(M.zahl) + '"></label>' + (M.feld ? '<p class="err" role="alert">' + M.feld + '</p>' : '') + '<button class="btn big c" style="--c:' + C + '" type="submit">Abgeben</button></form><p class="mphin">Niemand sieht deine Zahl, bis alle fertig sind.</p>';
-    return h + (gast && hat && !M.aendern && (zwei || L.spiel === 'circa') ? knopf('mpaufl', M.fest ? 'Wirklich? Wer fehlt, zählt nicht' : 'Ohne die anderen auflösen', 'ghost') : '');
+    else h += zahlFeld('Deine Schätzung' + (L.frage.e ? ' in ' + esc(L.frage.e) : '')) + '<p class="mphin">Niemand sieht deine Zahl, bis alle fertig sind.</p>';
+    return h + (gast && hat && !M.aendern && (zwei || L.spiel !== 'wwe') ? knopf('mpaufl', M.fest ? 'Wirklich? Wer fehlt, zählt nicht' : 'Ohne die anderen auflösen', 'ghost') : '');
   }
   /* „1.900“ und „1 900“ sind tausendneunhundert, „2,54“ und „2.54“ sind zweieinhalb */
-  function zahlAus(t) { t = String(t).replace(/[\s\u00a0']/g, ''); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ''); t = t.replace(',', '.'); return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN; }
+  function zahlAus(t) { t = String(t).replace(/[\s\u00a0']/g, ''); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ''); t = t.replace(/^(\d{1,2}):([0-5]\d)$/, (_, h, m) => String(+h + Math.round(m / 60 * 100) / 100)); t = t.replace(',', '.'); return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN; }
   function zahlSenden() {
-    const f = document.getElementById('mpzahl'), z = f ? zahlAus(f.value) : NaN; if (!f || !M.L || M.L.phase !== 'frage') return; M.zahl = f.value;
+    const f = document.getElementById('mpzahl'), z = f ? zahlAus(f.value) : NaN; if (!f || !M.L || !['frage', 'zeigen'].includes(M.L.phase)) return; M.zahl = f.value;
     if (!isFinite(z) || Math.abs(z) > 1e15) { M.feld = 'Gib eine Zahl ein, zum Beispiel 250.'; neu(); const g = document.getElementById('mpzahl'); if (g) g.focus(); return; }
-    M.feld = ''; M.aendern = false; f.blur(); antworten(z);
+    M.feld = ''; M.aendern = false; f.blur(); if (M.L.phase === 'zeigen') zeigenSenden(z); else antworten(z);
   }
+  function zeigenSenden(x) { const r = M.L.runde; if (M.SL) { M.SL.zeige(MEINID, x, r); return neu(); } if (M.MS) M.MS.schick({ t: 'zeigt', x, r }); if (M.ich) M.ich.zeigt = x; neu(); }
   function antworten(x) { const L = M.L; if (M.SL) { M.SL.antworte(MEINID, x, L.runde, L.wahlNr); return neu(); } if (M.MS) M.MS.schick({ t: 'antwort', x, r: L.runde, w: L.wahlNr }); if (M.ich) M.ich.antwort = x; neu(); }
   /* Balken: [Person, Zahl, Text dahinter, hervorgehoben]. Der längste gehört dem höchsten Wert. */
   function balken(l) { const m = Math.max(...l.map(x => x[1]), 1); return '<div class="mpstimmen">' + l.map(([id, n, t, vorn]) => { const p = wer(id); return '<div class="mpbalken' + (vorn ? ' vorn' : '') + '">' + pav(p, 1) + '<div class="grow"><div class="row between" style="flex-wrap:nowrap"><b>' + esc(p.name) + '</b><span>' + t + '</span></div><span class="bar" style="--c:' + PCOL[p.c % PCOL.length] + '"><i style="width:' + Math.round(n / m * 100) + '%"></i></span></div></div>'; }).join('') + '</div>'; }
   const gewaehlt = L => { const s = L.erg.stimmen, m = s[0][1]; return s.filter(x => x[1] === m).map(x => x[0]); };
   const stimmenBalken = L => { const v = gewaehlt(L); return balken(L.erg.stimmen.map(([id, n]) => [id, n, n + (n === 1 ? ' Stimme' : ' Stimmen'), v.includes(id)])); };
-  const tippListe = L => '<div class="mpstimmen">' + L.erg.tipps.map(([id, z]) => { const p = wer(id), plus = L.erg.plus[id]; return '<div class="mpst' + (plus ? ' vorn' : '') + '">' + pav(p, 1) + '<b>' + esc(p.name) + (id === MEINID && M.rolle !== 'schau' ? ' (du)' : '') + '</b><span>' + esc(fmtNum(z)) + '</span>' + (plus ? '<span class="mpplus">+1</span>' : '') + '</div>'; }).join('') + '</div>';
+  const tippListe = L => '<div class="mpstimmen">' + L.erg.tipps.map(([id, z]) => { const p = wer(id), plus = L.erg.plus[id]; return '<div class="mpst' + (plus ? ' vorn' : '') + '">' + pav(p, 1) + '<b>' + esc(p.name) + (id === MEINID && M.rolle !== 'schau' ? ' (du)' : '') + '</b><span>' + (L.spiel === 'fof' ? fakt(z) : esc(fmtNum(z))) + '</span>' + (plus ? '<span class="mpplus">+1</span>' : '') + '</div>'; }).join('') + '</div>';
   const naechsteTaste = L => L.wahlNr < L.fragen ? 'Nächste Frage' : 'Zum Ergebnis';
+  const urteilFof = L => '<div class="verdict ' + (L.erg.antwort ? 'ok' : 'no') + '"><b>' + fakt(L.erg.antwort).toUpperCase() + '</b><span>' + esc(L.erg.warum) + '</span></div>';
   function aufl(L, gast) {
     let h = frageKarte(L);
     if (L.spiel === 'wwe') { const v = gewaehlt(L); h += '<div class="card stack mpmitte">' + '<div class="mpkoepfe">' + v.map(x => pav(wer(x))).join('') + '</div><h1>' + (v.length === 1 && v[0] === MEINID ? 'Du!' : liste(v.map(x => esc(wer(x).name)))) + '</h1></div><div class="card stack">' + stimmenBalken(L) + '</div>'; }
+    else if (L.spiel === 'fof') h += urteilFof(L) + '<div class="card stack"><h3>Eure Tipps</h3>' + tippListe(L) + '</div>';
     else h += '<div class="reveal" style="--c:' + C + ';min-height:0"><span class="lbl">Die Antwort</span><div class="word">' + mitEinheit(L.erg.antwort, L) + '</div></div><div class="card stack"><h3>Eure Schätzungen</h3>' + tippListe(L) + '</div>';
     return h + (gast ? knopf('mpnaechste', naechsteTaste(L)) : '<p class="mphin">' + (L.wahlNr < L.fragen ? 'Der Gastgeber startet die nächste Frage.' : 'Der Gastgeber zeigt gleich das Ergebnis.') + '</p>');
   }
   /* Ergebnis nach der letzten Frage */
-  const frageSieger = L => { const l = L.erg.liste, m = l.length ? l[0][1] : 0, v = l.filter(x => x[1] === m).map(x => esc(wer(x[0]).name)); return L.spiel === 'wwe' ? [l.length ? liste(v) : 'Geschafft!', l.length ? 'Am häufigsten gewählt: ' + m + (m === 1 ? ' Stimme' : ' Stimmen') + ' in ' + L.fragen + ' Fragen.' : ''] : [liste(v) + (v.length === 1 ? ' gewinnt!' : ' gewinnen!'), m + ' von ' + L.fragen + ' Mal am nächsten dran.']; };
+  const frageSieger = L => { const l = L.erg.liste, m = l.length ? l[0][1] : 0, v = l.filter(x => x[1] === m).map(x => esc(wer(x[0]).name)); if (L.spiel === 'fof' && !l.length) return ['Geschafft!', 'Diesmal lag niemand richtig.']; return L.spiel === 'wwe' ? [l.length ? liste(v) : 'Geschafft!', l.length ? 'Am häufigsten gewählt: ' + m + (m === 1 ? ' Stimme' : ' Stimmen') + ' in ' + L.fragen + ' Fragen.' : ''] : [liste(v) + (v.length === 1 ? ' gewinnt!' : ' gewinnen!'), m + ' von ' + L.fragen + (L.spiel === 'fof' ? ' richtig.' : ' Mal am nächsten dran.')]; };
   const ruf = L => balken(L.erg.liste.map(([id, n], i, l) => [id, n, n, n === l[0][1]]));
   function frageEnde(L, gast) {
     const s = frageSieger(L); return '<div class="card stack mpmitte mpgut"><h1>' + s[0] + '</h1><p>' + s[1] + '</p></div>' + (L.spiel === 'wwe' ? '<div class="card stack"><h3>Alle Stimmen zusammen</h3>' + ruf(L) + '</div>' : rangliste(L)) + (gast ? knopf('mpstart', 'Neue Runde', 'big c', startbar(L) ? '' : ' disabled') + knopf('mplobby', 'Anderes Spiel oder Einstellungen', 'ghost') : '<p class="mphin">Der Gastgeber startet die nächste Runde.</p>');
@@ -2988,7 +3007,7 @@ var MP = (function () {
     const mx = OLeitung.maxImpostoren(da), n = Math.min(E.n, mx); let zahl = ''; for (let i = 1; i <= mx; i++) zahl += '<button data-a="mpset" data-f="n" data-v="' + i + '" aria-pressed="' + (n === i) + '">' + i + '</button>';
     h += knopf('mpstart', startbar(L) ? 'Runde starten' : 'Mindestens ' + OLeitung.MIN[E.spiel] + ' Handys', 'big c', startbar(L) && (E.spiel !== 'imp' || E.cats.length) && (E.spiel !== 'wwe' || E.packs.length) ? '' : ' disabled');
     const wieViele = t => optRow(t, da < 5 ? 'Ab 5 Personen sind 2 möglich' : 'Bis zu ' + mx + ' möglich', '<div class="seg" style="--c:' + C + '">' + zahl + '</div>');
-    if (E.spiel === 'spy' || E.spiel === 'liar') return h + '<div class="card stack" style="--c:' + C + '">' + wieViele(ROLLE[E.spiel].die) + (E.spiel === 'spy' ? optRow('Uhr beim Reden', 'Läuft auf allen Geräten', seg('mpset', 'spyTimer', E.spyTimer, [[5, '5'], [8, '8'], [10, '10 Min']], C)) : '') + '</div>';
+    if (['spy', 'liar', 'cimp'].includes(E.spiel)) return h + '<div class="card stack" style="--c:' + C + '">' + wieViele(ROLLE[E.spiel].die) + (E.spiel === 'spy' ? optRow('Uhr beim Reden', 'Läuft auf allen Geräten', seg('mpset', 'spyTimer', E.spyTimer, [[5, '5'], [8, '8'], [10, '10 Min']], C)) : '') + '</div>';
     if (E.spiel !== 'imp') return h + '<div class="card stack" style="--c:' + C + '">' + optRow('Fragen', 'Pro Runde', seg('mpset', 'fragen', E.fragen, [[5, '5'], [10, '10'], [20, '20']], C)) + (E.spiel === 'wwe' ? '<div class="rrow">' + Object.keys(WWE).map(k => { const on = E.packs.includes(k); return '<button class="rchip' + (on ? ' on' : '') + '" data-a="mppack" data-v="' + k + '" aria-pressed="' + on + '">' + esc(WWE[k].name) + ' <span class="muted small">' + WWE[k].q.length + '</span></button>'; }).join('') + '</div>' : '') + '</div>';
     h += '<div class="card stack" style="--c:' + C + '">' + wieViele('Impostoren') + optRow('Kategorie zeigen', 'Alle sehen, aus welchem Bereich das Wort kommt', seg('mpset', 'showCat', E.showCat ? 1 : 0, [[1, 'An'], [0, 'Aus']], C)) + optRow('Hinweis für Impostor', 'Ein verwandtes Wort als Hilfe', seg('mpset', 'hint', E.hint ? 1 : 0, [[1, 'An'], [0, 'Aus']], C)) + optRow('Uhr beim Reden', 'Läuft auf allen Geräten', seg('mpset', 'timer', E.timer, [[0, 'Aus'], [2, '2'], [3, '3'], [5, '5 Min']], C)) + '</div>';
     return h + '<div class="card stack" style="--c:' + C + '"><h3>Kategorien</h3><div class="rrow">' + cats().map(c => { const on = E.cats.includes(c.id); return '<button class="rchip' + (on ? ' on' : '') + '" data-a="mpkat" data-v="' + c.id + '" aria-pressed="' + on + '">' + esc(c.name) + ' <span class="muted small">' + c.words.length + '</span></button>'; }).join('') + '</div></div>';
@@ -3003,8 +3022,8 @@ var MP = (function () {
     const kachel = (p, z, neutral) => '<div class="tvk' + (z && !neutral ? ' ok' : '') + (neutral ? ' tvantw' : '') + (p.da ? '' : ' fort') + '">' + pav(p) + '<b>' + esc(p.name) + '</b><span class="tvz">' + (z || (p.da ? '' : 'gerade weg')) + '</span></div>';
     if (L.phase === 'lobby') { const n = L.spieler.filter(p => p.da).length; links = '<div class="tvqr">' + qrSvg(adresse(L.code)) + '<strong class="mpgross">' + esc(L.code) + '</strong><p>Mit der Handy-Kamera scannen</p></div>'; rechts = '<h1>' + (n < OLeitung.MIN[L.spiel] ? 'Wer spielt mit?' : 'Gleich geht es los') + '</h1><p class="tvtext">' + (n < OLeitung.MIN[L.spiel] ? 'Es braucht mindestens ' + OLeitung.MIN[L.spiel] + ' Handys.' : n + ' sind dabei. ' + esc(wer(L.host).name) + ' startet die Runde.') + '</p><div class="tvks">' + L.spieler.map(p => kachel(p, p.punkte ? punkte(p.punkte) : '')).join('') + '</div>'; }
     else if (L.phase === 'karten') { links = '<h1>Schaut eure Karten an</h1><p class="tvtext">Jeder auf dem eigenen Handy. Lasst niemanden mitlesen.</p><div class="tvzahl">' + fertig + ' von ' + dabei.length + '</div>'; rechts = '<div class="tvks">' + dabei.map(p => kachel(p, p.fertig ? 'gesehen' : '')).join('') + '</div>'; }
-    else if (L.phase === 'zeigen') { links = '<h1>Antwortet geheim</h1><p class="tvtext">' + { person: 'Tippt auf eurem Handy eine Person an.', zahl: 'Tippt auf eurem Handy eine Zahl an.', daumen: 'Daumen hoch oder runter, auf eurem Handy.' }[L.art] + ' Danach erscheinen alle Antworten gleichzeitig.</p><div class="tvzahl">' + fertig + ' von ' + dabei.length + '</div>'; rechts = '<div class="tvks">' + dabei.map(p => kachel(p, p.fertig ? 'fertig' : '')).join('') + '</div>'; }
-    else if (L.zeigt) { const w = L.phase === 'wahl'; links = '<span class="tvpre" style="color:' + C + '">' + (w ? L.stich ? 'Stichwahl' : 'Wer ist der Lügner?' : 'Die Frage') + '</span><h1 class="tvfrage">' + esc(L.frage.t) + '</h1><p class="tvtext">' + (w ? L.stich ? 'Gleichstand zwischen ' + liste(L.stich.map(x => esc(wer(x).name))) + '. Steht es wieder gleich, gewinnt der Lügner.' : 'Stimmt geheim auf euren Handys ab.' : 'Wessen Antwort passt nicht?') + '</p>' + (w ? '<div class="tvzahl">' + fertig + ' von ' + dabei.length + '</div>' : ''); rechts = '<div class="tvks">' + dabei.map(p => kachel(p, (p.id in L.zeigt ? zeigText(p.id, L.zeigt[p.id]) : 'keine Antwort') + (w && p.fertig ? ' <i>✓</i>' : ''), true)).join('') + '</div>'; }
+    else if (L.phase === 'zeigen') { links = '<h1>Antwortet geheim</h1><p class="tvtext">' + { person: 'Tippt auf eurem Handy eine Person an.', zahl: 'Tippt auf eurem Handy eine Zahl an.', daumen: 'Daumen hoch oder runter, auf eurem Handy.', frei: 'Tippt eure Zahl auf dem Handy ein.' }[L.art] + ' Danach erscheinen alle Antworten gleichzeitig.</p><div class="tvzahl">' + fertig + ' von ' + dabei.length + '</div>'; rechts = '<div class="tvks">' + dabei.map(p => kachel(p, p.fertig ? 'fertig' : '')).join('') + '</div>'; }
+    else if (L.zeigt) { const w = L.phase === 'wahl'; links = '<span class="tvpre" style="color:' + C + '">' + (w ? L.stich ? 'Stichwahl' : 'Wer ist der ' + rolle().n + '?' : L.spiel === 'cimp' ? 'Die echte Frage' : 'Die Frage') + '</span><h1 class="tvfrage">' + esc(L.frage.t) + '</h1><p class="tvtext">' + (w ? L.stich ? 'Gleichstand zwischen ' + liste(L.stich.map(x => esc(wer(x).name))) + '. Steht es wieder gleich, gewinnt der ' + rolle().n + '.' : 'Stimmt geheim auf euren Handys ab.' : (L.spiel === 'cimp' ? 'Nicht alle hatten diese Frage. Wessen Zahl passt nicht?' : 'Wessen Antwort passt nicht?')) + '</p>' + (w ? '<div class="tvzahl">' + fertig + ' von ' + dabei.length + '</div>' : ''); rechts = '<div class="tvks">' + dabei.map(p => kachel(p, (p.id in L.zeigt ? zeigText(p.id, L.zeigt[p.id]) : 'keine Antwort') + (w && p.fertig ? ' <i>✓</i>' : ''), true)).join('') + '</div>'; }
     else if (L.phase === 'reden' && L.spiel === 'spy') { const b = wer(L.beginnt); links = '<span class="tvlbl">Es beginnt</span>' + pav(b) + '<h1>' + esc(b.name) + '</h1><p class="tvtext">Stellt euch Fragen zum Ort, ohne ihn zu verraten. Wer antwortet, fragt als Nächstes.</p>'; rechts = '<div class="tvuhr" data-mpuhr></div><h2>Alle möglichen Orte</h2><div class="tvorte">' + orte().map(o => '<span>' + esc(o) + '</span>').join('') + '</div>'; }
     else if (L.phase === 'raten' && L.spiel === 'spy') { const [p, t] = ertappt(L); links = pav(p) + '<h1>' + esc(p.name) + ' ' + t + '</h1><p class="tvtext">' + (L.erg.imps.length > 1 ? 'Die Spione tippen' : 'Der Spion tippt') + ' jetzt am Handy den Ort an.</p>'; rechts = L.erg.stimmen.length ? '<h2>So habt ihr abgestimmt</h2>' + stimmen(L) : '<div class="tvorte">' + orte().map(o => '<span>' + esc(o) + '</span>').join('') + '</div>'; }
     else if (L.phase === 'reden') { const b = wer(L.beginnt); links = '<span class="tvlbl">Es beginnt</span>' + pav(b) + '<h1>' + esc(b.name) + '</h1><p class="tvtext">Reihum sagt jede Person ein Wort zum Begriff.</p>' + (L.kat ? '<p class="tvtext">Kategorie: <b>' + esc(L.kat) + '</b></p>' : ''); rechts = (L.uhr ? '<div class="tvuhr" data-mpuhr></div>' : '') + '<div class="tvks">' + dabei.map(p => kachel(p, '')).join('') + '</div>'; }
@@ -3012,6 +3031,7 @@ var MP = (function () {
     else if (L.phase === 'raten') { const p = wer(L.erg.gewaehlt), v = L.erg.imps.length > 1; links = pav(p) + '<h1>' + esc(p.name) + ' ist ein Impostor!</h1><p class="tvtext">Letzte Chance: ' + (v ? liste(L.erg.imps.map(x => esc(wer(x).name))) + ' dürfen' : esc(p.name) + ' darf') + ' laut das Wort raten.</p>'; rechts = '<h2>So habt ihr abgestimmt</h2>' + stimmen(L); }
     else if (L.phase === 'frage') { links = '<span class="tvpre" style="color:' + C + '">' + frageKopf(L) + '</span><h1 class="tvfrage">' + esc(L.frage.t) + '</h1>' + (L.frage.e ? '<p class="tvtext">Antwort in ' + esc(L.frage.e) + '</p>' : '') + '<div class="tvzahl">' + fertig + ' von ' + dabei.length + '</div>'; rechts = '<div class="tvks">' + dabei.map(p => kachel(p, p.fertig ? 'fertig' : '')).join('') + '</div>'; }
     else if (L.phase === 'aufl' && L.spiel === 'wwe') { const v = gewaehlt(L); links = '<span class="tvpre" style="color:' + C + '">' + frageKopf(L) + '</span><h2>' + esc(L.frage.t) + '</h2><div class="mpkoepfe">' + v.map(x => pav(wer(x))).join('') + '</div><h1>' + liste(v.map(x => esc(wer(x).name))) + '</h1>'; rechts = stimmenBalken(L); }
+    else if (L.phase === 'aufl' && L.spiel === 'fof') { links = '<h2>' + esc(L.frage.t) + '</h2>' + urteilFof(L); rechts = '<h2>Eure Tipps</h2>' + tippListe(L); }
     else if (L.phase === 'aufl') { links = '<h2>' + esc(L.frage.t) + '</h2><span class="tvlbl">Die Antwort</span><div class="tvzahl tvlang">' + mitEinheit(L.erg.antwort, L) + '</div>'; rechts = '<h2>Eure Schätzungen</h2>' + tippListe(L); }
     else if (OLeitung.FRAGESPIEL[L.spiel]) { const s = frageSieger(L); links = '<h1>' + s[0] + '</h1><p class="tvtext">' + s[1] + '</p>'; rechts = L.spiel === 'wwe' ? ruf(L) : rangliste(L); }
     else { const a = ausgang(L); links = '<h1>' + a[0] + '</h1><p class="tvtext">' + a[1] + '</p>' + loesung(L); rechts = rangliste(L); }
@@ -3036,11 +3056,11 @@ var MP = (function () {
     if (a === 'mpteilen') { const u = adresse(M.L.code), kop = () => { M.kopiert = true; neu(); setTimeout(() => { M.kopiert = false; neu(); }, 2500); }; if (navigator.share) return navigator.share({ title: 'OKS', text: 'Spiel mit! Code ' + M.L.code, url: u }).catch(() => { }); if (navigator.clipboard) navigator.clipboard.writeText(u).then(kop, () => { }); return; }
     if (a === 'mpvoll') { const e = document.documentElement; if (e.requestFullscreen) e.requestFullscreen().catch(() => { }); return; }
     if (a === 'mpstimme') { if (!M.L || M.L.phase !== 'wahl') return; vib(20); if (SL) return SL.waehle(MEINID, d.i, M.L.runde, M.L.wahlNr); if (M.MS) M.MS.schick({ t: 'wahl', id: d.i, r: M.L.runde, w: M.L.wahlNr }); if (M.ich) M.ich.wahl = d.i; return neu(); }
-    if (a === 'mptipp') { if (!M.L || M.L.phase !== 'frage') return; vib(20); return antworten(d.i); }
-    if (a === 'mpzeigt') { if (!M.L || M.L.phase !== 'zeigen') return; vib(20); const x = M.L.art === 'person' ? d.i : +d.i; if (SL) return SL.zeige(MEINID, x, M.L.runde); if (M.MS) M.MS.schick({ t: 'zeigt', x, r: M.L.runde }); if (M.ich) M.ich.zeigt = x; return neu(); }
+    if (a === 'mptipp') { if (!M.L || M.L.phase !== 'frage') return; vib(20); return antworten(M.L.spiel === 'fof' ? +d.i : d.i); }
+    if (a === 'mpzeigt') { if (!M.L || M.L.phase !== 'zeigen') return; vib(20); const x = M.L.art === 'person' ? d.i : +d.i; return zeigenSenden(x); }
     if (a === 'mpauf2') return ZURUECK.frage({ titel: 'Aufdecken und raten?', text: 'Das geht nur als Spion. Danach hast du einen Versuch für den Ort.', ja: 'Aufdecken', nein: 'Weiterspielen', jaKlick() { if (!M.ich || !M.L || M.L.phase !== 'reden') return; if (!M.ich.imp) return ZURUECK.frage({ titel: 'Du bist nicht der Spion', text: 'Es ist nichts passiert, niemand hat etwas gesehen.', ja: 'Weiterspielen', nein: 'Schließen' }); if (M.SL) M.SL.aufdecken(MEINID, M.L.runde); else if (M.MS) M.MS.schick({ t: 'auf', r: M.L.runde }); } });
     if (a === 'mport') { if (!M.L || M.L.phase !== 'raten') return; vib(20); if (SL) return SL.rate(MEINID, d.i, M.L.runde); if (M.MS) M.MS.schick({ t: 'rat', x: d.i, r: M.L.runde }); return; }
-    if (a === 'mpaendern') { M.aendern = true; if (M.ich && M.ich.antwort != null) M.zahl = fmtNum(M.ich.antwort); neu(); const f = document.getElementById('mpzahl'); if (f) { f.focus(); f.select(); } return; }
+    if (a === 'mpaendern') { M.aendern = true; const x = M.ich && (M.L.phase === 'zeigen' ? M.ich.zeigt : M.ich.antwort); if (x != null) M.zahl = fmtNum(x); neu(); const f = document.getElementById('mpzahl'); if (f) { f.focus(); f.select(); } return; }
     if (!SL) return;                                    // ab hier nur der Gastgeber
     if (a === 'mpstart') SL.starten(); else if (a === 'mpnaechste') SL.naechste(); else if (a === 'mpreden') SL.zumReden(); else if (a === 'mpwahl') SL.zurWahl(); else if (a === 'mpurteil' && M.L.spiel === 'spy' && !M.fest) { M.fest = true; neu(); setTimeout(() => { M.fest = false; neu(); }, 4000); } else if (a === 'mpurteil') SL.urteil(d.v === '1'); else if (a === 'mplobby') SL.zurLobby(); else if (a === 'mpraus') SL.rauswerfen(d.i);
     else if (a === 'mpaufl') { if (M.fest) SL.aufloesen(); else { M.fest = true; neu(); setTimeout(() => { M.fest = false; neu(); }, 4000); } }
@@ -3100,7 +3120,7 @@ function load(){var d=defaults();try{var r=localStorage.getItem(KEY);if(r){var o
   d.imp.cats=d.imp.cats.filter(function(id){return id==='eigene'||CATS.some(function(c){return c.id===id;});});
   d.taboo.packs=d.taboo.packs.filter(function(id){return id==='eigene'||TABOO_P[id];});if(!d.taboo.packs.length)d.taboo.packs=['mix'];
   d.quiz.subj=d.quiz.subj.filter(function(x){return typeof x==='string';});if(!d.imp.cats.length)d.imp.cats=CATS.map(function(c){return c.id;});
-  d.wwe.packs=d.wwe.packs.filter(function(id){return WWE[id];});if(!d.wwe.packs.length)d.wwe.packs=['harmlos'];if(['imp','spy','liar','wwe','circa'].indexOf(d.mp.spiel)<0)d.mp.spiel='imp';
+  d.wwe.packs=d.wwe.packs.filter(function(id){return WWE[id];});if(!d.wwe.packs.length)d.wwe.packs=['harmlos'];if(['imp','spy','liar','cimp','wwe','circa','fof'].indexOf(d.mp.spiel)<0)d.mp.spiel='imp';
   if(o.bomb&&o.bomb.scores&&!d.sc.bomb)d.sc.bomb=o.bomb.scores;
 }}}catch(e){}return d;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -3307,7 +3327,9 @@ function impNewRound(m){
   }else if(m==='spy'){r.word=deal('spy',SPY);r.cat='Ort';r.ref=r.word;r.tag='spy';}
   else if(m==='liar'){r.word=deal('liar',LIAR);r.ref=r.word;r.tag='liar';}
   else if(m==='cimp'){var q=deal('cimp',CIRCA_IMP);r.word=q.a;r.alt=q.b;r.ref=q;r.tag='cimp';}
-  var non=order.filter(function(_,i){return imps.indexOf(i)<0;});r.starter=rnd(non.length?non:order);
+  var non=order.filter(function(_,i){return imps.indexOf(i)<0;});
+  /* Beginnen kann jeder, sonst wäre die genannte Person entlastet. Nur ein Impostor ganz ohne Kategorie und Hinweis muss nicht das erste Wort sagen. */
+  r.starter=rnd((m==='imp'||m==='buzz')&&!(I.showCat&&r.cat)&&!(I.hint&&r.hint)&&non.length?non:order);
   ui.ir=r;
 }
 function vImpPass(){
