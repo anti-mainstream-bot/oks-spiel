@@ -280,6 +280,8 @@ body.flash-ok .stirn .mid{animation:fok .5s ease-out}body.flash-skip .stirn .mid
 /* Tischmodus */
 .twyr{min-height:0;gap:8px;font-family:var(--font-display);font-size:19px;font-weight:600;line-height:1.25}.twyr>div>b{color:var(--c);margin-right:4px}.tstimmen{font-size:13px;color:var(--muted);white-space:nowrap}
 .cdover:has(.mirror){grid-template-rows:1fr 1fr}
+/* Einblenden setzt opacity und ließe gesperrte Knöpfe sonst aktiv aussehen */
+.enter>.btn:disabled{animation:none}
 /* ---------- Mehrere Handys ---------- */
 .mpan{overscroll-behavior-y:contain}   /* Herunterziehen soll mitten im Spiel nicht neu laden */
 .mpmitte{align-items:center;text-align:center}.mphin{text-align:center;color:var(--muted);font-size:14px;margin:0}
@@ -318,7 +320,7 @@ input.mpcode{text-align:center;text-transform:uppercase;font-family:var(--font-d
 <body>
 <div class="wrap" id="app"></div>
 <noscript>OKS braucht JavaScript.</noscript>
-<script>window.OKS_VERSION="2.0";</script>
+<script>window.OKS_VERSION="2.0.1";</script>
 <script>
 /* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
 /* Zurück-Geste am Handy: führt einen Schritt zurück statt aus OKS heraus. Kopie aus der Lern-App (web/zurueck.js), ohne Foto-Ansicht.
@@ -3074,7 +3076,7 @@ function vHome(){
   var h='<div class="hero"><h1>OKS</h1><p class="muted"><b>Och, komm schon</b><br>'+Object.keys(G).length+' Partyspiele für ein Handy. Einfach herumreichen.</p></div>';
   if(S.players.length<3)h+='<button class="note" data-a="nav" data-v="players" style="text-align:left;cursor:pointer">'+(S.players.length?S.players.length+' Spieler eingetragen. ':'')+'Tragt zuerst eure Namen ein. Die gelten dann für alle Spiele. <b style="color:var(--primary)">Spieler eintragen ›</b></button>';
   else h+='<div class="row" style="gap:6px">'+S.players.map(function(p){return '<span title="'+esc(p)+'">'+av(p,1)+'</span>';}).join('')+'<button class="btn ghost small" data-a="nav" data-v="players">Ändern</button></div>';
-  h+='<button class="quest" style="--c:var(--primary)" data-a="mp"><span class="badge sm" style="--c:var(--primary)"><span>WLAN</span></span><span class="grow"><span class="t">Mehrere Handys</span><br><span class="muted small">Jeder spielt auf dem eigenen Handy, der Fernseher schaut zu.</span></span></button>';
+  h+='<button class="quest" style="--c:var(--primary)" data-a="mp"><span class="badge sm" style="--c:var(--primary)"><span>📱</span></span><span class="grow"><span class="t">Mehrere Handys</span><br><span class="muted small">Jeder spielt auf dem eigenen Handy, der Fernseher schaut zu.</span></span></button>';
   h+=nHome();
   GROUPS.forEach(function(gr){
     h+='<div class="stack" style="gap:8px"><span class="lbl" style="margin-top:6px">'+esc(gr.n)+'</span>';
