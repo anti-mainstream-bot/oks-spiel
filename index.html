@@ -282,6 +282,7 @@ body.flash-ok .stirn .mid{animation:fok .5s ease-out}body.flash-skip .stirn .mid
 .cdover:has(.mirror){grid-template-rows:1fr 1fr}
 /* Einblenden setzt opacity und ließe gesperrte Knöpfe sonst aktiv aussehen */
 .enter>.btn:disabled{animation:none}
+/* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
 /* ---------- Mehrere Handys ---------- */
 .mpan{overscroll-behavior-y:contain}   /* Herunterziehen soll mitten im Spiel nicht neu laden */
 .mpmitte{align-items:center;text-align:center}.mphin{text-align:center;color:var(--muted);font-size:14px;margin:0}
@@ -331,7 +332,7 @@ input.mpcode{text-align:center;text-transform:uppercase;font-family:var(--font-d
 <body>
 <div class="wrap" id="app"></div>
 <noscript>OKS braucht JavaScript.</noscript>
-<script>window.OKS_VERSION="2.3";</script>
+<script>window.OKS_VERSION="2.4";</script>
 <script>
 /* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
 /* Zurück-Geste am Handy: führt einen Schritt zurück statt aus OKS heraus. Kopie aus der Lern-App (web/zurueck.js), ohne Foto-Ansicht.
@@ -382,8 +383,8 @@ window.ZURUECK={wache:wache,frage:frage,fragt:function(){return !!fr;}};
 'use strict';
 /* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
 /* OKS – alle Inhalte: Begriffe, Fragen, Spieleverzeichnis und Erklärungen. Kein Spielablauf.
-   Gleiche Namen und gleiche Form wie im Partyspiel der Lern-App „Och“. So lassen sich Ergänzungen in beide Richtungen übernehmen:
-   werkzeug/abgleich.mjs zeigt, was dem anderen fehlt (siehe HERKUNFT.md). Namen und Form deshalb nicht ohne Grund ändern. */
+   Einzige Quelle für die freie Seite und für die Lern-App. Karten werden dort über ihren Text gesperrt und gemeldet, der Aufbau der Listen
+   bleibt deshalb, wie er ist (siehe HERKUNFT.md). */
 /* ================= Inhalte (alle selbst geschrieben) ================= */
 function L(s){return s.split(';').map(function(x){return x.trim();}).filter(Boolean);}
 var CATS=[
@@ -3094,10 +3095,60 @@ var MP = (function () {
 })();
 
 /* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
-/* OKS – Ablauf und Anzeige der Spiele auf einem Handy. Inhalte stehen in inhalte.js, die beiden werden beim Bauen zusammengesetzt. */
+/* Umgebung „freie Seite“ (web/): eigener Speicher im Browser, „Mehrere Handys“, Zurück-Geste, hell/dunkel wie am Gerät.
+   UMG ist die einzige Stelle, an der sich die Fassungen unterscheiden; die andere steht in umg-lernapp.js und hat dieselben Namen (Test). */
+var VERSION=window.OKS_VERSION||'?';   /* auch für mehrere.js: Handys mit verschiedenen Fassungen erkennen sich */
+function alsApp(){try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}}
+var UMG={
+  KEY:'oks-spielstand-v1',OWN_KEY:'oks-eigene',MP:MP,
+  /* ---------- Spielstand ---------- */
+  vorgaben:function(d){d.mp={name:'',spiel:'imp',fragen:10};return d;},
+  lade:function(){return localStorage.getItem(UMG.KEY);},
+  pruefe:function(d){if(['imp','spy','liar','cimp','wwe','circa','fof'].indexOf(d.mp.spiel)<0)d.mp.spiel='imp';},
+  sichere:function(){try{localStorage.setItem(UMG.KEY,JSON.stringify(S));}catch(e){}},
+  ansicht:function(){},
+  gesperrt:function(){return false;},
+  /* ---------- Startseite ---------- */
+  kopf:function(){return '<div class="hero"><h1>OKS</h1><p class="muted"><b>Och, komm schon</b><br>'+Object.keys(G).length+' Partyspiele für ein Handy. Einfach herumreichen.</p></div>';},
+  oben:function(){return '<button class="quest" style="--c:var(--primary)" data-a="mp"><span class="badge sm" style="--c:var(--primary)"><span>📱</span></span><span class="grow"><span class="t">Mehrere Handys</span><br><span class="muted small">Jeder spielt auf dem eigenen Handy, der Fernseher schaut zu.</span></span></button>';},
+  fuss:function(){
+    var h='';
+    if(!alsApp())h+='<p class="muted small" style="text-align:center">Tipp: Im Browser-Menü „Zum Startbildschirm hinzufügen“ (iPhone: Teilen, „Zum Home-Bildschirm“), dann startet OKS wie eine App, auch ohne Internet.</p>';
+    h+='<p class="muted small" style="text-align:center">Namen und Punkte bleiben auf diesem Gerät, außer ihr spielt mit mehreren Handys. Die Seite liegt bei GitHub.</p>';
+    return h+'<p class="muted small" style="text-align:center;margin-top:-6px">Version '+esc(VERSION)+' · © 2026 Christian Prager (CP)<br><a href="lizenz-inter.txt" style="color:inherit">Schrift: Inter (freie Lizenz)</a></p>';},
+  /* ---------- Quiz-Duell: nur eigene Themen ---------- */
+  quizName:'Themen',quizFehlt:'Mindestens ein Thema wählen',
+  quizHolen:function(){},
+  quizFaecher:function(){return {};},
+  quizFragen:function(){return [];},
+  quizHinweis:function(){return '';},
+  quizOptionen:function(){return '';},
+  quizStapel:function(){return '';},
+  /* ---------- Ansichten und Tasten ---------- */
+  seite:function(v){return v==='mp'?MP.seite():null;},
+  unten:function(){return '';},
+  gemalt:function(v){if(v==='mp')MP.malen();UMG.W.sync();},
+  losgelassen:function(k){if(k==='mp')MP.gesehen();},
+  act:function(a,d){if(a.slice(0,2)!=='mp')return false;MP.act(a,d);return true;},
+  formular:function(f){if(f==='mp')MP.absenden();},
+  start:function(){
+    /* hell oder dunkel wie am Gerät eingestellt */
+    var q=null;try{q=matchMedia('(prefers-color-scheme: dark)');}catch(e){}
+    setTheme(q&&q.matches?'dark':'light');if(q&&q.addEventListener)q.addEventListener('change',function(){setTheme(q.matches?'dark':'light');});
+    /* Zurück-Geste (zurueck.js): im Spiel erst fragen, sonst zur Startseite */
+    var heim=function(){go(S.night&&S.night.cur?'night':'home');save();render();};
+    UMG.W=ZURUECK.wache(function(){return ui.view!=='home';},function(){
+      if(ui.view==='mp'){MP.zurueck();return;}
+      if(!inGame()||/-end$/.test(ui.view)){heim();return;}
+      ZURUECK.frage({titel:'Spiel verlassen?',text:'Die laufende Runde geht dabei verloren. Namen und Punkte bleiben gespeichert.',ja:'Verlassen',nein:'Weiterspielen',jaKlick:heim});});
+    MP.start();}
+};
+
+/* © 2026 Christian Prager (CP). Alle Rechte vorbehalten. */
+/* OKS – Ablauf und Anzeige der Spiele auf einem Handy. Inhalte stehen in inhalte.js.
+   Gemeinsam für die freie Seite und die Fassung für eine andere App. Alles, worin sie sich unterscheiden, geht über UMG (umg-*.js). */
 /* ================= Zustand ================= */
-var KEY='oks-spielstand-v1';
-function defaults(){return {players:[],sound:true,deckLen:20,sc:{},pi:{},night:null,table:false,guide:false,
+function defaults(){return UMG.vorgaben({players:[],sound:true,deckLen:20,sc:{},pi:{},night:null,table:false,guide:false,
   imp:{n:1,cats:CATS.map(function(c){return c.id;}),hint:true,showCat:true,timer:0},
   buzz:{sec:8,rounds:2},spy:{timer:8},
   bomb:{mode:'mix',len:'normal'},
@@ -3105,9 +3156,9 @@ function defaults(){return {players:[],sound:true,deckLen:20,sc:{},pi:{},night:n
   cha:{mode:'erk',time:60,src:['essen','tiere','berufe','sport','aktionen']},
   taboo:{time:60,target:30,packs:['mix']},
   quiz:{n:10,sec:12,subj:['allg'],face:true},
-  ww:{wolves:0,seer:true,witch:true,hunter:true,mod:''},mp:{name:'',spiel:'imp',fragen:10},
-  draft:{size:5,cat:-1}};}
-function load(){var d=defaults();try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==='object'){
+  ww:{wolves:0,seer:true,witch:true,hunter:true,mod:''},
+  draft:{size:5,cat:-1}});}
+function load(){var d=defaults();try{var r=UMG.lade();if(r){var o=JSON.parse(r);if(o&&typeof o==='object'){
   if(Array.isArray(o.players))d.players=o.players.filter(function(x){return typeof x==='string';}).slice(0,20);
   if(typeof o.sound==='boolean')d.sound=o.sound;
   if(typeof o.deckLen==='number')d.deckLen=o.deckLen;
@@ -3120,12 +3171,13 @@ function load(){var d=defaults();try{var r=localStorage.getItem(KEY);if(r){var o
   d.imp.cats=d.imp.cats.filter(function(id){return id==='eigene'||CATS.some(function(c){return c.id===id;});});
   d.taboo.packs=d.taboo.packs.filter(function(id){return id==='eigene'||TABOO_P[id];});if(!d.taboo.packs.length)d.taboo.packs=['mix'];
   d.quiz.subj=d.quiz.subj.filter(function(x){return typeof x==='string';});if(!d.imp.cats.length)d.imp.cats=CATS.map(function(c){return c.id;});
-  d.wwe.packs=d.wwe.packs.filter(function(id){return WWE[id];});if(!d.wwe.packs.length)d.wwe.packs=['harmlos'];if(['imp','spy','liar','cimp','wwe','circa','fof'].indexOf(d.mp.spiel)<0)d.mp.spiel='imp';
+  d.wwe.packs=d.wwe.packs.filter(function(id){return WWE[id];});if(!d.wwe.packs.length)d.wwe.packs=['harmlos'];UMG.pruefe(d);
   if(o.bomb&&o.bomb.scores&&!d.sc.bomb)d.sc.bomb=o.bomb.scores;
 }}}catch(e){}return d;}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function save(){UMG.sichere();}
 var S=load();
 var ui={view:'home',msg:'',lastKey:'',used:{},quit:false,rot:{},g:null};
+UMG.ansicht();
 
 /* ================= Helfer ================= */
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -3140,11 +3192,12 @@ function pcol(name){var x=S.pi&&S.pi[name];if(x&&typeof x.c==='number')return PC
 function ini(n){var x=S.pi&&S.pi[n];if(x&&x.e)return x.e;return esc(String(n).trim().charAt(0).toUpperCase()||'?');}
 function av(n,sm){return '<span class="avatar'+(sm?' sm':'')+'" style="--c:'+pcol(n)+'">'+ini(n)+'</span>';}
 function vib(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
-function deal(key,arr){/* zieht ohne Wiederholung, bis alles einmal dran war */
+function deal(key,arr){/* zieht ohne Wiederholung, bis alles einmal dran war; gesperrte Karten werden übersprungen */
   var u=ui.used[key]=ui.used[key]||[],i,free=[];
   if(u.length>=arr.length)u.length=0;
-  for(i=0;i<arr.length;i++)if(u.indexOf(i)<0)free.push(i);
-  if(!free.length){u.length=0;for(i=0;i<arr.length;i++)free.push(i);}
+  for(i=0;i<arr.length;i++)if(u.indexOf(i)<0&&!UMG.gesperrt(key,arr[i]))free.push(i);
+  if(!free.length){u.length=0;for(i=0;i<arr.length;i++)if(!UMG.gesperrt(key,arr[i]))free.push(i);}
+  if(!free.length)for(i=0;i<arr.length;i++)free.push(i);
   var k=rnd(free);u.push(k);return arr[k];}
 function dealN(key,arr,n){var out=[];for(var i=0;i<n;i++)out.push(deal(key,arr));return out;}
 function rot(g){var n=S.players.length;if(!n)return null;ui.rot[g]=ui.rot[g]==null?Math.floor(Math.random()*n):(ui.rot[g]+1)%n;return S.players[ui.rot[g]];}
@@ -3254,13 +3307,11 @@ function pminPill(id){
     '<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.85"/></svg>ab '+PMIN[id]+
     '<span class="vh"> Personen'+(low?', noch zu wenige eingetragen':'')+'</span></span>';
 }
-var VERSION=window.OKS_VERSION||'?';
-function alsApp(){try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}}
 function vHome(){
-  var h='<div class="hero"><h1>OKS</h1><p class="muted"><b>Och, komm schon</b><br>'+Object.keys(G).length+' Partyspiele für ein Handy. Einfach herumreichen.</p></div>';
+  var h=UMG.kopf();
   if(S.players.length<3)h+='<button class="note" data-a="nav" data-v="players" style="text-align:left;cursor:pointer">'+(S.players.length?S.players.length+' Spieler eingetragen. ':'')+'Tragt zuerst eure Namen ein. Die gelten dann für alle Spiele. <b style="color:var(--primary)">Spieler eintragen ›</b></button>';
   else h+='<div class="row" style="gap:6px">'+S.players.map(function(p){return '<span title="'+esc(p)+'">'+av(p,1)+'</span>';}).join('')+'<button class="btn ghost small" data-a="nav" data-v="players">Ändern</button></div>';
-  h+='<button class="quest" style="--c:var(--primary)" data-a="mp"><span class="badge sm" style="--c:var(--primary)"><span>📱</span></span><span class="grow"><span class="t">Mehrere Handys</span><br><span class="muted small">Jeder spielt auf dem eigenen Handy, der Fernseher schaut zu.</span></span></button>';
+  h+=UMG.oben();
   h+=nHome();
   GROUPS.forEach(function(gr){
     h+='<div class="stack" style="gap:8px"><span class="lbl" style="margin-top:6px">'+esc(gr.n)+'</span>';
@@ -3268,9 +3319,7 @@ function vHome(){
       h+='<button class="quest" style="--c:'+x.c+'" data-a="open" data-g="'+id+'">'+badge(id)+'<span class="grow"><span class="t">'+esc(x.name)+'</span><br><span class="muted small">'+esc(x.txt)+'</span></span>'+pminPill(id)+'</button>';});
     h+='</div>';
   });
-  if(!alsApp())h+='<p class="muted small" style="text-align:center">Tipp: Im Browser-Menü „Zum Startbildschirm hinzufügen“ (iPhone: Teilen, „Zum Home-Bildschirm“), dann startet OKS wie eine App, auch ohne Internet.</p>';
-  h+='<p class="muted small" style="text-align:center">Namen und Punkte bleiben auf diesem Gerät, außer ihr spielt mit mehreren Handys. Die Seite liegt bei GitHub.</p>';
-  h+='<p class="muted small" style="text-align:center;margin-top:-6px">Version '+esc(VERSION)+' · © 2026 Christian Prager (CP)<br><a href="lizenz-inter.txt" style="color:inherit">Schrift: Inter (freie Lizenz)</a></p>';
+  h+=UMG.fuss();
   return h;
 }
 function playerEditor(c){
@@ -3883,7 +3932,7 @@ function holdBox(name,rev,seen,action,label,c,kind){
 var HOLD=null;
 function holdOn(el){if(HOLD)return;HOLD=el;el.classList.add('on');vib(20);}
 function holdOff(){var el=HOLD;if(!el)return;HOLD=null;el.classList.remove('on');var k=el.getAttribute('data-hold');
-  if(k==='imp'&&ui.ir&&!ui.ir.seen){ui.ir.seen=true;render();}else if(k==='ww'&&ui.w&&!ui.w.hs){ui.w.hs=true;render();}else if(k==='mp')MP.gesehen();}
+  if(k==='imp'&&ui.ir&&!ui.ir.seen){ui.ir.seen=true;render();}else if(k==='ww'&&ui.w&&!ui.w.hs){ui.w.hs=true;render();}else UMG.losgelassen(k);}
 document.addEventListener('pointerdown',function(e){var h=e.target.closest&&e.target.closest('.hold');if(!h)return;e.preventDefault();try{h.setPointerCapture(e.pointerId);}catch(x){}holdOn(h);});
 ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){document.addEventListener(t,function(){holdOff();});});
 window.addEventListener('blur',holdOff);document.addEventListener('visibilitychange',function(){if(document.hidden)holdOff();});
@@ -4050,7 +4099,7 @@ function gHintBox(){if(!S.guide)return '';var t=gHint();if(!t)return '';return '
 /* ================= Begriffe-Pakete und eigene Begriffe, Quiz-Duell ================= */
 /* Neue Pakete stehen in CATS (Impostor, Buzzer Impostor, Scharade) und TABOO_P (Taboom).
    Eigene Begriffe der Gruppe bleiben nur auf diesem Gerät (eigener Speicherplatz). */
-var OWN_KEY='oks-eigene',OWN_MIN=4,OWN_MAX=80;
+var OWN_KEY=UMG.OWN_KEY,OWN_MIN=4,OWN_MAX=80;
 var OWN=(function(){try{var a=JSON.parse(localStorage.getItem(OWN_KEY)||'[]');return Array.isArray(a)?a.filter(function(x){return typeof x==='string'&&x.trim();}).slice(0,OWN_MAX):[];}catch(e){return [];}})();
 var OWNCAT={id:'eigene',name:'Eigene Begriffe',words:[]};
 function ownSync(){OWNCAT.words=OWN.map(function(w){return {w:w,h:''};});}
@@ -4090,32 +4139,33 @@ function ownAdd(){
   ownSave();render();var e2=document.getElementById('oword');if(e2)e2.focus();}
 
 /* ---------- Quiz-Duell im Team ---------- */
-/* Zwei Teams, ein Handy in der Mitte, zwei Buzzer. Fragen: Allgemeinwissen (QZ_ALLG) und „Stimmt das?“ (Fake oder Fakt). */
+/* Zwei Teams, ein Handy in der Mitte, zwei Buzzer. Fragen: Allgemeinwissen (QZ_ALLG), „Stimmt das?“ (Fake oder Fakt) und was UMG dazugibt. */
 var QZ_OWN={allg:'Allgemeinwissen',fof:'Stimmt das?'};
-function qzSubjects(){return {allg:QZ_OWN.allg,fof:QZ_OWN.fof};}
+function qzSubjects(){var o=UMG.quizFaecher();o.allg=QZ_OWN.allg;o.fof=QZ_OWN.fof;return o;}
 function qzPool(){
-  var q=S.quiz,out=[];
+  var q=S.quiz,out=UMG.quizFragen(q);
   if(q.subj.indexOf('allg')>=0)out=out.concat(QZ_ALLG);
   if(q.subj.indexOf('fof')>=0)out=out.concat(FOF.map(function(f){return {s:'fof',q:'Stimmt das? '+f[0],o:['Stimmt','Stimmt nicht'],a:f[1]?0:1,x:f[2],g:0,keep:1};}));
   return out;}
 function vQuizSetup(){
+  UMG.quizHolen();
   var c=G.quiz.c,q=S.quiz,subs=qzSubjects(),pool=qzPool(),n=S.players.length;
   q.subj=q.subj.filter(function(s){return subs[s];});
   var h=gHead('quiz','','Zwei Teams sitzen sich gegenüber, das Handy liegt in der Mitte. Jede Frage erscheint für beide Seiten. Wer die Antwort weiß, drückt den Buzzer seines Teams. Erst dann erscheinen die Antworten, und das Team hat nur wenige Sekunden zum Tippen. Richtig gibt einen Punkt. Falsch: Das andere Team darf es versuchen.');
   h+=playersCard('quiz');
-  h+='<div class="card stack" style="--c:'+c+'"><div class="row between"><h3>Themen</h3><span class="muted small" id="qzpool">'+pool.length+' Fragen</span></div><div class="rrow">'+Object.keys(subs).map(function(s){var on=q.subj.indexOf(s)>=0;return '<button class="rchip'+(on?' on':'')+'" data-a="qzsubj" data-v="'+s+'" aria-pressed="'+on+'">'+esc(subs[s])+'</button>';}).join('')+'</div>';
-  h+='</div>';
-  var opts='';
+  h+='<div class="card stack" style="--c:'+c+'"><div class="row between"><h3>'+UMG.quizName+'</h3><span class="muted small" id="qzpool">'+pool.length+' Fragen</span></div><div class="rrow">'+Object.keys(subs).map(function(s){var on=q.subj.indexOf(s)>=0;return '<button class="rchip'+(on?' on':'')+'" data-a="qzsubj" data-v="'+s+'" aria-pressed="'+on+'">'+esc(subs[s])+'</button>';}).join('')+'</div>';
+  h+=UMG.quizHinweis()+'</div>';
+  var opts=UMG.quizOptionen(q,c);
   opts+=optRow('Fragen','Bei Gleichstand gibt es eine Stechfrage',seg('qzset','n',q.n,[[10,'10'],[15,'15'],[20,'20']],c));
   opts+=optRow('Antwortzeit','Nach dem Buzzer',seg('qzset','sec',q.sec,[[8,'8 s'],[12,'12 s'],[20,'20 s']],c));
   opts+=optRow('Sitzordnung','Gegenüber: Das Handy liegt in der Mitte, jede Seite hat ihren Buzzer',seg('qzface','v',q.face!==false?1:0,[[1,'Gegenüber'],[0,'Nebeneinander']],c));
   h+='<div class="card stack" style="--c:'+c+'">'+opts+soundRow()+'</div>';
   if(ui.qz&&!ui.qz.done)h+='<div class="note">Ein Duell läuft: '+esc(ui.qz.names[0])+' '+ui.qz.pts[0]+' zu '+ui.qz.pts[1]+' '+esc(ui.qz.names[1])+'. <button class="btn ghost small" data-a="qzgo">Weiterspielen</button></div>';
-  h+=startBtn('quiz','qznew','Duell starten',pool.length<5?'Mindestens ein Thema wählen':'');
+  h+=startBtn('quiz','qznew','Duell starten',pool.length<5?UMG.quizFehlt:'');
   return h;}
 function qzNew(){
   var q=S.quiz,pool=qzPool(),t=teams(),n=Math.min(q.n,pool.length);
-  var key='quiz:'+q.subj.slice().sort().join(','),deck=[],seen={};
+  var key='quiz:'+q.subj.slice().sort().join(',')+UMG.quizStapel(q),deck=[],seen={};
   for(var i=0;i<n*4&&deck.length<n;i++){var x=deal(key,pool);if(!seen[x.q]){seen[x.q]=1;deck.push(x);}}
   ui.qz={teams:t,names:['Team '+(t[0][0]||'1'),'Team '+(t[1][0]||'2')],pts:[0,0],i:0,deck:deck,key:key,ph:'q',buz:null,done:false,extra:0};
   qzPrep();}
@@ -4181,8 +4231,8 @@ function xAct(a,d){
     case 'owndel':OWN.splice(Number(d.i),1);ownSave();ui.msg='';return true;
     case 'ownclear':if(ui.clr){OWN.length=0;ownSave();ui.clr=false;}else ui.clr=true;return true;
     case 'tbpack':{var P=S.taboo.packs,ix=P.indexOf(d.v);if(ix>=0){if(P.length>1)P.splice(ix,1);}else P.push(d.v);return true;}
-    case 'qzsubj':{var Q2=S.quiz.subj,i2=Q2.indexOf(d.v);if(i2>=0)Q2.splice(i2,1);else Q2.push(d.v);return true;}
-    case 'qzset':S.quiz[d.f]=Number(d.v);return true;
+    case 'qzsubj':{var Q2=S.quiz.subj,i2=Q2.indexOf(d.v);if(i2>=0)Q2.splice(i2,1);else Q2.push(d.v);S.quiz.init=true;return true;}
+    case 'qzset':S.quiz[d.f]=Number(d.v);S.quiz.init=true;return true;
     case 'qzface':S.quiz.face=d.v==='1';return true;
     case 'qznew':if(S.players.length<2||qzPool().length<5)return true;stopTimers();ac();qzNew();ui.view='quiz';ui.quit=false;wake(true);window.scrollTo(0,0);return true;
     case 'qzgo':if(ui.qz&&!ui.qz.done){if(ui.qz.ph!=='res')qzPrep();ui.view='quiz';wake(true);}return true;
@@ -4209,17 +4259,7 @@ function tischKarte(app){
   var vor=erste||q;vor.parentNode.insertBefore(m,vor);}
 
 function setTheme(v){document.documentElement.setAttribute('data-theme',v==='dark'?'dark':'light');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=v==='dark'?'#000000':'#FFFFFF';}
-/* hell oder dunkel wie am Gerät eingestellt */
-(function(){var q=null;try{q=matchMedia('(prefers-color-scheme: dark)');}catch(e){}
-  setTheme(q&&q.matches?'dark':'light');if(q&&q.addEventListener)q.addEventListener('change',function(){setTheme(q.matches?'dark':'light');});})();
-/* Zurück-Geste (zurueck.js): im Spiel erst fragen, sonst zur Startseite */
-var W=ZURUECK.wache(function(){return ui.view!=='home';},function(){
-  if(ui.view==='mp'){MP.zurueck();return;}
-  if(!inGame()||/-end$/.test(ui.view)){go(S.night&&S.night.cur?'night':'home');save();render();return;}
-  ZURUECK.frage({titel:'Spiel verlassen?',text:'Die laufende Runde geht dabei verloren. Namen und Punkte bleiben gespeichert.',ja:'Verlassen',nein:'Weiterspielen',
-    jaKlick:function(){go(S.night&&S.night.cur?'night':'home');save();render();}});});
-function render(){
-  var v=ui.view,h;
+function vSeite(v){var h;
   if(v==='players')h=vPlayers()+nav();
   else if(/^(imp|buzz|spy|liar|cimp)-setup$/.test(v))h=vImpSetup(v.split('-')[0]);
   else if(v==='imp-pass')h=vImpPass();
@@ -4250,7 +4290,6 @@ function render(){
   else if(/-setup$/.test(v)&&DK[v.split('-')[0]])h=vDkSetup(v.split('-')[0]);
   else if(v==='dk')h=vDk();
   else if(v==='dk-end')h=vDkEnd();
-  else if(v==='mp')h=MP.seite();
   else if(v==='night-setup')h=vNightSetup();
   else if(v==='night')h=vNight();
   else if(v==='night-choose')h=vNightChoose();
@@ -4259,18 +4298,22 @@ function render(){
   else if(v==='night-end')h=vNightEnd();
   else if(/^night/.test(v))h=vNight();
   else h=vHome()+nav();
-  if(v!=='home'&&v!=='players'&&!/^night/.test(v)&&!/-setup$/.test(v)||v==='chooser-setup')if(v!=='mp'){var gx=gHintBox();if(gx)h=gx+h;}
-  if(v!=='mp'&&S.night&&S.night.cur&&ui.view!=='home'&&ui.view!=='players'&&!/^night/.test(v)&&!(v==='tg-run'&&S.cha.mode==='stirn'))h=nightBar()+h;
+  return h;}
+function render(){
+  var v=ui.view,h=UMG.seite(v),eigen=h!=null;   /* eigen: Seite kommt ganz aus UMG */
+  if(!eigen)h=vSeite(v);
+  if(!eigen&&(v!=='home'&&v!=='players'&&!/^night/.test(v)&&!/-setup$/.test(v)||v==='chooser-setup')){var gx=gHintBox();if(gx)h=gx+h;}
+  if(!eigen&&S.night&&S.night.cur&&ui.view!=='home'&&ui.view!=='players'&&!/^night/.test(v)&&!(v==='tg-run'&&S.cha.mode==='stirn'))h=nightBar()+h;
+  h+=UMG.unten();
   var bare=v==='home'||v==='players';
   document.body.style.paddingBottom=bare?'':'calc(24px + env(safe-area-inset-bottom,0px))';
   document.body.classList.toggle('stirnmode',v==='tg-run'&&ui.tg&&ui.tg.kind==='cha'&&S.cha.mode==='stirn');
-  var app=document.getElementById('app');app.innerHTML=h;app.dataset.mp=v==='mp'?'1':'';
-  var key=v+'|'+(ui.ir?ui.ir.i+'|'+ui.ir.open:'')+'|'+(ui.wr?ui.wr.i:'')+'|'+(ui.dk?ui.dk.i:'')+'|'+(ui.w?ui.w.i+ui.w.step+ui.w.open:'')+'|'+(ui.chm||'')+(v==='mp'?'|'+ui.mpk:'');
+  var app=document.getElementById('app');app.innerHTML=h;app.dataset.mp=eigen?'1':'';
+  var key=v+'|'+(ui.ir?ui.ir.i+'|'+ui.ir.open:'')+'|'+(ui.wr?ui.wr.i:'')+'|'+(ui.dk?ui.dk.i:'')+'|'+(ui.w?ui.w.i+ui.w.step+ui.w.open:'')+'|'+(ui.chm||'')+(eigen?'|'+ui.mpk:'');
   tischKarte(app);
   app.classList.remove('enter');if(key!==ui.lastKey&&v!=='tg-run'){ui.lastKey=key;void app.offsetWidth;app.classList.add('enter');celebrate(v);}
   if(v==='chooser-setup'&&(ui.chm||'finger')==='finger')fzInit();
-  if(v==='mp')MP.malen();
-  W.sync();
+  UMG.gemalt(v);
 }
 function go(v){stopTimers();cdWeg();
   ui.view=v;ui.quit=false;ui.msg='';ui.clr=false;ui.scall=false;if(!inGame())wake(false);window.scrollTo(0,0);}
@@ -4278,7 +4321,7 @@ function quitOr(v){if(!ui.quit){ui.quit=true;if(T.q)clearTimeout(T.q);T.q=setTim
 
 function act(a,d){
   var k,r,w;
-  if(a.slice(0,2)==='mp'){MP.act(a,d);return;}   /* Mehrere Handys: mehrere.js */
+  if(UMG.act(a,d))return;
   {var nr=nAct(a,d);if(nr==='done')return;if(nr){save();render();return;}}
   if(xAct(a,d)){save();render();return;}
   switch(a){
@@ -4390,9 +4433,9 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-a]');if(!b||b.disabled)return;
   act(b.getAttribute('data-a'),{v:b.dataset.v,g:b.dataset.g,i:b.dataset.i,f:b.dataset.f,c:b.dataset.c,s:b.dataset.s,p:b.dataset.p});
 });
-document.addEventListener('submit',function(e){var f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();if(f.getAttribute('data-form')==='addp')addPlayer();else if(f.getAttribute('data-form')==='addown')ownAdd();else if(f.getAttribute('data-form')==='mp')MP.absenden();});
-MP.start();render();
-if(window.__PT)window.__P={act:act,MP:MP,G:G,S:function(){return S;},ui:function(){return ui;},render:render};
+document.addEventListener('submit',function(e){var f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();if(f.getAttribute('data-form')==='addp')addPlayer();else if(f.getAttribute('data-form')==='addown')ownAdd();else UMG.formular(f.getAttribute('data-form'));});
+UMG.start();render();
+if(window.__PT)window.__P={act:act,MP:UMG.MP,G:G,S:function(){return S;},ui:function(){return ui;},render:render};
 
 })();
 if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js').catch(function(){});
